@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>골드펜 주문 검수 · TWINKRING v5.0.2</title>
+<title>골드펜 주문 검수 · TWINKRING v5.1.0</title>
 <style>
   /* 디자인 토큰 — Astryx Stone 테마(표면·글자·모서리·그림자·글꼴) + Neutral 테마(상태 색) */
   :root{
@@ -352,13 +352,66 @@ body:not(.compared) #tab-check>.drops{order:0}
 
 
 
-</style></head><body>
+#modelDialog{width:min(570px,94vw);max-height:90dvh;box-sizing:border-box;border:1px solid var(--line);border-radius:18px;background:var(--panel);color:var(--ink);padding:clamp(16px,3vw,26px);box-shadow:0 20px 64px #14293830;overflow:auto;overflow-wrap:anywhere;font-size:14px}
+#modelDialog::backdrop{background:#0c252a70}
+#modelDialog header,#modelDialog footer,.modelActions,.modelEntry{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#modelDialog h2{margin:0 auto 0 0;font-size:21px;letter-spacing:-.04em}
+#modelDialog footer{margin-top:18px;justify-content:flex-end}
+#modelDialog input:not([type=file]):not([type=checkbox]),#modelDialog select{color:var(--ink);background:var(--panel);border:1px solid var(--line-strong);padding:9px 10px;border-radius:8px;min-width:0;width:100%;font:inherit;font-weight:400;box-sizing:border-box}
+#modelSelection label{display:flex;gap:10px;align-items:center;padding:12px 6px;border-bottom:1px solid var(--line);cursor:pointer}
+#modelSelection input{width:17px;height:17px;accent-color:var(--teal)}
+#modelSelection small{display:block;color:var(--ink-2);margin-top:4px}
+.modelTools .btn{padding:7px 10px;font-size:13px}
+.modelTools [data-reload-catalog]{font-size:12px;color:var(--ink-2)}
+#modelDialog input:focus,#modelDialog select:focus{outline:2px solid var(--teal);outline-offset:1px}
+#modelForm label{font-weight:650;display:grid;gap:6px;margin:13px 0 0;min-width:0}
+.modelFields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.modelMeta{color:var(--ink-2);font-size:13px;line-height:1.6;margin:8px 0 16px}
+#modelSource,#modelNotice{border-radius:10px;padding:12px 14px;background:var(--sunken);margin:12px 0;line-height:1.65}
+#modelPreview,.registered,#modelNotice{color:var(--teal);font-weight:600}
+#modelNotice.error,.modelEntry .conflicting{color:var(--err,#c94235)}
+#modelDialog #modelFilter,.modelEntry>div{flex:1 1 170px}
+#modelRows{margin-top:14px;max-height:43dvh;overflow:auto}
+.modelEntry{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.6}
+.modelEntry small{display:block;color:var(--ink-2)}
+.registered{font-size:12px;display:inline-block;margin-left:5px}
+.modelTools{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+#modelBack{margin-right:auto}
+@media(max-width:470px){.modelFields{grid-template-columns:1fr;gap:0}.modelEntry>div{flex-basis:100%}}
+
+</style></head><body><dialog id="modelDialog" aria-labelledby="modelTitle">
+<header><h2 id="modelTitle">직접 등록한 제품</h2><button class="btn ghost" type="button" id="modelClose">닫기</button></header>
+<p class="modelMeta">이 브라우저에 저장됩니다. 다른 PC에서는 백업 파일을 불러오세요.</p>
+<div id="modelNotice" role="status" hidden></div>
+<input type="file" hidden id="modelExcel" accept=".xls,.xlsx,.csv,.htm,.html">
+<section id="modelPick" hidden>
+<div id="modelSelection"></div>
+<footer><button class="btn" type="button" id="pickAgain">다른 엑셀 선택</button><button class="btn primary" type="button" id="pickSave">선택 등록 후 재검사</button></footer>
+</section>
+<section id="modelManager">
+<div class="modelActions"><input id="modelFilter" type="search" aria-label="직접 등록 제품 검색" placeholder="모델번호 또는 제품명 검색"><button class="btn primary" id="modelNew">＋ 신제품 등록</button></div>
+<div id="modelRows"></div>
+<footer><button class="btn" id="modelBackup">백업 저장</button><button class="btn" id="modelRestore">백업 불러오기</button><input id="modelImport" type="file" accept=".json" hidden></footer>
+</section>
+<form id="modelForm" hidden>
+<div id="modelSource" hidden></div>
+<label>모델번호<input id="modelId" required maxlength="100" autocomplete="off" placeholder="골드펜 모델번호 전체"></label>
+<label>제품명<input id="modelName" required maxlength="160" autocomplete="off" placeholder="골드펜 제품 상세에 표시된 정확한 품명"></label>
+<div class="modelFields">
+<label>성별<select id="modelSex"><option value="">품명·번호에서 인식</option><option>남</option><option>여</option><option>공용</option></select></label>
+<label>추가 규격 (선택)<input id="modelSpec" maxlength="100" placeholder="예) 3부, 4.25mm"></label></div>
+<p class="modelMeta" id="modelPreview"></p>
+<p class="modelMeta">상품명에 [소], [3부], A타입 등 구분을 그대로 적어 주세요. 저장하면 현재 주문을 다시 검사하고 기존 승인 내역을 초기화합니다.</p>
+<footer><button type="button" class="btn ghost" id="modelBack">목록</button><button type="submit" class="btn primary" id="modelSave">저장 후 재검사</button></footer>
+</form>
+</dialog>
+
 <header class="appbar">
   <div class="in">
     <div class="brand">
       <svg width="34" height="24" viewBox="0 0 34 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="var(--gold)" stroke-width="2.4"/><circle cx="22" cy="12" r="8.5" fill="none" stroke="var(--ink)" stroke-width="2.4"/><path d="M15.6 4.6a8.5 8.5 0 0 1 0 14.8" fill="none" stroke="var(--gold)" stroke-width="2.4"/></svg>
       <div class="wm"><b>TWINKRING</b><span>트윈클링 · 주문 입력 검수</span></div>
-      <span class="chip-int">내부용 · v5.0.2</span>
+      <span class="chip-int">내부용 · v5.1.0</span>
     </div>
     <nav class="tabs" role="tablist" aria-label="화면">
       <button type="button" role="tab" id="tabBtn-check" aria-controls="tab-check" aria-selected="true">검수</button>
@@ -524,6 +577,9 @@ body:not(.compared) #tab-check>.drops{order:0}
 <li>확인 필요 항목은 CS 내역 등 근거와 승인자를 적습니다. 승인한 행은 별도 집계됩니다. 검수자 이름을 입력하고 완료하세요. 검수 완료는 브라우저 기록에만 반영되며 골드펜의 상태를 바꾸지 않습니다.</li>
 </ol></div>
 <h2 class="sec">모델번호와 규격</h2><div class="panel help">
+<p><b>결과에서 엑셀로 추가</b>　미등록 모델 행에서 엑셀에서 추가를 누르고 모델번호와 품명 열이 있는 골드펜 제품 목록을 선택하세요. 같은 주문의 미등록 번호와 일치하는 제품만 표시합니다. 필요한 모델을 선택해 저장하면 기존 제품 목록을 유지한 채 재검사합니다. 전체 목록 갱신은 기존 엑셀 목록을 교체합니다.</p>
+<p><b>신제품 직접 등록</b>　결과 행의 신제품 등록 또는 제품 목록 옆 직접 등록을 누르세요. 모델번호와 골드펜 상세의 품명을 대조한 뒤 저장하면 바로 재검사합니다. 남녀 번호가 다르면 각각 등록하세요. 같은 주소와 브라우저에 저장되며 검수 초기화와 제품 목록 갱신 후에도 유지됩니다.</p>
+<p>직접 등록 목록에서 수정·삭제하거나 제품 정보만 JSON으로 백업할 수 있습니다. 다른 PC에서는 백업을 불러오세요. 같은 번호의 제품 목록과 정보가 충돌하면 검수 완료가 잠깁니다. 제품 목록이 정확하면 해당 직접 등록 항목을 삭제하세요.</p>
 <p><b>파사드는 남녀 공용</b>입니다. 소는 JN3210R특소, 대 A타입은 JN3210RS, 대 B타입은 JN3210RL입니다. 소에는 타입이 없습니다. 대는 타입까지 대조합니다. 호수, 색상과 수량은 반지별로 확인합니다.</p>
 <p>겉면 각인 그대로는 각 반지의 기타설명에서 공백을 제외하고 대조합니다. 퓨어링은 큐빅 있음과 큐민자(큐빅 없음)를 구별하며, 모델번호의 마침표도 유지합니다. 별도 서체와 문구가 배송메세지에 있으면 직접 확인이 필요합니다.</p>
 <p><b>알비레오 [대]는 3019, [소]는 3019-1</b>입니다. [남]과 [여]를 따로 읽고 하이픈 뒤 숫자를 유지합니다. 사나래 JN3055RL은 확인된 1부 모델로, 다른 부수 입력을 차단합니다. 다른 제품의 번호 체계를 추측하지 않습니다.</p>
@@ -535,7 +591,7 @@ body:not(.compared) #tab-check>.drops{order:0}
 <h2 class="sec">제품별 확인 기준</h2><div class="panel help"><p>르네는 크기 표기가 없으면 기본형, (소)는 소형입니다. 미라그로 [1/2부]는 공용 모델이므로 1부·2부 단독 주문은 실제 제작 부수를 추가 확인합니다. 디오브제 4391R은 기본형으로 2.5mm만 확인되어 부수를 추정하지 않습니다. 발주 부수가 명시됐는데 제품 정보가 불충분하면 완료를 보류합니다.</p>
 <p>번호의 대괄호와 소괄호도 보존합니다. 확인된 제품에는 아래 규칙을 적용하며 다른 제품은 제품 목록을 따릅니다. 목록의 품명에 구분이 없다면 모델별 <b>검수규격</b> 열에 확인된 부수, 대·중·소, 폭, 타입을 넣어 다시 올릴 수 있습니다.</p><details><summary>남녀 모델번호 32개 확인하기</summary><div id="refList"></div></details></div>
 <h2 class="sec">자동 점검</h2><div class="panel help"><div class="rowbar"><span id="testResult"></span><button id="runTests" class="btn">다시 시험하기</button></div><details><summary>시험 항목 보기</summary><div id="testList"></div></details></div>
-<h2 class="sec">변경 내역</h2><div class="help panel changelog"><ul><li class="now"><span class="v">v5.0.2</span><span>2026-12-17 · 남녀 공용 파사드, 단품, 겉면 각인, 큐빅, 메인 스톤 부수 및 상품 선택에 포함된 색상 대조를 개선했습니다.</span></li>
+<h2 class="sec">변경 내역</h2><div class="help panel changelog"><ul><li class="now"><span class="v">v5.1.0</span><span>신제품을 검수 결과에서 직접 입력하거나 제품 엑셀에서 선택해 저장하고 재검사합니다. 등록 정보 백업과 충돌 확인을 지원합니다.</span></li><li><span class="v">v5.0.2</span><span>2026-12-17 · 남녀 공용 파사드, 단품, 겉면 각인, 큐빅, 메인 스톤 부수 및 상품 선택에 포함된 색상 대조를 개선했습니다.</span></li>
 
       <li ><span class="v">v5.0<span class="d">2026-12-15</span></span><span><b>규격 검사와 "미검증"</b> — 사나래 [3부] 주문을 1부 모델로 넣은 것을 놓친 문제(상품명의 [3부]를 지우고 비교했음)를 고쳤습니다. ① 상품명·제품 목록의 품명·기성사이즈에서 <b>부수·폭(mm)·타입</b>을 따로 뽑아 비교하고, 틀리면 맞는 모델을 알려줍니다. 부수 표기가 없는 주문인데 부수가 여러 개인 상품이면 확인으로 올립니다. ② 검사하지 못한 것(제품 목록 없음·목록에 없는 모델번호·이름을 못 찾은 상품)은 <b>미검증</b>으로 따로 세고, 초록색 일치로 보이지 않습니다. 모델번호 빈칸은 불일치. ③ <b>불일치·누락·추가</b>는 골드펜을 고쳐 다시 올리는 게 원칙이고, 고칠 수 없는 사정이면 <b>사유를 적어야</b> 넘어가며 사유는 기록에 남습니다. ④ 이름이 정확히 같은 모델을 먼저 찾습니다(사나래 ≠ 사나래플러스). ⑤ 실버 도금 주문에 "무도금·도금x"를 적으면 불일치(전에는 "무도금" 속 "도금"을 도금으로 읽었음). ⑥ 골드펜 <b>수량</b>이 발주보다 많으면 불일치. ⑦ 잘못된 파일을 올리면 이전 결과를 지웁니다. ⑧ 입력 카드: 주문 규격에 맞는 모델만 후보로, 모델번호 <b>복사 버튼</b>, 부수·타입이 여러 개인 상품에 <b>주의 표시</b>. 결과 표의 모델번호 옆에 품명·기성사이즈 표시. ※ 제품 목록을 한 번 다시 올려야 폭(mm) 검사가 켜집니다.</span></li>
       <li><span class="v">v4.1<span class="d">2026-11-18</span></span><span><b>1+1 스톤</b> — 한쪽에 고른 "1+1" 스톤이 반대쪽 반지에 들어갈 때, 사이즈가 작아 1부 대신 <b>SV랩</b>으로 넣은 경우도 정상으로 봅니다(예: 아리나 — 남 1부, 여 SV랩).</span></li>
@@ -974,7 +1030,7 @@ function modelChecks(p,m){
  const issues=[],checks=[],add=(level,k,from,to,note='')=>issues.push({level,k,from,to,note});
  if(!m)return {issues:[{level:'unknown',k:'모델',from:p.prod,to:'조회 불가',note:'골드펜 제품 목록을 확인하세요.'}],checks};
  const list=family(p),same=list.filter(x=>!x.dead&&!x.blocked&&(!x.gender||p.gender==='공용'||x.gender===p.gender));
- if(m.conflict)add('unknown','제품 정보',p.prod,describe(m),'중복 번호 또는 품명·표준사이즈 충돌을 정리하세요.');
+ if(m.conflict)add('unknown','제품 정보',p.prod,describe(m),m.manualConflict?'직접 등록한 정보와 제품 목록이 다릅니다. 등록 충돌을 확인하세요.':'중복 번호 또는 품명·표준사이즈 충돌을 정리하세요.');
  if(!list.length)add('unknown','상품명',p.prod,m.name,'제품 목록과 정확히 연결되지 않은 상품입니다.');
  else if(!m.keys.includes(clean(p.prod)))add('err','모델',p.prod,m.name,'주문한 상품의 모델을 선택하세요.');
  else checks.push({k:'상품명',ok:true});
@@ -984,7 +1040,8 @@ function modelChecks(p,m){
   checks.push({k:'남녀 공용',ok:true});
   if(!p.spec.variant)add('unknown','대·중·소','주문 규격 없음',m.spec.variant,'파사드의 크기를 확인하세요.');
   if(p.spec.variant==='소'&&p.spec.type)add('err','타입',p.spec.type,'소 · 타입 없음','파사드 소에는 별도 타입이 없습니다.');
- }else if(p.gender!=='공용'){
+ }else if(m.unisex)checks.push({k:'남녀 공용',ok:true});
+ else if(p.gender!=='공용'){
   if(!m.gender||m.gender==='충돌')add('unknown','성별',p.gender,m.gender||'표기 없음','성별을 확정할 수 없습니다.');
   else if(p.gender!==m.gender)add('err','성별',p.gender,m.gender,'남녀 모델과 호수를 확인하세요.');
   else checks.push({k:'성별',ok:true});
@@ -1362,7 +1419,7 @@ function checkIdentity(p,r,issues,checks){
  const result=modelChecks(p,m);
  if(!m){
   result.issues[0].to=id+' · '+(CAT?'목록에 없음':'제품 목록 미등록');
-  result.issues[0].note=CAT?'이 모델번호의 품명이 있는 최신 제품 목록을 올리면 다시 검사합니다.':'골드펜 제품 목록을 올리면 모델과 규격을 추가로 검사합니다.';
+  result.issues[0].note='골드펜 상세에서 품명을 확인해 직접 등록하거나 최신 제품 목록을 올리세요.';
   const gender=facade.has(id)?'':genderOfModel(id);
   if(gender&&p.gender!=='공용'){
    if(gender!==p.gender)issue('err','성별',p.gender,gender,'모델번호의 남녀 표시를 확인하세요.');
@@ -1547,7 +1604,8 @@ const codeButton=id=>`<button type="button" class="copyCode" data-code="${esc(id
 let cardTexts=[],riskLimit=40;
 function renderCat(){
  $('catLine').innerHTML=CAT?`<strong>제품 목록 ${CAT.n.toLocaleString()}개</strong>　${esc(CAT.at)} 등록　<span class="warning">혼동 주의 ${CAT.risks.length}개</span>`+(CAT.invalid?` · 품명 또는 번호가 빈 행 ${CAT.invalid}개`:'')+(CAT.legacy?details('이전 목록에서 불러왔습니다. 기성사이즈 확인을 위해 최신 목록을 다시 등록하세요.'):''):`<b class="warnline">${esc(catProblem||'제품 목록이 없습니다.')}</b>　모델과 규격을 검증하려면 골드펜 제품 목록을 등록하세요.`;
- $('openRisk').hidden=!CAT;val('uploadCat',CAT?'제품 목록 갱신':'제품 목록 올리기');
+ refreshModels();
+ $('openRisk').hidden=!CAT;val('uploadCat',baseCatalog?'제품 목록 갱신':'제품 목록 올리기');
  if(!CAT)$('riskPanel').hidden=true;
  if(!$('riskPanel').hidden)renderRisk();
 }
@@ -1611,7 +1669,11 @@ function issueView(x){
   const m=suggested(x.p);if(m&&m.id!==idOf(x.r?.모델번호))html+=`<div>주문 후보 ${codeButton(m.id)} ${esc(m.name)}</div>`;
  }
  if(x.st==='warn'&&!diff())html+=receipt?`<div>${badge('warn','예외 승인')} ${esc(receipt.by+' · '+receipt.reason)} <button class="btn ghost" data-undo="${x.key}">승인 취소</button></div>`:`<form class="approval" data-key="${x.key}"><input aria-label="승인자" name="who" maxlength="40" placeholder="승인자" required><input aria-label="승인 사유" name="why" maxlength="300" placeholder="CS 변경 내역 · 확인 근거" required><button class="btn">근거 기록 후 승인</button></form>`;
- if(x.st==='unknown'&&issues.some(i=>i.k==='모델'))html+='<button type="button" class="btn" data-reload-catalog>'+(CAT?'제품 목록 갱신':'제품 목록 올리기')+'</button>';
+ if(x.p&&x.r?.모델번호&&!diff()){
+  const m=catGet(x.r.모델번호);
+  if(!m)html+=`<div class="modelTools"><button type="button" class="btn primary" data-new-model="${x.key}">＋ 신제품 바로 등록</button><button type="button" class="btn" data-pick-model="${x.key}">엑셀에서 추가</button><button type="button" class="btn ghost" data-reload-catalog>${baseCatalog?'전체 목록 갱신':'전체 목록 올리기'}</button></div>`;
+  else if(m.manualConflict||m.manual)html+='<div class="modelTools"><button type="button" class="btn" data-new-model="'+x.key+'">'+(m.manualConflict?'등록 충돌 확인':'등록 정보 수정')+'</button></div>';
+ }
  const passed=unique((x.checks||[]).filter(t=>t.ok&&!issues.some(i=>i.k===t.k)).map(t=>t.k));
  if(passed.length)html+=`<details ${['ok','unknown'].includes(x.st)?'open':''}><summary>일치 항목 ${passed.length}개</summary><div class="cov">${passed.map(k=>`<span>${esc(k)} ✓</span>`).join('')}</div></details>`;
  return html;
@@ -1619,7 +1681,7 @@ function issueView(x){
 function goldText(r){
  if(!r)return '—';
  const m=catGet(r.모델번호)||referenceInfo(idOf(r.모델번호));
- return `<b>${esc(r.모델번호||'모델번호 없음')}</b><div>${esc(m?line([m.name,m.std]):'')}</div>${details(line([r.재질,r.색상,r.사이즈,r.수량+'개']))}${details(r.기타설명||'')}${details(line([r.접수번호,r.__row+'행']))}`;
+ return `<b>${esc(r.모델번호||'모델번호 없음')}</b>${m?.manual?'<span class="registered">직접 등록</span>':''}<div>${esc(m?line([m.name,m.std]):'')}</div>${details(line([r.재질,r.색상,r.사이즈,r.수량+'개']))}${details(r.기타설명||'')}${details(line([r.접수번호,r.__row+'행']))}`;
 }
 function rowView(x){
  const p=x.p,r=x.r;
@@ -1671,7 +1733,7 @@ function storeLog(){
  const R=state.result;if(!R)return true;
  const now=new Date().toISOString(),logs=localLogRead();
  if(!state.logId){state.logId=now+Math.random();state.logTs=now}
- const info=line(['v5.0.2',R.info,'발주 '+state.A.hash,'결과 '+state.B.hash,'제품 '+(CAT?.hash||'없음'),'규칙 '+checksum(JSON.stringify([VOCAB,$('optSkipX').checked,$('optSiteFilter').checked]))]);
+ const info=line(['v5.1.0',R.info,'발주 '+state.A.hash,'결과 '+state.B.hash,'제품 '+(CAT?.hash||'없음'),'규칙 '+checksum(JSON.stringify([VOCAB,$('optSkipX').checked,$('optSiteFilter').checked]))]);
  const entry={id:state.logId,ts:state.logTs,mode:R.mode,fileA:state.A.filename,fileB:state.B.filename,c:R.c,info,base:state.A.hash,done:!!state.done,doneBy:state.done?.by,doneAt:state.done?.at,lines:[...Array.from(state.links,([a,b])=>`추가 옵션 ${a}행 → ${b}행`),...issuesText()]};
  const rest=logs.filter(e=>e.id!==entry.id);
  rest.filter(e=>!e.done&&e.base===entry.base&&e.mode===entry.mode).forEach(e=>e.replaced=true);
@@ -1719,7 +1781,7 @@ async function load(side,file){
   if(action!==generation[side])return;
   const d=detect(parseWorkbook(buffer));d.filename=file.name;
   if(d.kind==='catalog'){
-   const raw=catFromTable(d);useCat(raw);catProblem='';
+   const raw=catFromTable(d);applyCatalog(raw);catProblem='';
    if(!writeLocal(catKey,raw))warning('목록을 이 탭에서만 사용 중입니다. 다음에 다시 등록하세요.');
    $('riskQuery').value='';state.cards.clear();renderCat();
   }else{
@@ -1730,7 +1792,7 @@ async function load(side,file){
   }
  }catch(e){
   if(action!==generation[side])return;
-  if(side==='C'){CAT=null;catProblem='목록 등록 실패 · 다시 등록하세요.';renderCat()}
+  if(side==='C'){catProblem='목록 등록 실패 · 다시 등록하세요.';renderCat()}
   else{state[side]=null;fileView(side);if(side==='A'){state.links.clear();state.cards.clear()}}
   msg(file.name+' · '+e.message);
  }finally{
@@ -1757,8 +1819,10 @@ async function copyTo(text,btn){
 }
 function boot(){
  decorate();
+ $('uploadCat').insertAdjacentHTML('beforebegin','<button class="btn" id="manageModels">직접 등록</button>');
+ bindModels();
  $('refList').innerHTML=refTable();
- try{const old=readLocal('gp-catalog-v1');useCat(readLocal(catKey)||(old?.m?{...old,legacy:!old.ver}:null))}catch{CAT=null;catProblem='기존 목록을 읽지 못했습니다.'}
+ try{const old=readLocal('gp-catalog-v1');applyCatalog(readLocal(catKey)||(old?.m?{...old,legacy:!old.ver}:null))}catch{applyCatalog(null);catProblem='기존 목록을 읽지 못했습니다.'}
  renderCat();renderLog();val('logWhere','이 브라우저에 최근 200회 저장');val('vocabWhere','이 브라우저에 저장');
  $('optReviewer').value=readLocal('gp-reviewer-5','');
  for(const s of ['A','B','C']){
@@ -1917,6 +1981,242 @@ function runTests(){
  val('testResult',`기본 규칙 ${results.filter(x=>x[1]).length} / ${results.length}개 통과`);
  $('testList').innerHTML=results.map(([k,v])=>`<p>${badge(v?'ok':'err',v?'통과':'실패')} ${esc(k)}</p>`).join('');
  if(!state.tests)warning('자동 점검에 실패했습니다. 도움말을 확인하세요. 검수 완료를 차단했습니다.');
+}
+
+
+
+// Keep the exported Excel catalog and user-entered models separate, including during self-tests.
+const manualKey='gp-manual-models-v1';
+let manual=[],baseCatalog=null,editing='',manualCorrupt=false;
+function normalizeModel(row){
+ const fields=['id','name','gender','std'];
+ if(!row||fields.some(k=>typeof row[k]!=='string'||/[\x00-\x1f]/.test(row[k])))throw Error('제품 정보를 읽을 수 없습니다.');
+ const id=idOf(row.id),name=simple(row.name),gender=row.gender,std=simple(row.std);
+ if(!id||!name||!clean(name)||id.length>100||name.length>160||std.length>100||!['','남','여','공용'].includes(gender))throw Error('모델번호와 제품명, 성별을 확인하세요.');
+ const inferred=facade.has(id)?'공용':sex(name,id);
+ if(inferred==='충돌'||gender&&inferred&&gender!==inferred)throw Error(id+'의 성별과 품명 또는 모델번호가 다릅니다.');
+ if(std&&!specText(partSpec(std))&&!INL.test(std))throw Error('규격은 3부, 4.25mm, A타입, [소]처럼 단위와 함께 입력하세요.');
+ if(verified.has(familyCode(id))&&clean(name)!=='알비레오'||/^JN3055R[LS]$/.test(id)&&(clean(name)!=='사나래'||partSpec(name,std).bu!=='1부'))throw Error('기존에 확인된 모델과 다릅니다. 제품 목록을 갱신하세요.');
+ return {id,name,gender,std};
+}
+function manualData(row){
+ const {id,name,gender,std}=row;
+ const nm=gender&&gender!=='공용'&&!sex(name,id)?name+'['+gender+']':name;
+ return [nm,0,INL.test(name+' '+std)&&!negativeInlay(name+' '+std)?1:0,std];
+}
+function validateModels(rows){
+ if(!Array.isArray(rows)||rows.length>5000)throw Error('직접 등록 목록은 최대 5,000개입니다.');
+ const seen=new Set(),cleaned=rows.map(normalizeModel);
+ for(const r of cleaned){
+  if(seen.has(r.id))throw Error('중복 모델번호가 있습니다. '+r.id);
+  seen.add(r.id);
+  const model=indexCat({m:{[r.id]:manualData(r)}}).items.get(r.id);
+  if(model.conflict||model.blocked||model.spec.bu.includes(' / ')&&!model.ref)throw Error(r.id+'의 제품명이나 규격이 서로 충돌합니다.');
+ }
+ return cleaned;
+}
+function applyCatalog(raw,rows=manual){
+ const m=Object.assign(Object.create(null),raw?.m||{});
+ const included=new Set();
+ for(const row of rows){
+  if(Object.hasOwn(m,row.id))included.add(row.id);
+  else m[row.id]=manualData(row);
+ }
+ const hash=checksum(JSON.stringify([raw?.hash||'',rows]));
+ useCat(rows.length?{...raw,m,at:raw?.at||'직접',hash}:raw);
+ for(const row of rows){
+  const item=catGet(row.id);if(!item)continue;
+  if(!included.has(row.id)){
+   item.manual=true;item.unisex=row.gender==='공용';
+   continue;
+  }
+  const local=indexCat({m:{[row.id]:manualData(row)}}).items.get(row.id);
+  const conflict=!local.keys.every(k=>item.keys.includes(k))||local.gender&&local.gender!==item.gender||
+    row.gender==='공용'&&item.gender||local.inlay&&!item.inlay||
+    Object.keys(fields).some(k=>local.spec[k]&&local.spec[k]!==item.spec[k]);
+  if(conflict){
+   item.conflict=item.manualConflict=true;
+   CAT.risks.unshift({key:row.id,list:[item],why:'직접 등록과 제품 목록 충돌'});
+  }else if(row.gender==='공용')item.unisex=true;
+ }
+ baseCatalog=raw;manual=rows;
+}
+function modelNotice(s='',error=false){
+ val('modelNotice',s);$('modelNotice').hidden=!s;$('modelNotice').classList.toggle('error',error);
+}
+function refreshModels(){
+ const n=manual.filter(r=>catGet(r.id)?.manualConflict).length;
+ val('manageModels','직접 등록'+(manual.length?' '+manual.length:'')+(n?' · 충돌 '+n:''));
+ if(n)$('catLine').insertAdjacentHTML('beforeend',` <b class="warnline">직접 등록과 충돌 ${n}건</b>`);
+ if(!baseCatalog&&manual.length)$('catLine').innerHTML=`<b class="warnline">직접 등록 ${manual.length}개</b>　골드펜 제품 목록도 올려 주세요.`;
+}
+function renderModels(){
+ const q=keyOf($('modelFilter').value);
+ $('modelBackup').disabled=!manual.length;
+ $('modelRows').innerHTML=manual.map((r,i)=>{
+  const m=catGet(r.id);
+  if(q&&!keyOf(r.id+' '+r.name).includes(q))return '';
+  const status=m?.manualConflict?'충돌 · 제품 목록 '+line([m.name,m.std]):m?.manual?'직접 등록':'제품 목록에 포함됨';
+  return `<div class="modelEntry"><div><b>${esc(r.id)}</b>　${esc(r.name)}<small class="${m?.manualConflict?'conflicting':''}">${esc(line([r.gender||sex(r.name,r.id),r.std,status]))}</small></div><button class="btn" data-edit-model="${i}">수정</button><button class="btn ghost" data-delete-model="${i}">삭제</button></div>`;
+ }).join('')||`<div class="empty">${q?'검색 결과가 없습니다.':'아직 직접 등록한 모델이 없습니다.'}</div>`;
+}
+function revealModels(list){
+ $('modelPick').hidden=true;
+ modelNotice();$('modelForm').hidden=list;$('modelManager').hidden=!list;
+ const d=$('modelDialog');if(!d.open)d.showModal();d.scrollTop=0;
+}
+function openModels(){
+ val('modelTitle','직접 등록한 제품');$('modelFilter').value='';renderModels();revealModels(true);
+}
+function editModel(row=null,x=null){
+ editing=row?.id||'';
+ val('modelTitle',editing?'제품 정보 수정':'신제품 직접 등록');
+ $('modelId').value=row?.id||idOf(x?.r?.모델번호);
+ $('modelName').value=row?.name||'';
+ $('modelSex').value=row?.gender||'';
+ $('modelSpec').value=row?.std||'';
+ $('modelSource').hidden=!x;
+ val('modelSource',x?'발주서　'+line([x.p?.prod,x.p?.gender])+'　·　골드펜 제품 상세를 확인하고 입력하세요.':'');
+ revealModels(false);modelPreview();$(x||row?'modelName':'modelId').focus();
+}
+function modelInput(){return {id:$('modelId').value,name:$('modelName').value,gender:$('modelSex').value,std:$('modelSpec').value}}
+function modelPreview(){
+ const r=modelInput(),g=r.gender||sex(r.name,idOf(r.id));
+ val('modelPreview',line([g?'성별 '+g:'성별 미확인',specText(partSpec(r.name,r.std))]));
+}
+function persistModels(rows){
+ if(state.busy.size)throw Error('파일을 읽은 뒤 다시 시도하세요.');
+ if(manualCorrupt)throw Error('저장된 직접 등록 목록을 읽지 못해 덮어쓰기를 중지했습니다.');
+ if((localStorage.getItem(manualKey)||'[]')!==JSON.stringify(manual))throw Error('다른 탭에서 등록 정보가 변경되었습니다. 새로고침한 뒤 다시 시도하세요.');
+ const data=validateModels(rows);
+ if(!writeLocal(manualKey,data))throw Error('저장 공간이 부족하거나 브라우저 저장이 차단되었습니다.');
+ applyCatalog(baseCatalog,data);state.cards.clear();renderCat();recalc();
+}
+function bindModelExcel(){
+ let target,result,choices=[],request=0;
+ const input=$('modelExcel');
+ function choose(x){
+  target=x;result=state.result;input.value='';input.click();
+ }
+ $('tbody').addEventListener('click',e=>{
+  const b=e.target.closest('[data-pick-model]');if(!b)return;
+  const x=state.result?.out[+b.dataset.pickModel];if(x&&x.p&&!catGet(x.r.모델번호))choose(x);
+ });
+ $('pickAgain').onclick=()=>{input.value='';input.click()};
+ $('modelDialog').addEventListener('close',()=>{request++;choices=[]});
+ input.onchange=async()=>{
+  const file=input.files[0];if(!file||!target)return;
+  const action=++request;
+  revealModels(false);$('modelForm').hidden=true;$('modelPick').hidden=false;
+  val('modelTitle','엑셀에서 신제품 추가');val('modelSelection','');
+  $('pickSave').disabled=true;choices=[];
+  const id=idOf(target.r.모델번호);
+  modelNotice(id+' 모델을 찾고 있습니다.');
+  try{
+   const buf=await file.arrayBuffer();
+   if(action!==request)return;
+   if(!result||result!==state.result)throw Error('검사 결과가 변경되었습니다. 창을 닫고 다시 선택하세요.');
+   const d=detect(parseWorkbook(buf));
+   if(d.kind!=='catalog')throw Error('모델번호와 품명 열이 있는 골드펜 제품 목록을 선택하세요.');
+   const ids=unique([id,...result.out.filter(x=>x.u===target.u&&x.r&&x.p&&!catGet(x.r.모델번호)).map(x=>idOf(x.r.모델번호))]);
+   const rows=d.rows.filter(r=>ids.includes(idOf(r.모델번호)));
+   if(!rows.some(r=>idOf(r.모델번호)===id&&norm(r.품명)))throw Error(file.name+'에 '+id+'의 품명이 없습니다. 해당 번호가 있는 제품 목록을 선택하거나 직접 등록하세요.');
+   const raw=catFromTable({rows}),index=indexCat(raw),omitted=[];
+   for(const key of ids){
+    const m=index.items.get(key);if(!m)continue;
+    try{
+     if(m.dead||m.blocked||m.conflict)throw Error(key+' · 단종, 주문 금지 또는 제품 정보 충돌로 등록할 수 없습니다.');
+     const std=line([specText(partSpec(m.std))?m.std:'',m.inlay&&!INL.test(m.name)?'기본안막':'']);
+     const [row]=validateModels([{id:key,name:m.name,gender:'',std}]);
+     choices.push(row);
+    }catch(err){if(key===id)throw err;omitted.push(err.message)}
+   }
+   modelNotice(file.name+' · '+target.p.prod+' 주문의 미등록 모델입니다. 선택한 번호만 추가합니다. '+omitted.join(' '));
+   $('modelSelection').innerHTML=choices.map((m,i)=>`<label><input type="checkbox" value="${i}" ${i===0?'checked':''}><span><b>${esc(m.id)}</b>　${esc(m.name)}<small>${esc(line([sex(m.name,m.id),m.std]))}</small></span></label>`).join('')+'<p class="modelMeta">제품명과 규격을 확인하세요. 저장하면 현재 검수의 승인 내역이 초기화됩니다.</p>';
+   $('pickSave').disabled=false;
+  }catch(err){modelNotice(err.message,true)}
+ };
+ $('pickSave').onclick=()=>{
+  try{
+   if(result!==state.result)throw Error('검사 결과가 변경되었습니다. 창을 닫고 다시 선택하세요.');
+   const add=Array.from($('modelSelection').querySelectorAll('input:checked'),b=>choices[+b.value]);
+   if(!add.length)throw Error('등록할 모델을 선택하세요.');
+   if(add.some(r=>catGet(r.id)))throw Error('이미 등록된 모델이 있습니다. 검수 결과에서 다시 선택하세요.');
+   persistModels([...add,...manual]);
+   const summary=add.map(row=>row.id+' '+(state.result?.out.filter(x=>idOf(x.r?.모델번호)===row.id).map(x=>label[x.st]).join(', ')||'저장됨'));
+   openModels();modelNotice('등록 후 재검사　'+line(summary));
+  }catch(err){modelNotice(err.message,true)}
+ };
+}
+function bindModels(){
+ bindModelExcel();
+ window.addEventListener('storage',e=>{
+  if(e.key!==manualKey)return;
+  try{
+   applyCatalog(baseCatalog,validateModels(JSON.parse(localStorage.getItem(manualKey)||'[]')));
+   manualCorrupt=false;
+   if($('modelDialog').open)$('modelDialog').close();
+   state.cards.clear();renderCat();recalc();
+   warning('다른 탭에서 직접 등록 정보가 변경되어 다시 검사했습니다.');
+  }catch{manualCorrupt=true;warning('변경된 등록 정보를 읽지 못했습니다. 다른 탭에서 저장한 정보를 확인하세요.')}
+ });
+ try{manual=validateModels(JSON.parse(localStorage.getItem(manualKey)||'[]'))}
+ catch{manualCorrupt=true;warning('직접 등록 목록을 읽을 수 없습니다. 브라우저 저장 설정을 확인하세요.')}
+ $('manageModels').onclick=openModels;
+ $('modelClose').onclick=()=>$('modelDialog').close();
+ $('modelFilter').oninput=renderModels;
+ $('modelNew').onclick=()=>editModel();
+ $('modelBack').onclick=openModels;
+ $('modelForm').oninput=modelPreview;
+ $('tbody').addEventListener('click',e=>{
+  const b=e.target.closest('[data-new-model]');if(!b)return;
+  const x=state.result?.out[+b.dataset.newModel];if(!x)return;
+  const r=manual.find(r=>r.id===idOf(x.r.모델번호));
+  if(r&&catGet(r.id)?.manualConflict){openModels();$('modelFilter').value=r.id;renderModels()}
+  else editModel(r,x);
+ });
+ $('modelForm').onsubmit=e=>{
+  e.preventDefault();
+  try{
+   const row=normalizeModel(modelInput());
+   if(row.id!==editing&&catGet(row.id))throw Error('이미 등록된 모델번호입니다. '+describe(catGet(row.id)));
+   if(row.id===editing&&baseCatalog?.m?.[row.id])throw Error('제품 목록에 있는 번호입니다. 직접 등록 정보를 삭제하면 제품 목록만 사용합니다.');
+   persistModels([row,...manual.filter(r=>r.id!==editing)]);
+   const hits=state.result?.out.filter(x=>idOf(x.r?.모델번호)===row.id)||[];
+   const message=row.id+' 저장 완료'+(hits.length?' · 재검사 결과 '+hits.map(x=>label[x.st]).join(', '):'');
+   openModels();modelNotice(message);
+  }catch(err){modelNotice(err.message,true)}
+ };
+ $('modelRows').onclick=e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.editModel!=null){editModel(manual[+b.dataset.editModel]);return}
+  const i=+b.dataset.deleteModel,r=manual[i];if(!r)return;
+  if(!confirm(r.id+' '+r.name+' 직접 등록 정보를 삭제하고 다시 검사할까요? 골드펜 제품 목록은 그대로 유지됩니다.'))return;
+  try{persistModels(manual.filter((_,j)=>j!==i));openModels();modelNotice(r.id+' 직접 등록 정보를 삭제했습니다.')}catch(err){modelNotice(err.message,true)}
+ };
+ $('modelBackup').onclick=()=>{
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([JSON.stringify({format:manualKey,models:manual},null,2)],{type:'application/json'}));
+  a.download='goldpen-models.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+ };
+ $('modelRestore').onclick=()=>$('modelImport').click();
+ $('modelImport').onchange=async e=>{
+  const file=e.target.files[0];e.target.value='';if(!file)return;
+  try{
+   if(file.size>5000000)throw Error('백업 파일은 5MB까지 지원합니다.');
+   const backup=JSON.parse(await file.text());
+   if(backup.format!==manualKey)throw Error('직접 등록 제품의 백업 파일을 선택하세요.');
+   const incoming=validateModels(backup.models),add=[];
+   for(const r of incoming){
+    const old=manual.find(x=>x.id===r.id);
+    if(old&&JSON.stringify(old)!==JSON.stringify(r))throw Error(r.id+'의 기존 등록과 내용이 달라 가져오기를 중단했습니다.');
+    if(!old)add.push(r);
+   }
+   if(!add.length){modelNotice('새로 추가할 제품이 없습니다.');return}
+   if(!confirm('직접 등록 '+add.length+'개를 추가하고 다시 검사할까요? 기존 승인 내역이 초기화됩니다.'))return;
+   persistModels([...add,...manual]);openModels();modelNotice(add.length+'개를 불러왔습니다.');
+  }catch(err){modelNotice(err instanceof SyntaxError?'올바른 JSON 백업 파일을 선택하세요.':err.message,true)}
+ };
 }
 
 
