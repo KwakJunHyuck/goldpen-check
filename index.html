@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>골드펜 주문 검수 · TWINKRING v5.1.0</title>
+<title>골드펜 주문 검수 · TWINKRING v5.1.1</title>
 <style>
   /* 디자인 토큰 — Astryx Stone 테마(표면·글자·모서리·그림자·글꼴) + Neutral 테마(상태 색) */
   :root{
@@ -411,7 +411,7 @@ body:not(.compared) #tab-check>.drops{order:0}
     <div class="brand">
       <svg width="34" height="24" viewBox="0 0 34 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="var(--gold)" stroke-width="2.4"/><circle cx="22" cy="12" r="8.5" fill="none" stroke="var(--ink)" stroke-width="2.4"/><path d="M15.6 4.6a8.5 8.5 0 0 1 0 14.8" fill="none" stroke="var(--gold)" stroke-width="2.4"/></svg>
       <div class="wm"><b>TWINKRING</b><span>트윈클링 · 주문 입력 검수</span></div>
-      <span class="chip-int">내부용 · v5.1.0</span>
+      <span class="chip-int">내부용 · v5.1.1</span>
     </div>
     <nav class="tabs" role="tablist" aria-label="화면">
       <button type="button" role="tab" id="tabBtn-check" aria-controls="tab-check" aria-selected="true">검수</button>
@@ -591,7 +591,7 @@ body:not(.compared) #tab-check>.drops{order:0}
 <h2 class="sec">제품별 확인 기준</h2><div class="panel help"><p>르네는 크기 표기가 없으면 기본형, (소)는 소형입니다. 미라그로 [1/2부]는 공용 모델이므로 1부·2부 단독 주문은 실제 제작 부수를 추가 확인합니다. 디오브제 4391R은 기본형으로 2.5mm만 확인되어 부수를 추정하지 않습니다. 발주 부수가 명시됐는데 제품 정보가 불충분하면 완료를 보류합니다.</p>
 <p>번호의 대괄호와 소괄호도 보존합니다. 확인된 제품에는 아래 규칙을 적용하며 다른 제품은 제품 목록을 따릅니다. 목록의 품명에 구분이 없다면 모델별 <b>검수규격</b> 열에 확인된 부수, 대·중·소, 폭, 타입을 넣어 다시 올릴 수 있습니다.</p><details><summary>남녀 모델번호 32개 확인하기</summary><div id="refList"></div></details></div>
 <h2 class="sec">자동 점검</h2><div class="panel help"><div class="rowbar"><span id="testResult"></span><button id="runTests" class="btn">다시 시험하기</button></div><details><summary>시험 항목 보기</summary><div id="testList"></div></details></div>
-<h2 class="sec">변경 내역</h2><div class="help panel changelog"><ul><li class="now"><span class="v">v5.1.0</span><span>신제품을 검수 결과에서 직접 입력하거나 제품 엑셀에서 선택해 저장하고 재검사합니다. 등록 정보 백업과 충돌 확인을 지원합니다.</span></li><li><span class="v">v5.0.2</span><span>2026-12-17 · 남녀 공용 파사드, 단품, 겉면 각인, 큐빅, 메인 스톤 부수 및 상품 선택에 포함된 색상 대조를 개선했습니다.</span></li>
+<h2 class="sec">변경 내역</h2><div class="help panel changelog"><ul><li class="now"><span class="v">v5.1.1</span><span>2026-12-17 · 예전에 저장된 제품 목록(기성사이즈 없음) 때문에 미검증이 뜨면, 원인과 해결 방법(제품 목록 다시 올리기)을 그 자리에서 알려줍니다.</span></li><li><span class="v">v5.1.0</span><span>신제품을 검수 결과에서 직접 입력하거나 제품 엑셀에서 선택해 저장하고 재검사합니다. 등록 정보 백업과 충돌 확인을 지원합니다.</span></li><li><span class="v">v5.0.2</span><span>2026-12-17 · 남녀 공용 파사드, 단품, 겉면 각인, 큐빅, 메인 스톤 부수 및 상품 선택에 포함된 색상 대조를 개선했습니다.</span></li>
 
       <li ><span class="v">v5.0<span class="d">2026-12-15</span></span><span><b>규격 검사와 "미검증"</b> — 사나래 [3부] 주문을 1부 모델로 넣은 것을 놓친 문제(상품명의 [3부]를 지우고 비교했음)를 고쳤습니다. ① 상품명·제품 목록의 품명·기성사이즈에서 <b>부수·폭(mm)·타입</b>을 따로 뽑아 비교하고, 틀리면 맞는 모델을 알려줍니다. 부수 표기가 없는 주문인데 부수가 여러 개인 상품이면 확인으로 올립니다. ② 검사하지 못한 것(제품 목록 없음·목록에 없는 모델번호·이름을 못 찾은 상품)은 <b>미검증</b>으로 따로 세고, 초록색 일치로 보이지 않습니다. 모델번호 빈칸은 불일치. ③ <b>불일치·누락·추가</b>는 골드펜을 고쳐 다시 올리는 게 원칙이고, 고칠 수 없는 사정이면 <b>사유를 적어야</b> 넘어가며 사유는 기록에 남습니다. ④ 이름이 정확히 같은 모델을 먼저 찾습니다(사나래 ≠ 사나래플러스). ⑤ 실버 도금 주문에 "무도금·도금x"를 적으면 불일치(전에는 "무도금" 속 "도금"을 도금으로 읽었음). ⑥ 골드펜 <b>수량</b>이 발주보다 많으면 불일치. ⑦ 잘못된 파일을 올리면 이전 결과를 지웁니다. ⑧ 입력 카드: 주문 규격에 맞는 모델만 후보로, 모델번호 <b>복사 버튼</b>, 부수·타입이 여러 개인 상품에 <b>주의 표시</b>. 결과 표의 모델번호 옆에 품명·기성사이즈 표시. ※ 제품 목록을 한 번 다시 올려야 폭(mm) 검사가 켜집니다.</span></li>
       <li><span class="v">v4.1<span class="d">2026-11-18</span></span><span><b>1+1 스톤</b> — 한쪽에 고른 "1+1" 스톤이 반대쪽 반지에 들어갈 때, 사이즈가 작아 1부 대신 <b>SV랩</b>으로 넣은 경우도 정상으로 봅니다(예: 아리나 — 남 1부, 여 SV랩).</span></li>
@@ -1063,7 +1063,7 @@ function modelChecks(p,m){
   else if(a&&b&&a!==b&&!(k==='bu'&&sharedMatches(a,b)))add('err',field,a,b,'골드펜 모델을 수정하고 다시 검사하세요.');
   else if(a&&b)checks.push({k:field,ok:true});
   else if(k==='bu'&&m.ref?.name==='디오브제'&&m.ref.kind==='기본형'&&!a&&p.spec.mm==='2.5mm')continue;
-  else if(a&&!b||!a&&(k==='variant'&&b||k==='bu'&&b||distinct.size>1||k==='type'&&b||k==='style'&&b||k==='cubic'&&b))add('unknown',field,a||'발주 미표기',b||'품명 미표기','양쪽 규격을 확인할 수 없습니다.');
+  else if(a&&!b||!a&&(k==='variant'&&b||k==='bu'&&b||distinct.size>1||k==='type'&&b||k==='style'&&b||k==='cubic'&&b))add('unknown',field,a||'발주 미표기',b||(CAT?.legacy&&!m.std?'기성사이즈 없음(예전 목록)':'품명 미표기'),CAT?.legacy&&!m.std?'예전에 저장된 제품 목록이라 기성사이즈(1부·3mm 등)가 없습니다 — 제품 목록 엑셀을 다시 올리면 해결됩니다.':'양쪽 규격을 확인할 수 없습니다.');
  }
  if(m.ref?.inside==null&&p.material!=='SV925'&&same.some(x=>x.inlay!==m.inlay&&x.spec.bu===m.spec.bu&&x.spec.variant===m.spec.variant&&x.spec.type===m.spec.type)&&m.inlay!==p.inlay)add('err','안막 모델',p.inlay?'안막':'일반',m.inlay?'안막':'일반');
  specChecks(p,m,issues,checks);
@@ -1733,7 +1733,7 @@ function storeLog(){
  const R=state.result;if(!R)return true;
  const now=new Date().toISOString(),logs=localLogRead();
  if(!state.logId){state.logId=now+Math.random();state.logTs=now}
- const info=line(['v5.1.0',R.info,'발주 '+state.A.hash,'결과 '+state.B.hash,'제품 '+(CAT?.hash||'없음'),'규칙 '+checksum(JSON.stringify([VOCAB,$('optSkipX').checked,$('optSiteFilter').checked]))]);
+ const info=line(['v5.1.1',R.info,'발주 '+state.A.hash,'결과 '+state.B.hash,'제품 '+(CAT?.hash||'없음'),'규칙 '+checksum(JSON.stringify([VOCAB,$('optSkipX').checked,$('optSiteFilter').checked]))]);
  const entry={id:state.logId,ts:state.logTs,mode:R.mode,fileA:state.A.filename,fileB:state.B.filename,c:R.c,info,base:state.A.hash,done:!!state.done,doneBy:state.done?.by,doneAt:state.done?.at,lines:[...Array.from(state.links,([a,b])=>`추가 옵션 ${a}행 → ${b}행`),...issuesText()]};
  const rest=logs.filter(e=>e.id!==entry.id);
  rest.filter(e=>!e.done&&e.base===entry.base&&e.mode===entry.mode).forEach(e=>e.replaced=true);
