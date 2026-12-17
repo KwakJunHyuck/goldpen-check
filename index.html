@@ -3,10 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-</head>
-<body>
-<title>골드펜 입력 검수</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Montserrat:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;600;700&display=swap">
+<title>골드펜 주문 검수 · TWINKRING v5.0.1</title>
 <style>
   /* 디자인 토큰 — Astryx Stone 테마(표면·글자·모서리·그림자·글꼴) + Neutral 테마(상태 색) */
   :root{
@@ -259,14 +256,109 @@
   @media (max-width:560px){.changelog li{grid-template-columns:1fr}}
   .foot{color:var(--ink-3);font-size:11.5px;text-align:center;margin-top:4px}
   @media (prefers-reduced-motion:reduce){*{transition:none!important}}
-</style>
 
+:root{--f-body:Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;--f-head:var(--f-body);--f-mono:Consolas,monospace;--r-el:7px;--r-box:11px;--shadow:0 1px 3px #223e4c06;--shadow-high:0 4px 22px #182c3a16}
+@media(prefers-color-scheme:light){:root{--bg:#f5f6f8;--ink:#172737;--ink-2:#455766;--ink-3:#637381;--accent:#183b46;--gold:#886127;--gold-soft:#f9f1e2;--err:#b12721;--err-soft:#fff0ed;--ok:#106b51;--ok-soft:#e6f5ee;--warn:#8a5109;--warn-soft:#fff4dd;--sunken:#f6f8fa;--line:#dce3e7;--line-strong:#bdcbd1;--skip:#637381}}
+body{word-break:keep-all;overflow-wrap:anywhere;letter-spacing:-.012em}
+.appbar .in,.wrap{max-width:1272px;padding-inline:28px}.appbar .in{padding-block:13px}.brand .wm{gap:3px}
+h1{font-size:25px;letter-spacing:-.045em;line-height:1.3;margin:0 0 5px}
+.pagehead{padding:5px 0}.tabs,.tabs button{border-radius:8px}.tabs button{padding:7px 19px}
+button,.drop,.tile,summary{transition:background .15s,border-color .15s,transform .15s;cursor:pointer}
+button:active:not(:disabled){transform:translateY(1px)}
+#catalogBox{padding:12px 16px}.catline{font-size:14px}.catline strong{color:var(--ink)}
+#riskPanel{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+#riskList{max-height:310px;overflow:auto;margin:10px 0}.riskRow{display:grid;grid-template-columns:22% 1fr;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:13px}
+input[type=search],select,.approval input{background:var(--panel);border:1px solid var(--line-strong);min-width:0;max-width:100%;border-radius:7px;padding:8px 10px;color:var(--ink);font:inherit}
+.stepper{gap:0;overflow:hidden;border:1px solid var(--line);background:var(--panel);border-radius:var(--r-box)}
+.step,.step.now{border:0;border-radius:0;box-shadow:none}.step+.step{border-left:1px solid var(--line)}.step.now{background:var(--gold-soft)}
+.drop{min-width:0;padding:18px 50px 18px 20px;justify-content:center;gap:5px}.drop .label{font-size:17px}.drop .hint{font-size:13px}.drop:after{content:'↑';position:absolute;right:17px;top:calc(50% - 17px);background:var(--sunken);border:1px solid var(--line);border-radius:50%;width:34px;height:34px;display:grid;place-items:center;font:bold 19px Arial;pointer-events:none}.drop.loaded:after{content:'✓';color:var(--ok);background:var(--ok-soft);border:0}
+.drop.loaded{min-height:0;padding-block:12px}.drop.loaded .label{font-size:14px}.drop.loaded .eyebrow{display:none}
+#catalogBox.over,.drop.over{outline:2px solid var(--gold)}
+.verdict{font-size:18px;gap:6px 16px}.verdict.idle{border-left:4px solid var(--gold)}.verdict small{font-size:13px}
+.tiles{grid-template-columns:repeat(7,minmax(0,1fr))}.tile .n{font-size:23px;font-weight:700}.tile{padding:12px 14px;flex-direction:row;align-items:center;justify-content:space-between;gap:5px}.tile:before,.tile.active:after{display:none}
+.tile.unknown{--c:var(--warn)}.tile.skip{--c:var(--ink-2)}.tile .t{font-size:13px;font-weight:600}
+.pill.unknown{--pc:var(--warn);--pb:var(--warn-soft)}.pill{padding:4px 8px;font-size:12px}
+table{table-layout:fixed}th{font-size:12px;color:var(--ink-2)}th:nth-child(1){width:9%}th:nth-child(2){width:10%}th:nth-child(3){width:22%}th:nth-child(4){width:23%}
+td{padding:16px 12px;line-height:1.6;font-size:13.5px}td.who{white-space:normal}
+.detailText,td small{display:block;color:var(--ink-3);font-size:12px;line-height:1.55;margin-top:4px}
+.issue{display:flex;gap:5px 8px;align-items:center;flex-wrap:wrap;margin-bottom:7px}.issue b,.hotText{color:var(--err)}.issue.warn b,.issue.unknown b,.warning{color:var(--warn)}
+.issue .actual{font-weight:700;color:var(--err);background:var(--err-soft);padding:1px 5px;border-radius:4px}.issue.warn .actual,.issue.unknown .actual{color:var(--warn);background:var(--warn-soft)}
+.issue small{width:100%;margin-top:0}
+tr[data-status=err] td:first-child,tr[data-status=miss] td:first-child{box-shadow:inset 3px 0 var(--err)}
+summary{padding:4px 0;font-weight:600}td summary{font-weight:500;font-size:12px;color:var(--ink-2)}
+.cardlist{grid-template-columns:repeat(auto-fill,minmax(min(100%,365px),1fr))}.card{padding:16px;gap:10px}.card .ln{font-size:14px}.card .memo{font-size:12.5px}
+.card .nm{font-size:16px}.card .alert{background:var(--warn-soft);padding:8px;border-radius:6px}.card .g{padding-block:3px}
+.copyCode{border:1px solid var(--line-strong);border-radius:5px;background:var(--panel);font-weight:600;font-size:13px;padding:5px 8px;margin:5px 0}
+.copyCode:hover{border-color:var(--gold);color:var(--gold)}.card.doneCard{opacity:.7}
+.approval{display:flex;flex-direction:column;gap:5px;align-items:flex-start}.approval input{width:100%;font-size:13px}
+.actionbar{border-color:var(--line-strong);padding:12px 16px}.actionbar #finishNote{font-weight:600}
+#tab-help{display:grid;gap:15px}.help{line-height:1.8}.help h2{margin:0}#links label{flex-wrap:wrap}
+#msg:not([hidden]),#storageWarning:not([hidden]){background:var(--err-soft);padding:14px;border-radius:8px}
+@media(max-width:1050px){.tiles{grid-template-columns:repeat(4,minmax(0,1fr))}td,th{padding:10px 7px}.wrap,.appbar .in{padding-inline:16px}}
+@media(max-width:820px){.appbar{position:static}thead{display:none}table,tbody{display:block}tr{display:grid;grid-template-columns:1fr 1fr;border-bottom:2px solid var(--line);padding:10px}td{display:block;border:0;padding:7px;min-width:0}td:nth-child(3):before,td:nth-child(4):before{content:attr(data-caption);display:block;font-size:11px;color:var(--ink-3);margin-bottom:6px}td:last-child{grid-column:1/-1;border-top:1px solid var(--line)}.actionbar #finishNote{flex:1 1 100%}.actionbar{bottom:4px}.cardbar span{min-width:180px}.step b{font-size:11px}}
+@media(max-width:560px){.wrap,.appbar .in{padding-inline:12px}.wrap{padding-top:10px}#tab-check{gap:10px!important}.tabs button{padding-inline:6px}.step{padding:9px 3px}.step b{font-size:10px}.pagehead .lede{display:none}h1{font-size:21px}.drop{min-height:92px;padding:12px 48px 12px 12px}.tiles{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}.tile{padding:8px 2px;flex-direction:column-reverse}.tile .n{font-size:17px}.tile .t{font-size:11px}.actionbar{padding:9px;gap:6px}.actionbar input[type=text]{width:84px}.actionbar .btn{padding:7px 9px}#retry{width:100%}.actionbar #finishNote{font-size:12px}.catline{font-size:13px}.log .row{grid-template-columns:1fr auto}.riskRow{display:block}.drop .label{font-size:15px}#catalogBox{padding:10px}.card .top{flex-wrap:wrap}.card .ln{grid-template-columns:29px minmax(0,1fr)}.card .todo span{white-space:normal}.btn{min-height:37px}#search{width:100%}}
+
+
+
+:root{--teal:#076457;--r-box:14px;--r-el:9px;--ink-3:#627277}
+@media(prefers-color-scheme:light){:root{--ink:#172729;--ink-2:#485a60;--bg:#f3f6f6;--panel:white;--sunken:#f6f8f8;--line:#dce4e4;--line-strong:#c9d5d4;--gold:#936328;--gold-soft:#fcf3df;--accent:var(--teal);--ok:#066152;--ok-soft:#e6f4ef;--err:#b32f28;--err-soft:#fff1ed;--warn:#92510c;--warn-soft:#fff5e2;--shadow:0 1px 2px #223a3910}}
+@media(prefers-color-scheme:dark){:root{--teal:#8adbc4;--ink-3:#a8b5ba;--accent:#9de1ce;--on-accent:#102722;--bg:#101719;--panel:#192326;--sunken:#131c20;--line:#304145;--line-strong:#526164;--ink:#eff5f4;--ink-2:#c3cece;--gold:#ebc483}}
+html{scroll-padding:90px 0 115px}body{letter-spacing:-.015em}.ico{vertical-align:middle;flex:none}.btn,.tabs button{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:38px;font-weight:600}.btn:hover:not(:disabled){border-color:var(--teal);transform:translateY(-1px)}.btn:active:not(:disabled){transform:translateY(0)}
+.wrap,.appbar .in{max-width:1240px}.appbar .in{padding-block:13px}.tabs{background:transparent;border:0;padding:0}.tabs button{font-size:14px;padding-inline:17px}.tabs button[aria-selected=true]{background:var(--ok-soft);color:var(--ok);box-shadow:none}.tabs button:hover{background:var(--sunken)}
+.chip-int{border-color:var(--line);color:var(--ink-3);background:var(--sunken);font-size:11px;letter-spacing:0;padding:3px 8px}
+.brand .wm b{font-size:15px;font-weight:750;letter-spacing:.21em}.brand .wm span{font-size:11px;color:var(--ink-3)}
+.wrap{padding-top:30px}.pagehead{justify-content:flex-start;padding:3px 0 7px;gap:8px}.pagehead>div{margin-right:auto}
+h1{font-size:30px;margin:2px 0 6px;letter-spacing:-.05em}.lede{font-size:14px;color:var(--ink-3)}.eyetext{display:none}#btnReset{padding:8px 13px}
+#catalogBox{padding:11px 16px;box-shadow:none;border-radius:11px}#catalogBox .rowbar{gap:8px}.catalogIcon{display:flex;color:var(--ink-2);margin-right:4px}.catline{flex-basis:245px;font-size:13px}.catline strong{font-size:14px}.catline .warnline{color:var(--ink);font-size:14px}.warning{font-weight:600}#uploadCat{background:var(--accent);color:var(--on-accent);border:0}
+#tab-check{gap:15px!important}#tab-check>.stepper{order:0;position:relative;border:0;box-shadow:none;gap:0;align-items:center;background:none;padding:4px 0}
+.step,.step.now{background:transparent;border:0!important;flex-direction:row;padding:0;align-items:center;justify-content:flex-start;min-height:42px;gap:9px}.step small{display:none}.step b{font-size:13px;white-space:nowrap}.step.now b{color:var(--teal)}.step .no{position:static;transform:none;flex-shrink:0;margin:0;width:27px;height:27px;border:1px solid var(--line-strong);font-size:12px;font-weight:700}.step.now .no,.step.done .no{background:var(--teal);border-color:var(--teal);color:var(--panel)}.step.now .no{outline:4px solid var(--ok-soft);outline-offset:0}.stepper{grid-template-columns:1.08fr 1fr 1.2fr .89fr max-content}
+.step:not(:last-child)::after{content:'';height:1px;background:var(--line-strong);flex:1;margin:0 16px 0 6px}.step.done::after{background:var(--teal)}
+.drops{gap:16px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.drop{background:var(--panel);border:1px solid var(--line);box-shadow:var(--shadow);border-radius:var(--r-box);padding:30px 55px 30px 103px;min-height:170px;gap:6px;isolation:isolate}
+.drop::after{display:none}.drop::before{content:'';display:block;position:absolute;inset:7px;border:1px dashed var(--line-strong);border-radius:10px;z-index:-1}.drop:hover:before{border-color:var(--teal)}.drop input{z-index:1}
+.drop .eyebrow{text-transform:none;font-size:12px;letter-spacing:0;color:var(--teal);font-weight:700}.drop .label{font-size:20px;letter-spacing:-.03em;font-weight:700}.drop .hint{font-size:13px}.drop:focus-within{outline:2px solid var(--teal)}.drop:hover,.drop.over{background:var(--panel);border-color:var(--teal);box-shadow:0 5px 17px #2037380a}
+.docIcon,.upMark{position:absolute;display:grid;place-items:center;color:var(--teal);top:50%;transform:translateY(-50%);pointer-events:none}
+.docIcon{left:26px;width:61px;height:61px}.docIcon svg{width:100%;height:100%}#dropB .docIcon,#dropB .eyebrow{color:var(--gold)}.upMark{right:22px;border-radius:9px;width:34px;height:34px;background:var(--sunken);color:var(--ink-2)}
+.drop.loaded{min-height:102px;padding-left:70px}.drop.loaded:before{display:none}.drop.loaded .docIcon{width:39px;height:39px;left:16px}.drop.loaded .label{font-size:16px}.drop.loaded .file{font-size:13px}
+.verdict.idle{border:0;box-shadow:none;padding:8px 0;background:none;justify-content:center;color:var(--ink-3);font-size:13px}
+body:not(.compared) #tab-check>.drops{order:0}
+.compared:not(.openFiles) .drops,.compared:not(.openFiles) #stepper,.compared .pagehead .lede{display:none}
+.compared .wrap{padding-top:18px}.compared .pagehead{padding-block:0}.compared h1{font-size:24px}.compared #tab-check{gap:12px!important}
+.compared:not(.openFiles) #catalogBox:not(:has(.warnline)){display:none}
+.compared:not(.openFiles) #cardsPanel:not([open]){padding-block:9px;box-shadow:none;background:var(--panel)}
+#cardsPanel summary{font-size:14px}#cardsPanel summary .ico{color:var(--teal)}#cardsPanel>summary::after{color:var(--teal);font-weight:600}
+#verdict:not(.idle),.compared #verdict{flex-wrap:nowrap;align-items:center;justify-content:flex-start;gap:14px;padding:18px 20px;border-radius:14px}
+.symbol{display:grid;place-items:center;flex-shrink:0;padding:9px;background:var(--panel);border-radius:11px}
+.headline{flex:1;min-width:0}.headline>div{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px}.headline strong{font-size:20px;font-weight:750;letter-spacing:-.035em}.headline small{font-weight:600}.headline>span{display:block;font-size:14px;font-weight:500;margin-top:3px;color:var(--ink)}.jump{background:var(--panel);border-color:transparent}
+.tile{padding:14px;box-shadow:var(--shadow);border-radius:11px}.tile[data-st=err],.tile[data-st=unknown]{border-color:color-mix(in srgb,var(--c) 20%,var(--line))}.tile.active{border-color:var(--c)}.tile:hover{transform:translateY(-1px);box-shadow:var(--shadow)}.tile .n{font-size:22px}.tile .t{font-weight:600}
+#results{box-shadow:var(--shadow)}.results .bar{background:var(--panel);padding:12px 16px;font-size:13px}#search{order:-1;width:228px;background:var(--sunken);border-color:var(--line)}#colInfo{font-size:12px;color:var(--ink-3)}.results th{background:var(--sunken);font-size:12px;color:var(--ink-2);padding-block:11px}
+.issue{font-size:14px}.issue b{font-size:13px}.issue .actual{padding:2px 7px;border-radius:6px}.issue small{font-size:13px;color:var(--ink-2)}td small,.detailText{font-size:12.5px}.pill{font-weight:650;font-size:12px}.copyCode{color:var(--teal);border-color:var(--line);background:var(--ok-soft);font-size:12px}.copyCode:hover{color:var(--teal);border-color:var(--teal)}
+#finishBar{box-shadow:0 0 0 9px var(--bg),0 9px 22px #2235300d;bottom:9px;padding:13px 16px;min-height:67px}#btnFinish{min-width:110px}#btnFinish:disabled{opacity:1;background:var(--sunken);color:var(--ink-3);border-color:var(--line)}.actionbar input[type=text]{min-height:38px}.actionbar #finishNote{color:var(--ink)}
+.help{padding:20px}#tab-help .sec{margin-top:7px;font-size:18px}
+@media(max-width:960px){.drop{padding:22px 22px 22px 78px;min-height:145px}.drop .label{font-size:17px}.docIcon{width:44px;height:44px;left:18px}.upMark{display:none}.step:not(:last-child)::after{margin:0 7px 0 1px}.step b{font-size:12px}.step .no{width:23px;height:23px}.step{gap:6px}.tile{padding:10px}.tabs button{padding-inline:11px}.drop.loaded{padding-right:18px}}
+@media(max-width:820px){.pagehead .lede{font-size:13px}.appbar .in{gap:10px}.tabs{gap:0}.tabs button{padding-inline:9px}.stepper{grid-template-columns:repeat(5,minmax(0,1fr))}.step{flex-direction:column;gap:5px;padding:4px 0}.step:not(:last-child)::after{position:absolute;top:15px;width:calc(100% - 43px);left:calc(50% + 20px);margin:0}.step b{white-space:normal}.appbar .in{padding-bottom:10px}.actionbar #finishNote{flex-basis:100%}#finishBar{padding:10px;gap:7px}.compared .wrap{padding-top:12px}.pagehead{flex-wrap:wrap}#catalogBox .rowbar{gap:5px}.step.now .no{outline-width:2px}html{scroll-padding-top:12px}}
+@media(max-width:680px){.drops{grid-template-columns:1fr;gap:10px}.drop{min-height:124px;padding-block:18px}.drop .label{font-size:17px}.drop.loaded{min-height:75px}.drop .hint{font-size:12px}.wrap{padding-top:16px}h1,.compared h1{font-size:22px}.pagehead .lede{display:none}.tabs button{font-size:13px;min-height:36px}.step b{font-size:11px;line-height:1.25}.catline{flex:1 1 calc(100% - 32px)}#catalogBox{padding:10px 12px}#catalogBox button{font-size:12px;padding-inline:7px;min-height:34px}#uploadCat{margin-left:auto}.compared #btnReset{font-size:0;gap:0;padding:9px}.compared #btnReset svg{width:17px;height:17px}.pagehead .btn{font-size:12px;padding:7px 9px}.symbol,.jump{display:none!important}#verdict:not(.idle),.compared #verdict{padding:13px 14px}.headline strong{font-size:17px}.headline>span{font-size:13px}.results .bar{gap:8px;padding:10px}#colInfo{flex:1 1 100%;order:4}#search{width:100%}#finishBar{display:grid;grid-template-columns:1fr auto;gap:6px;bottom:5px;padding:9px 10px}.actionbar #finishNote{grid-column:1/-1;font-size:12px}.actionbar label{font-size:12px;min-width:0}.actionbar input[type=text]{width:88px;min-height:33px}.actionbar .btn{min-height:35px;font-size:12px}#retry{grid-column:1/-1;grid-row:3}#finishBar:has(#btnFinish:not(:disabled)) #retry{display:none}#btnFinish{min-width:92px}.tile{padding:7px 2px}.tile .n{font-size:18px}.tile .t{font-size:11px}.card .nm{font-size:15px}.card .ln{font-size:13px}.card{padding:12px}.tabs .ico{display:none}#tab-check{gap:10px!important}.foot{font-size:10px}td{font-size:13px}}
+@media(max-width:420px){.catalogIcon{display:none}.pagehead{gap:5px}.compared .pagehead .btn{font-size:11px}.compared h1{font-size:18px}.brand .wm b{font-size:14px}.chip-int{font-size:10px}.step b{font-size:10px}#catalogBox button{padding-inline:6px}.compared .pagehead #btnReset{font-size:0}.tile .t{font-size:10.5px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media(max-width:820px){
+ #finishBar:has(#btnFinish:disabled) label{display:none}
+ #finishBar:has(#btnFinish:disabled){display:grid;grid-template-columns:1fr auto;padding:7px 10px;gap:5px}
+ #finishBar:has(#btnFinish:disabled) #finishNote{grid-column:1/-1}
+ #finishBar:has(#btnFinish:disabled) #retry{grid-column:1;grid-row:2}
+ #finishBar:has(#btnFinish:disabled) #btnFinish{grid-column:2;grid-row:2}
+ .results tr{padding-bottom:18px}
+}
+@media(max-width:680px){#results .bar{display:grid;grid-template-columns:1fr auto}#results #search,#results #colInfo,#results .filterbar{grid-column:1/-1;width:100%}#results .bar .grow{display:none}#results .bar #btnCopy{font-size:11px;padding:6px}.tiles{display:flex;overflow:auto;scrollbar-width:thin;gap:4px;padding-block:2px}.tile{flex:1 1 0;min-width:0;padding-inline:0}.tile[data-st=warn],.tile[data-st=skip]{flex-grow:1.35}.tile .t{font-size:10px}.tile .n{font-size:16px}.tile:nth-child(7){margin-right:1px}#finishBar #retry{font-size:11px;padding-inline:5px}}
+
+
+
+</style></head><body>
 <header class="appbar">
   <div class="in">
     <div class="brand">
       <svg width="34" height="24" viewBox="0 0 34 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="var(--gold)" stroke-width="2.4"/><circle cx="22" cy="12" r="8.5" fill="none" stroke="var(--ink)" stroke-width="2.4"/><path d="M15.6 4.6a8.5 8.5 0 0 1 0 14.8" fill="none" stroke="var(--gold)" stroke-width="2.4"/></svg>
       <div class="wm"><b>TWINKRING</b><span>트윈클링 · 주문 입력 검수</span></div>
-      <span class="chip-int">내부용</span>
+      <span class="chip-int">내부용 · v5.0.1</span>
     </div>
     <nav class="tabs" role="tablist" aria-label="화면">
       <button type="button" role="tab" id="tabBtn-check" aria-controls="tab-check" aria-selected="true">검수</button>
@@ -274,19 +366,25 @@
       <button type="button" role="tab" id="tabBtn-settings" aria-controls="tab-settings" aria-selected="false">설정</button>
       <button type="button" role="tab" id="tabBtn-help" aria-controls="tab-help" aria-selected="false">도움말</button>
     </nav>
-    <span class="ver">v5.0 · 2026-12-15</span>
+    
   </div>
 </header>
 
 <main class="wrap">
   <!-- ===== 검수 ===== -->
   <section id="tab-check" role="tabpanel" aria-labelledby="tabBtn-check" style="display:flex;flex-direction:column;gap:16px">
+<div class="rowbar pagehead"><div><h1 id="heading">주문 입력 검수</h1><p class="lede" id="intro">플레이오토 주문과 골드펜의 모델, 규격, 제작 옵션을 대조합니다.</p></div>
+<button class="btn" id="btnReset">새 검수 시작</button></div>
+<div id="catalogBox" class="panel"><div class="rowbar"><div class="catline" id="catLine"></div><button class="btn ghost" id="openRisk">혼동 상품 보기</button><button class="btn" id="uploadCat">제품 목록 올리기</button><input type="file" hidden id="inC" accept=".xls,.xlsx,.csv,.htm,.html"></div>
+<div id="riskPanel" hidden><div class="rowbar"><input type="search" id="riskQuery" aria-label="제품 검색" placeholder="상품명 또는 모델번호 검색"><label><input type="checkbox" checked id="riskOnly"> 혼동 상품만</label><span id="riskCount"></span></div><div id="riskList"></div><button class="btn" id="riskMore">더 보기</button></div></div>
+<div id="storageWarning" role="alert" class="msg" hidden></div>
+
     <ol class="stepper" id="stepper" aria-label="진행 단계">
       <li class="step now" data-step="1"><span class="no">1</span><b>발주서 올리기</b><small>플레이오토 EMP 엑셀</small></li>
-      <li class="step" data-step="2"><span class="no">2</span><b>골드펜 입력</b><small>입력 카드를 보며</small></li>
+      <li class="step" data-step="2"><span class="no">2</span><b>골드펜 입력</b><small>모델·규격 확인</small></li>
       <li class="step" data-step="3"><span class="no">3</span><b>주문리스트 올리기</b><small>골드펜에서 내려받은 엑셀</small></li>
-      <li class="step" data-step="4"><span class="no">4</span><b>검토</b><small>빨강·노랑 처리</small></li>
-      <li class="step" data-step="5"><span class="no">5</span><b>검수 완료</b><small>이름 적고 완료</small></li>
+      <li class="step" data-step="4"><span class="no">4</span><b>검토</b><small>오류 수정 · 예외 승인</small></li>
+      <li class="step" data-step="5"><span class="no">5</span><b>검수 완료</b><small>검수자 기록</small></li>
     </ol>
 
     <div class="drops">
@@ -305,41 +403,30 @@
         <input type="file" id="inB" accept=".xls,.xlsx,.htm,.html,.csv" aria-label="골드펜 결과 파일 선택">
       </div>
     </div>
-    <div class="rowbar"><span class="catline" id="catLine"></span><button class="btn ghost" id="btnReset" type="button">↺ 새 검수 시작</button></div>
-
     <details class="cards panel" id="cardsPanel" hidden>
       <summary>입력 카드<span class="cnt" id="cardsCount"></span></summary>
       <div class="cardbar">
-        <span>발주서의 흩어진 행(본 상품·추가 옵션)을 고객별 한 장으로 합쳤습니다. 이 카드를 보며 골드펜에 입력하고, 다 넣은 고객은 "입력함"에 체크하세요. <b style="color:var(--ink)">금색 칩</b>은 기타설명에 꼭 적어야 하는 것입니다.</span>
+        <span>상품별로 원본과 모델번호를 대조하세요. 후보가 하나로 확정된 경우에만 복사할 수 있습니다.</span>
         <button class="btn" id="btnCopyCards" type="button">카드 전체 복사</button>
       </div>
       <div class="cardlist" id="cardList"></div>
     </details>
 
-    <div class="verdict idle" id="verdict">발주서를 먼저 올려주세요. 입력 카드가 만들어집니다.</div>
-    <div class="msg" id="msg" hidden></div>
-
-    <div class="tiles" id="tiles" hidden>
-      <div class="tile ok" data-st="ok" role="button" tabindex="0" title="눌러서 일치 항목만 보기"><span class="n" id="nOk">0</span><span class="t">일치</span></div>
-      <div class="tile err" data-st="err" role="button" tabindex="0" title="눌러서 불일치 항목만 보기"><span class="n" id="nErr">0</span><span class="t">불일치</span></div>
-      <div class="tile warn" data-st="warn" role="button" tabindex="0" title="눌러서 확인 항목만 보기"><span class="n" id="nWarn">0</span><span class="t">확인 필요</span></div>
-      <div class="tile miss" data-st="miss" role="button" tabindex="0" title="눌러서 누락 항목만 보기"><span class="n" id="nMiss">0</span><span class="t">누락</span></div>
-      <div class="tile extra" data-st="extra" role="button" tabindex="0" title="눌러서 추가 항목만 보기"><span class="n" id="nExtra">0</span><span class="t">추가</span></div>
-      <div class="tile unv" data-st="unv" role="button" tabindex="0" title="눌러서 미검증 항목만 보기"><span class="n" id="nUnv">0</span><span class="t">미검증</span></div>
-      <div class="tile skip" data-st="skip" role="button" tabindex="0" title="눌러서 제외 항목만 보기"><span class="n" id="nSkip">0</span><span class="t">비교 제외</span></div>
-    </div>
-
+<div id="links" hidden class="panel opts"></div>
+    <div class="verdict idle" id="verdict" role="status">발주서를 먼저 올려주세요. 입력 카드가 만들어집니다.</div>
+    <div class="msg" id="msg" role="alert" hidden></div>
+<div id="tiles" class="tiles" hidden></div>
     <div class="results" id="results" hidden>
       <div class="bar">
         <label><input type="checkbox" id="optShowOk"> 일치·제외도 보기</label>
         <span class="filterbar" id="filterbar" hidden><span id="filterLabel"></span><button class="btn ghost" id="btnClearFilter" type="button">전체 보기</button></span>
-        <span id="colInfo"></span>
+        <input type="search" id="search" placeholder="고객 · 모델 · 접수번호 검색" aria-label="검수 결과 검색"><span id="colInfo"></span>
         <span class="grow"></span>
         <button class="btn" id="btnCopy" type="button" hidden>결과 텍스트 복사</button>
       </div>
       <div class="tablewrap">
         <table>
-          <thead><tr><th>상태</th><th>고객</th><th>발주서 (플토)</th><th>골드펜</th><th>검사 결과</th></tr></thead>
+          <thead><tr><th>상태</th><th>고객</th><th>플레이오토 주문</th><th>골드펜</th><th>검사 결과</th></tr></thead>
           <tbody id="tbody"></tbody>
         </table>
       </div>
@@ -348,7 +435,7 @@
     <div class="actionbar" id="finishBar" hidden>
       <span id="finishNote"></span>
       <label>검수자 <input type="text" id="optReviewer" placeholder="이름" autocomplete="off"></label>
-      <button class="btn primary" id="btnFinish" type="button">검수 완료</button>
+      <button class="btn" id="retry">수정한 주문리스트 올리기</button><button class="btn primary" id="btnFinish" type="button">검수 완료</button>
     </div>
   </section>
 
@@ -370,7 +457,7 @@
   <section id="tab-settings" role="tabpanel" aria-labelledby="tabBtn-settings" hidden style="display:flex;flex-direction:column;gap:12px">
     <div class="pane-head"><h2 class="sec">비교 범위</h2></div>
     <div class="opts panel">
-      <label><input type="checkbox" id="optSkipX" checked> 골드펜 단계 <b>X</b> 행은 비교에서 제외</label>
+      <label><input type="checkbox" id="diffMode"> 골드펜 파일 두 개 비교 전용 모드 (변경 시 검수 초기화 · 제작 승인 불가)</label><label><input type="checkbox" id="optSkipX" checked> 골드펜 단계 <b>X</b> 행은 비교에서 제외</label>
       <label><input type="checkbox" id="optSiteFilter" checked> 발주서 판매사이트(예: 메이크샵)와 골드펜 고객명이 같은 행만 비교</label>
     </div>
     <div class="pane-head"><h2 class="sec">용어 설정</h2><p class="lede">골드펜 기타설명과 발주서 옵션을 어떻게 읽을지 정합니다. 저장하면 바로 다시 비교합니다.</p></div>
@@ -388,7 +475,7 @@
       </div>
       <div class="f">
         <label>기본 안쪽막음 제품</label>
-        <span class="hint">제조번호·모델번호·제조사·재질·상품명에 이 말이 있으면 처음부터 안쪽막음인 제품으로 봅니다(실버는 기본이 안쪽막음이라 SV925·SILVER가 들어 있습니다). 확인 항목의 "기본 안막 제품" 버튼으로도 추가됩니다.</span>
+        <span class="hint">제조번호·모델번호·제조사·재질·상품명에 이 말이 있으면 처음부터 안쪽막음인 제품으로 봅니다(실버는 기본이 안쪽막음이라 SV925·SILVER가 들어 있습니다).</span>
         <textarea id="vInlayBase" spellcheck="false"></textarea>
       </div>
       <div class="f">
@@ -427,39 +514,28 @@
     </div>
   </section>
 
-  <!-- ===== 도움말 ===== -->
-  <section id="tab-help" role="tabpanel" aria-labelledby="tabBtn-help" hidden style="display:flex;flex-direction:column;gap:12px">
-    <div class="pane-head"><h2 class="sec">사용법</h2></div>
-    <div class="help panel">
-      <ol>
-      <li><b>발주서 올리기</b> — 플레이오토에서 발주서(EMP) 엑셀을 내려받아 <b>왼쪽 칸</b>에 끌어다 놓습니다.</li>
-      <li><b>입력 카드 보며 입력</b> — 고객별 카드를 보고 골드펜에 입력합니다. 카드의 칩은 기타설명에 적을 것이고, <b>금색 칩은 꼭</b> 적어야 합니다. 다 넣은 고객은 "입력함"에 체크합니다.</li>
-      <li><b>주문리스트 올리기</b> — 입력을 마치면 골드펜 주문리스트 엑셀을 내려받아 <b>오른쪽 칸</b>에 놓습니다. 바로 비교됩니다.</li>
-      <li><b>고치기</b> — <b>빨강(불일치·누락)</b>과 <b>파랑(추가)</b>은 골드펜에서 고칩니다. <b>노랑(확인)</b>은 직접 보고 맞으면 "확인했음"에 체크합니다. 고친 뒤 주문리스트를 다시 내려받아 올리면 다시 검사합니다.</li>
-      <li><b>검수 완료</b> — 남은 검토가 0건이 되면 검수자 이름을 적고 <b>검수 완료</b>를 누릅니다. <b>완료 전에는 골드펜 단계를 넘기지 않습니다.</b></li>
-    </ol>
-      <p class="tip">처음 보는 말이나 옵션이 "해석 못함·미검사 옵션"으로 뜨면, 신경 쓸 필요 없는 것일 때만 옆의 등록 버튼을 누르세요. 작업 내용이면 곽준혁에게 알려주세요. 상품마다 기본 쌍지·기본 안막은 아래 "용어 설정 → 상품별 기본값"에 한 줄씩 적어둡니다.</p>
-    </div>
-    <div class="pane-head"><h2 class="sec">어떤 기준으로 비교하나요</h2></div>
-    <div class="help panel">
-    <p>발주서의 <b>수령자 전화번호</b>와 골드펜의 <b>전화번호</b>로 사람을 맞춥니다(번호가 없을 때만 수령자명 ↔ 실고객명). 그래서 골드펜에 전화번호를 꼭 붙여넣어야 하고, 비었거나 다른 번호면 <b>확인</b>으로 올라옵니다. 그 뒤 주문선택사항을 남자/여자 조각으로 나눠 골드펜 행과 짝을 짓습니다(모델번호의 남/여·대/소·RL/RS와 사이즈로 판단). 검사 결과에는 <b>무엇을 검사했는지</b>가 항목별로 표시됩니다 — 칩이 없는 항목은 검사하지 않은 것입니다.</p>
-    <p><b>재질</b>(14K/18K, SILVER ↔ SV925)과 <b>색상</b>이 다르면 <b>불일치</b>입니다. 색상은 골드펜 코드 그대로 봅니다 — <b>화이트→WG, 엔틱화이트→무도금W</b>(서로 다름), 옐로우→YG, 로즈→PG, 화이트&amp;로즈→W/P, 사진 그대로→3C, <b>리얼실버→색상 비움 + 기타설명 "도금x"</b>. 주어링 공장 모델에 엔틱화이트를 "WG + 기타설명 무도금"으로 넣은 것은 정상으로 봅니다. 투톤처럼 기타설명·배송메세지로 색상을 지시한 주문, "카카오톡 문의" 색상은 <b>확인</b>입니다.</p>
-    <p><b>사이즈</b>가 다르면 <b>확인</b>입니다 — 고객이 바꾼 경우가 많으니 플레이오토 주문 CS 내역을 보고 맞으면 "확인했음". 다른 쪽(남↔여) 사이즈가 들어간 경우는 <b>불일치</b>입니다.</p>
-    <p><b>규격</b> — 상품명의 <b>[3부]·[1/2부]·4mm·A타입</b>과, 제품 목록 품명·기성사이즈의 규격을 따로 비교합니다. 둘 다 적혀 있는데 겹치지 않으면 <b>불일치</b>이고 맞는 모델번호를 알려줍니다.</p>
-    <p><b>미검증</b> — 제품 목록이 없거나, 목록에 없는 모델번호이거나, 상품 이름을 목록에서 못 찾으면 모델·규격을 검사할 수 없습니다. 이런 건 일치로 세지 않고 <b>미검증</b>으로 올리니 품명을 직접 보고 "직접 확인했음"을 체크하세요.</p>
-    <p><b>처리 방법</b> — 노랑(확인)·금색(미검증)은 보고 체크. 빨강(불일치·누락)·파랑(추가)은 골드펜을 고친 뒤 주문리스트를 다시 올리면 사라집니다. 고객 요청 등으로 고칠 수 없으면 <b>사유</b>를 적어야 넘어가고, 사유는 비교 기록에 남습니다.</p>
-    <p><b>모델</b> — 골드펜 제품 목록을 한 번 올려두면(아무 칸에 놓기) 주문한 상품과 이름이 다른 모델, 같은 이름의 <b>일반↔안쪽막음 변형</b>을 잘못 고른 경우를 <b>불일치</b>로, 단종 모델을 <b>확인</b>으로 잡습니다. 변형이 한 가지뿐인 모델(미라그로 1·2부 등)과 실버는 변형 검사를 하지 않습니다. 입력 카드에는 그 상품의 모델 후보가 나옵니다.</p>
-    <p><b>안쪽막음</b>은 양방향으로 봅니다. 골드펜에 판메움·안바닥 판메움·초메움 같은 표기가 있는데 발주서에 안쪽막음 주문이 없으면 <b>불일치</b>(주문에 없는 작업이 들어간 경우). 반대로 발주서가 안쪽막음인데 골드펜에 표기가 없으면 제품 자체가 기본 안막일 수 있어 <b>확인</b>으로 올리고, 그 제품이 기본 안막이면 버튼 한 번으로 용어 설정에 등록해 다음부터 넘어가게 할 수 있습니다. <b>실버(SV925) 제품은 기본이 안쪽막음</b>이라 발주서에 없어도 표기가 있는 것을 정상으로 봅니다.</p>
-    <p><b>가드링</b>은 발주서 "가드링 선택" 옵션을 봅니다. <b>선택 없음</b>인데 골드펜에 "쌍지"가 있으면 <b>불일치</b>, "메인링만·가드링x" 표기가 어느 행에도 없으면 <b>확인</b>입니다. 가드링을 <b>선택</b>했는데 "가드링x"로 들어가면 불일치, "쌍지" 표기가 없으면 확인입니다. 발주서에 가드링 옵션이 없는 상품은 검사하지 않습니다.</p>
-    <p><b>미검사 옵션</b> — 발주서 주문선택사항에서 검수기가 모르는 옵션(사이즈·색상·재질·스톤·광·길이·가드링 외)은 확인으로 올라옵니다. 지금까지 놓친 건(천연/랩, 안쪽막음, 가드링)이 모두 "검수기가 모르는 옵션을 조용히 넘긴" 경우였기 때문입니다. 신경 쓸 필요 없는 옵션이면 버튼으로 등록하세요.</p>
-    <p><b>상품별 기본값</b> — 용어 설정에 "상품명 = 쌍지, 안막, 단지"를 적어두면, 기본 쌍지 상품에서 가드링 없는 주문인데 "메인링만·가드링x"가 없으면 불일치로, 기본 안막 상품은 안쪽막음 표기가 없어도 통과로 봅니다.</p>
-    <p><b>검수 완료</b> — 불일치·확인·누락·추가를 하나씩 "확인했음" 처리해 남은 검토가 0건이 되어야 완료 버튼이 켜집니다. 완료하면 검수자 이름과 시각이 비교 기록에 남고, 오늘 미완료 건수가 기록 머리에 표시됩니다. 완료 전에는 골드펜 단계를 넘기지 않는 것을 규칙으로 삼으시길 권합니다.</p>
-    <p><b>스톤</b>은 <b>천연 ↔ 랩그로운</b>이 뒤바뀌면 <b>불일치</b>(기타설명의 "천연"과 감정서 기관명 "현대"·"우신"·"GIA"를 천연으로, "랩"을 랩으로 읽습니다). 부수(1부/2부/3부)나 SV 랩·도금·유광 표기가 없으면 <b>확인</b>입니다. 성별이 붙은 옵션(남자 메인 스톤)은 그 반지에서, 성별 없는 옵션(메인 스톤 선택)은 같은 고객의 아무 행에서나 찾습니다.</p>
-    <p>골드펜 기타설명은 슬래시·쉼표로 쪼개어 조각마다 뜻을 찾습니다. <b>용어 설정에 없는 말</b>은 "해석 못한 표기"로 <b>확인</b>에 올라옵니다 — 검수가 모르고 지나친 작업을 눈에 보이게 하려는 장치입니다. 작업 메모라면 용어 설정의 "무시할 메모"에 추가하세요.</p>
-  </div>
-    <div class="pane-head"><h2 class="sec">변경 내역</h2><p class="lede">최종 수정 2026-12-15 · v5.0</p></div>
-    <div class="help panel changelog"><ul>
-      <li class="now"><span class="v">v5.0<span class="d">2026-12-15</span></span><span><b>규격 검사와 "미검증"</b> — 사나래 [3부] 주문을 1부 모델로 넣은 것을 놓친 문제(상품명의 [3부]를 지우고 비교했음)를 고쳤습니다. ① 상품명·제품 목록의 품명·기성사이즈에서 <b>부수·폭(mm)·타입</b>을 따로 뽑아 비교하고, 틀리면 맞는 모델을 알려줍니다. 부수 표기가 없는 주문인데 부수가 여러 개인 상품이면 확인으로 올립니다. ② 검사하지 못한 것(제품 목록 없음·목록에 없는 모델번호·이름을 못 찾은 상품)은 <b>미검증</b>으로 따로 세고, 초록색 일치로 보이지 않습니다. 모델번호 빈칸은 불일치. ③ <b>불일치·누락·추가</b>는 골드펜을 고쳐 다시 올리는 게 원칙이고, 고칠 수 없는 사정이면 <b>사유를 적어야</b> 넘어가며 사유는 기록에 남습니다. ④ 이름이 정확히 같은 모델을 먼저 찾습니다(사나래 ≠ 사나래플러스). ⑤ 실버 도금 주문에 "무도금·도금x"를 적으면 불일치(전에는 "무도금" 속 "도금"을 도금으로 읽었음). ⑥ 골드펜 <b>수량</b>이 발주보다 많으면 불일치. ⑦ 잘못된 파일을 올리면 이전 결과를 지웁니다. ⑧ 입력 카드: 주문 규격에 맞는 모델만 후보로, 모델번호 <b>복사 버튼</b>, 부수·타입이 여러 개인 상품에 <b>주의 표시</b>. 결과 표의 모델번호 옆에 품명·기성사이즈 표시. ※ 제품 목록을 한 번 다시 올려야 폭(mm) 검사가 켜집니다.</span></li>
+<section id="tab-help" role="tabpanel" aria-labelledby="tabBtn-help" hidden>
+<h2 class="sec">검수 순서</h2>
+<div class="panel help"><ol>
+<li>골드펜 <b>제품 목록</b>을 먼저 등록하세요. 모델번호와 품명은 필수이며 기성사이즈, 표준사이즈, 단종여부, 제조번호가 있으면 함께 읽습니다. 이전 목록은 같은 사이트와 브라우저에 저장된 경우 불러옵니다.</li>
+<li>플레이오토 발주서를 왼쪽에 놓습니다. 추가 옵션을 연결할 상품이 여러 개라면 원본을 확인하고 직접 선택하세요. 추가 옵션과 주문에 공통 주문번호가 있으면 그 번호를 우선합니다.</li>
+<li>입력 카드의 성별·규격과 원문을 확인합니다. 정확한 후보 하나만 복사할 수 있습니다. 입력함 체크는 작업 진행 표시입니다.</li>
+<li>골드펜 주문리스트를 오른쪽에 놓으세요. 불일치·누락·추가는 골드펜에서 수정한 뒤 재검사합니다. 미검증이면 정확한 제품 목록이나 발주 원본을 보완하세요. 자동으로 판단할 수 없는 건은 완료가 잠깁니다.</li>
+<li>확인 필요 항목은 CS 내역 등 근거와 승인자를 적습니다. 승인한 행은 별도 집계됩니다. 검수자 이름을 입력하고 완료하세요. 검수 완료는 브라우저 기록에만 반영되며 골드펜의 상태를 바꾸지 않습니다.</li>
+</ol></div>
+<h2 class="sec">모델번호와 규격</h2><div class="panel help">
+<p><b>알비레오 [대]는 3019, [소]는 3019-1</b>입니다. [남]과 [여]를 따로 읽고 하이픈 뒤 숫자를 유지합니다. 사나래 JN3055RL은 확인된 1부 모델로, 다른 부수 입력을 차단합니다. 다른 제품의 번호 체계를 추측하지 않습니다.</p>
+<p>품명과 제품 목록에서 대·중·소, 부수, 폭, 타입, 안막, 쌍지·단지와 나머지 괄호 표기를 대조합니다. 동일한 이름에 여러 규격이 있으면 혼동 상품 목록에 나타납니다. 번호만 다른 모델은 제품 목록 품명에 구분값을 넣어 다시 등록하세요. 표기가 불분명하면 추천이 제한됩니다.</p>
+<p>제작 옵션은 상품 단위로 묶습니다. 커플링은 남녀 각각 1개를 기대합니다. 한 행 수량도 반영합니다. 실버, 무도금W, 1+1 스톤, 가드링 등 기존 표기 규칙을 적용합니다. 식별할 수 없는 옵션과 배송메세지의 제작 요청은 직접 확인하세요.</p>
+<p>골드펜끼리 비교하려면 설정의 전용 모드를 켜세요. 이 모드에서는 발주서 검수 완료를 할 수 없습니다. 설정·제품 목록·파일을 바꾸면 승인 내역이 초기화됩니다.</p>
+<p>기록과 설정은 이 브라우저에 저장됩니다. 고객명과 검수 사유가 포함될 수 있습니다. 공유 PC에서는 필요 없는 기록을 삭제하고, 승인 사유에는 개인정보를 적지 마세요.</p>
+</div>
+<h2 class="sec">제품별 확인 기준</h2><div class="panel help"><p>르네는 크기 표기가 없으면 기본형, (소)는 소형입니다. 미라그로 [1/2부]는 공용 모델이므로 1부·2부 단독 주문은 실제 제작 부수를 추가 확인합니다. 디오브제 4391R은 기본형으로 2.5mm만 확인되어 부수를 추정하지 않습니다. 발주 부수가 명시됐는데 제품 정보가 불충분하면 완료를 보류합니다.</p>
+<p>번호의 대괄호와 소괄호도 보존합니다. 확인된 제품에는 아래 규칙을 적용하며 다른 제품은 제품 목록을 따릅니다. 목록의 품명에 구분이 없다면 모델별 <b>검수규격</b> 열에 확인된 부수, 대·중·소, 폭, 타입을 넣어 다시 올릴 수 있습니다.</p><details><summary>남녀 모델번호 32개 확인하기</summary><div id="refList"></div></details></div>
+<h2 class="sec">자동 점검</h2><div class="panel help"><div class="rowbar"><span id="testResult"></span><button id="runTests" class="btn">다시 시험하기</button></div><details><summary>시험 항목 보기</summary><div id="testList"></div></details></div>
+<h2 class="sec">변경 내역</h2><div class="help panel changelog"><ul><li class="now"><span class="v">v5.0.1</span><span>2026-12-17 · 대·중·소 검증, 모델번호 전체 대조, 혼동 상품 검색, 상품별 옵션 연결과 필수 검수 잠금, 자동 점검을 추가했습니다. 아래는 이전 버전 기록입니다.</span></li>
+
+      <li ><span class="v">v5.0<span class="d">2026-12-15</span></span><span><b>규격 검사와 "미검증"</b> — 사나래 [3부] 주문을 1부 모델로 넣은 것을 놓친 문제(상품명의 [3부]를 지우고 비교했음)를 고쳤습니다. ① 상품명·제품 목록의 품명·기성사이즈에서 <b>부수·폭(mm)·타입</b>을 따로 뽑아 비교하고, 틀리면 맞는 모델을 알려줍니다. 부수 표기가 없는 주문인데 부수가 여러 개인 상품이면 확인으로 올립니다. ② 검사하지 못한 것(제품 목록 없음·목록에 없는 모델번호·이름을 못 찾은 상품)은 <b>미검증</b>으로 따로 세고, 초록색 일치로 보이지 않습니다. 모델번호 빈칸은 불일치. ③ <b>불일치·누락·추가</b>는 골드펜을 고쳐 다시 올리는 게 원칙이고, 고칠 수 없는 사정이면 <b>사유를 적어야</b> 넘어가며 사유는 기록에 남습니다. ④ 이름이 정확히 같은 모델을 먼저 찾습니다(사나래 ≠ 사나래플러스). ⑤ 실버 도금 주문에 "무도금·도금x"를 적으면 불일치(전에는 "무도금" 속 "도금"을 도금으로 읽었음). ⑥ 골드펜 <b>수량</b>이 발주보다 많으면 불일치. ⑦ 잘못된 파일을 올리면 이전 결과를 지웁니다. ⑧ 입력 카드: 주문 규격에 맞는 모델만 후보로, 모델번호 <b>복사 버튼</b>, 부수·타입이 여러 개인 상품에 <b>주의 표시</b>. 결과 표의 모델번호 옆에 품명·기성사이즈 표시. ※ 제품 목록을 한 번 다시 올려야 폭(mm) 검사가 켜집니다.</span></li>
       <li><span class="v">v4.1<span class="d">2026-11-18</span></span><span><b>1+1 스톤</b> — 한쪽에 고른 "1+1" 스톤이 반대쪽 반지에 들어갈 때, 사이즈가 작아 1부 대신 <b>SV랩</b>으로 넣은 경우도 정상으로 봅니다(예: 아리나 — 남 1부, 여 SV랩).</span></li>
       <li><span class="v">v4.0<span class="d">2026-11-18</span></span><span><b>1월부터 전체 주문 분석 반영.</b> ① 고객을 <b>전화번호</b>로 묶어 수령자명이 이상하거나 동명이인이어도 섞이지 않습니다(0502 안심번호 포함). 골드펜에 붙여넣은 <b>전화번호가 비었거나 다르면</b> 알려줍니다. ② <b>골드펜 제품 목록</b>을 한 번 올려두면 주문한 상품과 다른 <b>모델</b>, <b>일반↔안쪽막음 변형</b>을 잘못 고른 경우(예: 아모스 102), <b>단종</b> 모델을 잡고, 입력 카드에 <b>모델 후보</b>를 보여줍니다. ③ 색상을 골드펜 코드 그대로 비교합니다 — <b>화이트=WG, 엔틱화이트=무도금W</b>(주어링 공장의 "WG + 무도금" 표기는 허용), <b>리얼실버=색상 비움 + 도금x</b>. 투톤처럼 메모로 색상을 지시한 주문은 확인으로 올립니다. ④ <b>사이즈</b> 차이는 고객 변경일 수 있어 확인으로, <b>남녀 사이즈가 바뀐 경우</b>는 불일치로. ⑤ "┗" 행을 위 상품에 합치고, 스마트스토어=스토어팜, "우대·약튼"은 작업 메모로 읽습니다.</span></li>
       <li><span class="v">v3.0<span class="d">2026-11-18</span></span><span><b>디자인 개편</b> — 트윈클링 브랜드 적용, 검수·기록·설정·도움말 <b>탭</b>, 1~5단계 <b>진행 표시</b>, 아래쪽에 고정된 <b>검수 완료 바</b>. 색·글꼴·모서리·간격은 Meta의 오픈소스 디자인 시스템 Astryx(Stone 테마)를 따랐습니다.</span></li>
@@ -477,12 +553,10 @@
       <li><span class="v">v1.1<span class="d">2026-09-18</span></span><span>플레이오토 발주서 형식에 맞춰 고객별로 남/여 조각을 짝지어 비교합니다.</span></li>
       <li><span class="v">v1.0<span class="d">2026-09-18</span></span><span>첫 버전 — 접수번호 기준으로 두 파일을 셀 단위 비교.</span></li>
     </ul></div>
-    <p class="foot">발주서 형식 대신 골드펜 형식 파일 두 개를 올리면 접수번호 기준 셀 단위 비교로 자동 전환됩니다.</p>
   </section>
 
   <p class="foot">TWINKRING · 트윈클링 내부 업무용 · 파일은 이 브라우저 안에서만 처리됩니다</p>
 </main>
-
 <script>
 /*! xlsx.js (C) 2013-present SheetJS -- http://sheetjs.com */
 var DO_NOT_EXPORT_CODEPAGE=true;var cptable={version:"1.15.0"};cptable[437]=function(){var e="\0\b\t\n\x0B\f\r !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~ÇüéâäàåçêëèïîìÄÅÉæÆôöòûùÿÖÜ¢£¥₧ƒáíóúñÑªº¿⌐¬½¼¡«»░▒▓│┤╡╢╖╕╣║╗╝╜╛┐└┴┬├─┼╞╟╚╔╩╦╠═╬╧╨╤╥╙╘╒╓╫╪┘┌█▄▌▐▀αßΓπΣσµτΦΘΩδ∞φε∩≡±≥≤⌠⌡÷≈°∙·√ⁿ²■ ",r=[],t={};for(var a=0;a!=e.length;++a){if(e.charCodeAt(a)!==65533)t[e.charAt(a)]=a;r[a]=e.charAt(a)}return{enc:t,dec:r}}();cptable[620]=function(){var e="\0\b\t\n\x0B\f\r !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~ÇüéâäàąçêëèïîćÄĄĘęłôöĆûùŚÖÜ¢Ł¥śƒŹŻóÓńŃźż¿⌐¬½¼¡«»░▒▓│┤╡╢╖╕╣║╗╝╜╛┐└┴┬├─┼╞╟╚╔╩╦╠═╬╧╨╤╥╙╘╒╓╫╪┘┌█▄▌▐▀αßΓπΣσµτΦΘΩδ∞φε∩≡±≥≤⌠⌡÷≈°∙·√ⁿ²■ ",r=[],t={};for(var a=0;a!=e.length;++a){if(e.charCodeAt(a)!==65533)t[e.charAt(a)]=a;r[a]=e.charAt(a)}return{enc:t,dec:r}}();cptable[737]=function(){var e="\0\b\t\n\x0B\f\r !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~ΑΒΓΔΕΖΗΘΙΚΛΜΝΞΟΠΡΣΤΥΦΧΨΩαβγδεζηθικλμνξοπρσςτυφχψ░▒▓│┤╡╢╖╕╣║╗╝╜╛┐└┴┬├─┼╞╟╚╔╩╦╠═╬╧╨╤╥╙╘╒╓╫╪┘┌█▄▌▐▀ωάέήϊίόύϋώΆΈΉΊΌΎΏ±≥≤ΪΫ÷≈°∙·√ⁿ²■ ",r=[],t={};for(var a=0;a!=e.length;++a){if(e.charCodeAt(a)!==65533)t[e.charAt(a)]=a;r[a]=e.charAt(a)}return{enc:t,dec:r}}();cptable[850]=function(){var e="\0\b\t\n\x0B\f\r !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~ÇüéâäàåçêëèïîìÄÅÉæÆôöòûùÿÖÜø£Ø×ƒáíóúñÑªº¿®¬½¼¡«»░▒▓│┤ÁÂÀ©╣║╗╝¢¥┐└┴┬├─┼ãÃ╚╔╩╦╠═╬¤ðÐÊËÈıÍÎÏ┘┌█▄¦Ì▀ÓßÔÒõÕµþÞÚÛÙýÝ¯´­±‗¾¶§÷¸°¨·¹³²■ ",r=[],t={};for(var a=0;a!=e.length;++a){if(e.charCodeAt(a)!==65533)t[e.charAt(a)]=a;r[a]=e.charAt(a)}return{enc:t,dec:r}}();cptable[852]=function(){var e="\0\b\t\n\x0B\f\r !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~ÇüéâäůćçłëŐőîŹÄĆÉĹĺôöĽľŚśÖÜŤťŁ×čáíóúĄąŽžĘę¬źČş«»░▒▓│┤ÁÂĚŞ╣║╗╝Żż┐└┴┬├─┼Ăă╚╔╩╦╠═╬¤đĐĎËďŇÍÎě┘┌█▄ŢŮ▀ÓßÔŃńňŠšŔÚŕŰýÝţ´­˝˛ˇ˘§÷¸°¨˙űŘř■ ",r=[],t={};for(var a=0;a!=e.length;++a){if(e.charCodeAt(a)!==65533)t[e.charAt(a)]=a;r[a]=e.charAt(a)}return{enc:t,dec:r}}();cptable[857]=function(){var e="\0\b\t\n\x0B\f\r !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~ÇüéâäàåçêëèïîıÄÅÉæÆôöòûùİÖÜø£ØŞşáíóúñÑĞğ¿®¬½¼¡«»░▒▓│┤ÁÂÀ©╣║╗╝¢¥┐└┴┬├─┼ãÃ╚╔╩╦╠═╬¤ºªÊËÈ�ÍÎÏ┘┌█▄¦Ì▀ÓßÔÒõÕµ�×ÚÛÙìÿ¯´­±�¾¶§÷¸°¨·¹³²■ ",r=[],t={};for(var a=0;a!=e.length;++a){if(e.charCodeAt(a)!==65533)t[e.charAt(a)]=a;r[a]=e.charAt(a)}return{enc:t,dec:r}}();cptable[861]=function(){var e="\0\b\t\n\x0B\f\r !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~ÇüéâäàåçêëèÐðÞÄÅÉæÆôöþûÝýÖÜø£Ø₧ƒáíóúÁÍÓÚ¿⌐¬½¼¡«»░▒▓│┤╡╢╖╕╣║╗╝╜╛┐└┴┬├─┼╞╟╚╔╩╦╠═╬╧╨╤╥╙╘╒╓╫╪┘┌█▄▌▐▀αßΓπΣσµτΦΘΩδ∞φε∩≡±≥≤⌠⌡÷≈°∙·√ⁿ²■ ",r=[],t={};for(var a=0;a!=e.length;++a){if(e.charCodeAt(a)!==65533)t[e.charAt(a)]=a;r[a]=e.charAt(a)}return{enc:t,dec:r}}();cptable[865]=function(){var e="\0\b\t\n\x0B\f\r !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~ÇüéâäàåçêëèïîìÄÅÉæÆôöòûùÿÖÜø£Ø₧ƒáíóúñÑªº¿⌐¬½¼¡«¤░▒▓│┤╡╢╖╕╣║╗╝╜╛┐└┴┬├─┼╞╟╚╔╩╦╠═╬╧╨╤╥╙╘╒╓╫╪┘┌█▄▌▐▀αßΓπΣσµτΦΘΩδ∞φε∩≡±≥≤⌠⌡÷≈°∙·√ⁿ²■ ",r=[],t={};for(var a=0;a!=e.length;++a){if(e.charCodeAt(a)!==65533)t[e.charAt(a)]=a;r[a]=e.charAt(a)}return{enc:t,dec:r}}();cptable[866]=function(){var e="\0\b\t\n\x0B\f\r !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~АБВГДЕЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯабвгдежзийклмноп░▒▓│┤╡╢╖╕╣║╗╝╜╛┐└┴┬├─┼╞╟╚╔╩╦╠═╬╧╨╤╥╙╘╒╓╫╪┘┌█▄▌▐▀рстуфхцчшщъыьэюяЁёЄєЇїЎў°∙·√№¤■ ",r=[],t={};for(var a=0;a!=e.length;++a){if(e.charCodeAt(a)!==65533)t[e.charAt(a)]=a;r[a]=e.charAt(a)}return{enc:t,dec:r}}();cptable[874]=function(){var e="\0\b\t\n\x0B\f\r !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~€����…�����������‘’“”•–—�������� กขฃคฅฆงจฉชซฌญฎฏฐฑฒณดตถทธนบปผฝพฟภมยรฤลฦวศษสหฬอฮฯะัาำิีึืฺุู����฿เแโใไๅๆ็่้๊๋์ํ๎๏๐๑๒๓๔๕๖๗๘๙๚๛����",r=[],t={};for(var a=0;a!=e.length;++a){if(e.charCodeAt(a)!==65533)t[e.charAt(a)]=a;r[a]=e.charAt(a)}return{enc:t,dec:r}}();cptable[895]=function(){var e="\0\b\t\n\x0B\f\r !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~ČüéďäĎŤčěĚĹÍľǪÄÁÉžŽôöÓůÚýÖÜŠĽÝŘťáíóúňŇŮÔšřŕŔ¼§«»░▒▓│┤╡╢╖╕╣║╗╝╜╛┐└┴┬├─┼╞╟╚╔╩╦╠═╬╧╨╤╥╙╘╒╓╫╪┘┌█▄▌▐▀αßΓπΣσµτΦΘΩδ∞φε∩≡±≥≤⌠⌡÷≈°∙·√ⁿ²■ ",r=[],t={};for(var a=0;a!=e.length;++a){if(e.charCodeAt(a)!==65533)t[e.charAt(a)]=a;r[a]=e.charAt(a)}return{enc:t,dec:r}}();cptable[932]=function(){var e=[],r={},t=[],a;t[0]="\0\b\t\n\x0B\f\r !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~���������������������������������｡｢｣､･ｦｧｨｩｪｫｬｭｮｯｰｱｲｳｴｵｶｷｸｹｺｻｼｽｾｿﾀﾁﾂﾃﾄﾅﾆﾇﾈﾉﾊﾋﾌﾍﾎﾏﾐﾑﾒﾓﾔﾕﾖﾗﾘﾙﾚﾛﾜﾝﾞﾟ��������������������������������".split("");for(a=0;a!=t[0].length;++a)if(t[0][a].charCodeAt(0)!==65533){r[t[0][a]]=0+a;e[0+a]=t[0][a]}t[129]="����������������������������������������������������������������　、。，．・：；？！゛゜´｀¨＾￣＿ヽヾゝゞ〃仝々〆〇ー―‐／＼～∥｜…‥‘’“”（）〔〕［］｛｝〈〉《》「」『』【】＋－±×�÷＝≠＜＞≦≧∞∴♂♀°′″℃￥＄￠￡％＃＆＊＠§☆★○●◎◇◆□■△▲▽▼※〒→←↑↓〓�����������∈∋⊆⊇⊂⊃∪∩��������∧∨￢⇒⇔∀∃�����������∠⊥⌒∂∇≡≒≪≫√∽∝∵∫∬�������Å‰♯♭♪†‡¶����◯���".split("");for(a=0;a!=t[129].length;++a)if(t[129][a].charCodeAt(0)!==65533){r[t[129][a]]=33024+a;e[33024+a]=t[129][a]}t[130]="�������������������������������������������������������������������������������０１２３４５６７８９�������ＡＢＣＤＥＦＧＨＩＪＫＬＭＮＯＰＱＲＳＴＵＶＷＸＹＺ�������ａｂｃｄｅｆｇｈｉｊｋｌｍｎｏｐｑｒｓｔｕｖｗｘｙｚ����ぁあぃいぅうぇえぉおかがきぎくぐけげこごさざしじすずせぜそぞただちぢっつづてでとどなにぬねのはばぱひびぴふぶぷへべぺほぼぽまみむめもゃやゅゆょよらりるれろゎわゐゑをん��������������".split("");for(a=0;a!=t[130].length;++a)if(t[130][a].charCodeAt(0)!==65533){r[t[130][a]]=33280+a;e[33280+a]=t[130][a]}t[131]="����������������������������������������������������������������ァアィイゥウェエォオカガキギクグケゲコゴサザシジスズセゼソゾタダチヂッツヅテデトドナニヌネノハバパヒビピフブプヘベペホボポマミ�ムメモャヤュユョヨラリルレロヮワヰヱヲンヴヵヶ��������ΑΒΓΔΕΖΗΘΙΚΛΜΝΞΟΠΡΣΤΥΦΧΨΩ��������αβγδεζηθικλμνξοπρστυφχψω�����������������������������������������".split("");for(a=0;a!=t[131].length;++a)if(t[131][a].charCodeAt(0)!==65533){r[t[131][a]]=33536+a;e[33536+a]=t[131][a]}t[132]="����������������������������������������������������������������АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ���������������абвгдеёжзийклмн�опрстуфхцчшщъыьэюя�������������─│┌┐┘└├┬┤┴┼━┃┏┓┛┗┣┳┫┻╋┠┯┨┷┿┝┰┥┸╂�����������������������������������������������������������������".split("");for(a=0;a!=t[132].length;++a)if(t[132][a].charCodeAt(0)!==65533){r[t[132][a]]=33792+a;e[33792+a]=t[132][a]}t[135]="����������������������������������������������������������������①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯⑰⑱⑲⑳ⅠⅡⅢⅣⅤⅥⅦⅧⅨⅩ�㍉㌔㌢㍍㌘㌧㌃㌶㍑㍗㌍㌦㌣㌫㍊㌻㎜㎝㎞㎎㎏㏄㎡��������㍻�〝〟№㏍℡㊤㊥㊦㊧㊨㈱㈲㈹㍾㍽㍼≒≡∫∮∑√⊥∠∟⊿∵∩∪���������������������������������������������������������������������������������������������������".split("");for(a=0;a!=t[135].length;++a)if(t[135][a].charCodeAt(0)!==65533){r[t[135][a]]=34560+a;e[34560+a]=t[135][a]}t[136]="���������������������������������������������������������������������������������������������������������������������������������������������������������������亜唖娃阿哀愛挨姶逢葵茜穐悪握渥旭葦芦鯵梓圧斡扱宛姐虻飴絢綾鮎或粟袷安庵按暗案闇鞍杏以伊位依偉囲夷委威尉惟意慰易椅為畏異移維緯胃萎衣謂違遺医井亥域育郁磯一壱溢逸稲茨芋鰯允印咽員因姻引飲淫胤蔭���".split("");for(a=0;a!=t[136].length;++a)if(t[136][a].charCodeAt(0)!==65533){r[t[136][a]]=34816+a;e[34816+a]=t[136][a]}t[137]="����������������������������������������������������������������院陰隠韻吋右宇烏羽迂雨卯鵜窺丑碓臼渦嘘唄欝蔚鰻姥厩浦瓜閏噂云運雲荏餌叡営嬰影映曳栄永泳洩瑛盈穎頴英衛詠鋭液疫益駅悦謁越閲榎厭円�園堰奄宴延怨掩援沿演炎焔煙燕猿縁艶苑薗遠鉛鴛塩於汚甥凹央奥往応押旺横欧殴王翁襖鴬鴎黄岡沖荻億屋憶臆桶牡乙俺卸恩温穏音下化仮何伽価佳加可嘉夏嫁家寡科暇果架歌河火珂禍禾稼箇花苛茄荷華菓蝦課嘩貨迦過霞蚊俄峨我牙画臥芽蛾賀雅餓駕介会解回塊壊廻快怪悔恢懐戒拐改���".split("");for(a=0;a!=t[137].length;++a)if(t[137][a].charCodeAt(0)!==65533){r[t[137][a]]=35072+a;e[35072+a]=t[137][a]}t[138]="����������������������������������������������������������������魁晦械海灰界皆絵芥蟹開階貝凱劾外咳害崖慨概涯碍蓋街該鎧骸浬馨蛙垣柿蛎鈎劃嚇各廓拡撹格核殻獲確穫覚角赫較郭閣隔革学岳楽額顎掛笠樫�橿梶鰍潟割喝恰括活渇滑葛褐轄且鰹叶椛樺鞄株兜竃蒲釜鎌噛鴨栢茅萱粥刈苅瓦乾侃冠寒刊勘勧巻喚堪姦完官寛干幹患感慣憾換敢柑桓棺款歓汗漢澗潅環甘監看竿管簡緩缶翰肝艦莞観諌貫還鑑間閑関陥韓館舘丸含岸巌玩癌眼岩翫贋雁頑顔願企伎危喜器基奇嬉寄岐希幾忌揮机旗既期棋棄���".split("");for(a=0;a!=t[138].length;++a)if(t[138][a].charCodeAt(0)!==65533){r[t[138][a]]=35328+a;e[35328+a]=t[138][a]}t[139]="����������������������������������������������������������������機帰毅気汽畿祈季稀紀徽規記貴起軌輝飢騎鬼亀偽儀妓宜戯技擬欺犠疑祇義蟻誼議掬菊鞠吉吃喫桔橘詰砧杵黍却客脚虐逆丘久仇休及吸宮弓急救�朽求汲泣灸球究窮笈級糾給旧牛去居巨拒拠挙渠虚許距鋸漁禦魚亨享京供侠僑兇競共凶協匡卿叫喬境峡強彊怯恐恭挟教橋況狂狭矯胸脅興蕎郷鏡響饗驚仰凝尭暁業局曲極玉桐粁僅勤均巾錦斤欣欽琴禁禽筋緊芹菌衿襟謹近金吟銀九倶句区狗玖矩苦躯駆駈駒具愚虞喰空偶寓遇隅串櫛釧屑屈���".split("");for(a=0;a!=t[139].length;++a)if(t[139][a].charCodeAt(0)!==65533){r[t[139][a]]=35584+a;e[35584+a]=t[139][a]}t[140]="����������������������������������������������������������������掘窟沓靴轡窪熊隈粂栗繰桑鍬勲君薫訓群軍郡卦袈祁係傾刑兄啓圭珪型契形径恵慶慧憩掲携敬景桂渓畦稽系経継繋罫茎荊蛍計詣警軽頚鶏芸迎鯨�劇戟撃激隙桁傑欠決潔穴結血訣月件倹倦健兼券剣喧圏堅嫌建憲懸拳捲検権牽犬献研硯絹県肩見謙賢軒遣鍵険顕験鹸元原厳幻弦減源玄現絃舷言諺限乎個古呼固姑孤己庫弧戸故枯湖狐糊袴股胡菰虎誇跨鈷雇顧鼓五互伍午呉吾娯後御悟梧檎瑚碁語誤護醐乞鯉交佼侯候倖光公功効勾厚口向���".split("");for(a=0;a!=t[140].length;++a)if(t[140][a].charCodeAt(0)!==65533){r[t[140][a]]=35840+a;e[35840+a]=t[140][a]}t[141]="����������������������������������������������������������������后喉坑垢好孔孝宏工巧巷幸広庚康弘恒慌抗拘控攻昂晃更杭校梗構江洪浩港溝甲皇硬稿糠紅紘絞綱耕考肯肱腔膏航荒行衡講貢購郊酵鉱砿鋼閤降�項香高鴻剛劫号合壕拷濠豪轟麹克刻告国穀酷鵠黒獄漉腰甑忽惚骨狛込此頃今困坤墾婚恨懇昏昆根梱混痕紺艮魂些佐叉唆嵯左差査沙瑳砂詐鎖裟坐座挫債催再最哉塞妻宰彩才採栽歳済災采犀砕砦祭斎細菜裁載際剤在材罪財冴坂阪堺榊肴咲崎埼碕鷺作削咋搾昨朔柵窄策索錯桜鮭笹匙冊刷���".split("");for(a=0;a!=t[141].length;++a)if(t[141][a].charCodeAt(0)!==65533){r[t[141][a]]=36096+a;e[36096+a]=t[141][a]}t[142]="����������������������������������������������������������������察拶撮擦札殺薩雑皐鯖捌錆鮫皿晒三傘参山惨撒散桟燦珊産算纂蚕讃賛酸餐斬暫残仕仔伺使刺司史嗣四士始姉姿子屍市師志思指支孜斯施旨枝止�死氏獅祉私糸紙紫肢脂至視詞詩試誌諮資賜雌飼歯事似侍児字寺慈持時次滋治爾璽痔磁示而耳自蒔辞汐鹿式識鴫竺軸宍雫七叱執失嫉室悉湿漆疾質実蔀篠偲柴芝屡蕊縞舎写射捨赦斜煮社紗者謝車遮蛇邪借勺尺杓灼爵酌釈錫若寂弱惹主取守手朱殊狩珠種腫趣酒首儒受呪寿授樹綬需囚収周���".split("");for(a=0;a!=t[142].length;++a)if(t[142][a].charCodeAt(0)!==65533){r[t[142][a]]=36352+a;e[36352+a]=t[142][a]}t[143]="����������������������������������������������������������������宗就州修愁拾洲秀秋終繍習臭舟蒐衆襲讐蹴輯週酋酬集醜什住充十従戎柔汁渋獣縦重銃叔夙宿淑祝縮粛塾熟出術述俊峻春瞬竣舜駿准循旬楯殉淳�準潤盾純巡遵醇順処初所暑曙渚庶緒署書薯藷諸助叙女序徐恕鋤除傷償勝匠升召哨商唱嘗奨妾娼宵将小少尚庄床廠彰承抄招掌捷昇昌昭晶松梢樟樵沼消渉湘焼焦照症省硝礁祥称章笑粧紹肖菖蒋蕉衝裳訟証詔詳象賞醤鉦鍾鐘障鞘上丈丞乗冗剰城場壌嬢常情擾条杖浄状畳穣蒸譲醸錠嘱埴飾���".split("");for(a=0;a!=t[143].length;++a)if(t[143][a].charCodeAt(0)!==65533){r[t[143][a]]=36608+a;e[36608+a]=t[143][a]}t[144]="����������������������������������������������������������������拭植殖燭織職色触食蝕辱尻伸信侵唇娠寝審心慎振新晋森榛浸深申疹真神秦紳臣芯薪親診身辛進針震人仁刃塵壬尋甚尽腎訊迅陣靭笥諏須酢図厨�逗吹垂帥推水炊睡粋翠衰遂酔錐錘随瑞髄崇嵩数枢趨雛据杉椙菅頗雀裾澄摺寸世瀬畝是凄制勢姓征性成政整星晴棲栖正清牲生盛精聖声製西誠誓請逝醒青静斉税脆隻席惜戚斥昔析石積籍績脊責赤跡蹟碩切拙接摂折設窃節説雪絶舌蝉仙先千占宣専尖川戦扇撰栓栴泉浅洗染潜煎煽旋穿箭線���".split("");for(a=0;a!=t[144].length;++a)if(t[144][a].charCodeAt(0)!==65533){r[t[144][a]]=36864+a;e[36864+a]=t[144][a]}t[145]="����������������������������������������������������������������繊羨腺舛船薦詮賎践選遷銭銑閃鮮前善漸然全禅繕膳糎噌塑岨措曾曽楚狙疏疎礎祖租粗素組蘇訴阻遡鼠僧創双叢倉喪壮奏爽宋層匝惣想捜掃挿掻�操早曹巣槍槽漕燥争痩相窓糟総綜聡草荘葬蒼藻装走送遭鎗霜騒像増憎臓蔵贈造促側則即息捉束測足速俗属賊族続卒袖其揃存孫尊損村遜他多太汰詑唾堕妥惰打柁舵楕陀駄騨体堆対耐岱帯待怠態戴替泰滞胎腿苔袋貸退逮隊黛鯛代台大第醍題鷹滝瀧卓啄宅托択拓沢濯琢託鐸濁諾茸凧蛸只���".split("");for(a=0;a!=t[145].length;++a)if(t[145][a].charCodeAt(0)!==65533){r[t[145][a]]=37120+a;e[37120+a]=t[145][a]}t[146]="����������������������������������������������������������������叩但達辰奪脱巽竪辿棚谷狸鱈樽誰丹単嘆坦担探旦歎淡湛炭短端箪綻耽胆蛋誕鍛団壇弾断暖檀段男談値知地弛恥智池痴稚置致蜘遅馳築畜竹筑蓄�逐秩窒茶嫡着中仲宙忠抽昼柱注虫衷註酎鋳駐樗瀦猪苧著貯丁兆凋喋寵帖帳庁弔張彫徴懲挑暢朝潮牒町眺聴脹腸蝶調諜超跳銚長頂鳥勅捗直朕沈珍賃鎮陳津墜椎槌追鎚痛通塚栂掴槻佃漬柘辻蔦綴鍔椿潰坪壷嬬紬爪吊釣鶴亭低停偵剃貞呈堤定帝底庭廷弟悌抵挺提梯汀碇禎程締艇訂諦蹄逓���".split("");for(a=0;a!=t[146].length;++a)if(t[146][a].charCodeAt(0)!==65533){r[t[146][a]]=37376+a;e[37376+a]=t[146][a]}t[147]="����������������������������������������������������������������邸鄭釘鼎泥摘擢敵滴的笛適鏑溺哲徹撤轍迭鉄典填天展店添纏甜貼転顛点伝殿澱田電兎吐堵塗妬屠徒斗杜渡登菟賭途都鍍砥砺努度土奴怒倒党冬�凍刀唐塔塘套宕島嶋悼投搭東桃梼棟盗淘湯涛灯燈当痘祷等答筒糖統到董蕩藤討謄豆踏逃透鐙陶頭騰闘働動同堂導憧撞洞瞳童胴萄道銅峠鴇匿得徳涜特督禿篤毒独読栃橡凸突椴届鳶苫寅酉瀞噸屯惇敦沌豚遁頓呑曇鈍奈那内乍凪薙謎灘捺鍋楢馴縄畷南楠軟難汝二尼弐迩匂賑肉虹廿日乳入���".split("");for(a=0;a!=t[147].length;++a)if(t[147][a].charCodeAt(0)!==65533){r[t[147][a]]=37632+a;e[37632+a]=t[147][a]}t[148]="����������������������������������������������������������������如尿韮任妊忍認濡禰祢寧葱猫熱年念捻撚燃粘乃廼之埜嚢悩濃納能脳膿農覗蚤巴把播覇杷波派琶破婆罵芭馬俳廃拝排敗杯盃牌背肺輩配倍培媒梅�楳煤狽買売賠陪這蝿秤矧萩伯剥博拍柏泊白箔粕舶薄迫曝漠爆縛莫駁麦函箱硲箸肇筈櫨幡肌畑畠八鉢溌発醗髪伐罰抜筏閥鳩噺塙蛤隼伴判半反叛帆搬斑板氾汎版犯班畔繁般藩販範釆煩頒飯挽晩番盤磐蕃蛮匪卑否妃庇彼悲扉批披斐比泌疲皮碑秘緋罷肥被誹費避非飛樋簸備尾微枇毘琵眉美���".split("");for(a=0;a!=t[148].length;++a)if(t[148][a].charCodeAt(0)!==65533){r[t[148][a]]=37888+a;e[37888+a]=t[148][a]}t[149]="����������������������������������������������������������������鼻柊稗匹疋髭彦膝菱肘弼必畢筆逼桧姫媛紐百謬俵彪標氷漂瓢票表評豹廟描病秒苗錨鋲蒜蛭鰭品彬斌浜瀕貧賓頻敏瓶不付埠夫婦富冨布府怖扶敷�斧普浮父符腐膚芙譜負賦赴阜附侮撫武舞葡蕪部封楓風葺蕗伏副復幅服福腹複覆淵弗払沸仏物鮒分吻噴墳憤扮焚奮粉糞紛雰文聞丙併兵塀幣平弊柄並蔽閉陛米頁僻壁癖碧別瞥蔑箆偏変片篇編辺返遍便勉娩弁鞭保舗鋪圃捕歩甫補輔穂募墓慕戊暮母簿菩倣俸包呆報奉宝峰峯崩庖抱捧放方朋���".split("");for(a=0;a!=t[149].length;++a)if(t[149][a].charCodeAt(0)!==65533){r[t[149][a]]=38144+a;e[38144+a]=t[149][a]}t[150]="����������������������������������������������������������������法泡烹砲縫胞芳萌蓬蜂褒訪豊邦鋒飽鳳鵬乏亡傍剖坊妨帽忘忙房暴望某棒冒紡肪膨謀貌貿鉾防吠頬北僕卜墨撲朴牧睦穆釦勃没殆堀幌奔本翻凡盆�摩磨魔麻埋妹昧枚毎哩槙幕膜枕鮪柾鱒桝亦俣又抹末沫迄侭繭麿万慢満漫蔓味未魅巳箕岬密蜜湊蓑稔脈妙粍民眠務夢無牟矛霧鵡椋婿娘冥名命明盟迷銘鳴姪牝滅免棉綿緬面麺摸模茂妄孟毛猛盲網耗蒙儲木黙目杢勿餅尤戻籾貰問悶紋門匁也冶夜爺耶野弥矢厄役約薬訳躍靖柳薮鑓愉愈油癒���".split("");for(a=0;a!=t[150].length;++a)if(t[150][a].charCodeAt(0)!==65533){r[t[150][a]]=38400+a;e[38400+a]=t[150][a]}t[151]="����������������������������������������������������������������諭輸唯佑優勇友宥幽悠憂揖有柚湧涌猶猷由祐裕誘遊邑郵雄融夕予余与誉輿預傭幼妖容庸揚揺擁曜楊様洋溶熔用窯羊耀葉蓉要謡踊遥陽養慾抑欲�沃浴翌翼淀羅螺裸来莱頼雷洛絡落酪乱卵嵐欄濫藍蘭覧利吏履李梨理璃痢裏裡里離陸律率立葎掠略劉流溜琉留硫粒隆竜龍侶慮旅虜了亮僚両凌寮料梁涼猟療瞭稜糧良諒遼量陵領力緑倫厘林淋燐琳臨輪隣鱗麟瑠塁涙累類令伶例冷励嶺怜玲礼苓鈴隷零霊麗齢暦歴列劣烈裂廉恋憐漣煉簾練聯���".split("");for(a=0;a!=t[151].length;++a)if(t[151][a].charCodeAt(0)!==65533){r[t[151][a]]=38656+a;e[38656+a]=t[151][a]}t[152]="����������������������������������������������������������������蓮連錬呂魯櫓炉賂路露労婁廊弄朗楼榔浪漏牢狼篭老聾蝋郎六麓禄肋録論倭和話歪賄脇惑枠鷲亙亘鰐詫藁蕨椀湾碗腕��������������������������������������������弌丐丕个丱丶丼丿乂乖乘亂亅豫亊舒弍于亞亟亠亢亰亳亶从仍仄仆仂仗仞仭仟价伉佚估佛佝佗佇佶侈侏侘佻佩佰侑佯來侖儘俔俟俎俘俛俑俚俐俤俥倚倨倔倪倥倅伜俶倡倩倬俾俯們倆偃假會偕偐偈做偖偬偸傀傚傅傴傲���".split("");for(a=0;a!=t[152].length;++a)if(t[152][a].charCodeAt(0)!==65533){r[t[152][a]]=38912+a;e[38912+a]=t[152][a]}t[153]="����������������������������������������������������������������僉僊傳僂僖僞僥僭僣僮價僵儉儁儂儖儕儔儚儡儺儷儼儻儿兀兒兌兔兢竸兩兪兮冀冂囘册冉冏冑冓冕冖冤冦冢冩冪冫决冱冲冰况冽凅凉凛几處凩凭�凰凵凾刄刋刔刎刧刪刮刳刹剏剄剋剌剞剔剪剴剩剳剿剽劍劔劒剱劈劑辨辧劬劭劼劵勁勍勗勞勣勦飭勠勳勵勸勹匆匈甸匍匐匏匕匚匣匯匱匳匸區卆卅丗卉卍凖卞卩卮夘卻卷厂厖厠厦厥厮厰厶參簒雙叟曼燮叮叨叭叺吁吽呀听吭吼吮吶吩吝呎咏呵咎呟呱呷呰咒呻咀呶咄咐咆哇咢咸咥咬哄哈咨���".split("");for(a=0;a!=t[153].length;++a)if(t[153][a].charCodeAt(0)!==65533){r[t[153][a]]=39168+a;e[39168+a]=t[153][a]}t[154]="����������������������������������������������������������������咫哂咤咾咼哘哥哦唏唔哽哮哭哺哢唹啀啣啌售啜啅啖啗唸唳啝喙喀咯喊喟啻啾喘喞單啼喃喩喇喨嗚嗅嗟嗄嗜嗤嗔嘔嗷嘖嗾嗽嘛嗹噎噐營嘴嘶嘲嘸�噫噤嘯噬噪嚆嚀嚊嚠嚔嚏嚥嚮嚶嚴囂嚼囁囃囀囈囎囑囓囗囮囹圀囿圄圉圈國圍圓團圖嗇圜圦圷圸坎圻址坏坩埀垈坡坿垉垓垠垳垤垪垰埃埆埔埒埓堊埖埣堋堙堝塲堡塢塋塰毀塒堽塹墅墹墟墫墺壞墻墸墮壅壓壑壗壙壘壥壜壤壟壯壺壹壻壼壽夂夊夐夛梦夥夬夭夲夸夾竒奕奐奎奚奘奢奠奧奬奩���".split("");for(a=0;a!=t[154].length;++a)if(t[154][a].charCodeAt(0)!==65533){r[t[154][a]]=39424+a;e[39424+a]=t[154][a]}t[155]="����������������������������������������������������������������奸妁妝佞侫妣妲姆姨姜妍姙姚娥娟娑娜娉娚婀婬婉娵娶婢婪媚媼媾嫋嫂媽嫣嫗嫦嫩嫖嫺嫻嬌嬋嬖嬲嫐嬪嬶嬾孃孅孀孑孕孚孛孥孩孰孳孵學斈孺宀�它宦宸寃寇寉寔寐寤實寢寞寥寫寰寶寳尅將專對尓尠尢尨尸尹屁屆屎屓屐屏孱屬屮乢屶屹岌岑岔妛岫岻岶岼岷峅岾峇峙峩峽峺峭嶌峪崋崕崗嵜崟崛崑崔崢崚崙崘嵌嵒嵎嵋嵬嵳嵶嶇嶄嶂嶢嶝嶬嶮嶽嶐嶷嶼巉巍巓巒巖巛巫已巵帋帚帙帑帛帶帷幄幃幀幎幗幔幟幢幤幇幵并幺麼广庠廁廂廈廐廏���".split("");for(a=0;a!=t[155].length;++a)if(t[155][a].charCodeAt(0)!==65533){r[t[155][a]]=39680+a;e[39680+a]=t[155][a]}t[156]="����������������������������������������������������������������廖廣廝廚廛廢廡廨廩廬廱廳廰廴廸廾弃弉彝彜弋弑弖弩弭弸彁彈彌彎弯彑彖彗彙彡彭彳彷徃徂彿徊很徑徇從徙徘徠徨徭徼忖忻忤忸忱忝悳忿怡恠�怙怐怩怎怱怛怕怫怦怏怺恚恁恪恷恟恊恆恍恣恃恤恂恬恫恙悁悍惧悃悚悄悛悖悗悒悧悋惡悸惠惓悴忰悽惆悵惘慍愕愆惶惷愀惴惺愃愡惻惱愍愎慇愾愨愧慊愿愼愬愴愽慂慄慳慷慘慙慚慫慴慯慥慱慟慝慓慵憙憖憇憬憔憚憊憑憫憮懌懊應懷懈懃懆憺懋罹懍懦懣懶懺懴懿懽懼懾戀戈戉戍戌戔戛���".split("");for(a=0;a!=t[156].length;++a)if(t[156][a].charCodeAt(0)!==65533){r[t[156][a]]=39936+a;e[39936+a]=t[156][a]}t[157]="����������������������������������������������������������������戞戡截戮戰戲戳扁扎扞扣扛扠扨扼抂抉找抒抓抖拔抃抔拗拑抻拏拿拆擔拈拜拌拊拂拇抛拉挌拮拱挧挂挈拯拵捐挾捍搜捏掖掎掀掫捶掣掏掉掟掵捫�捩掾揩揀揆揣揉插揶揄搖搴搆搓搦搶攝搗搨搏摧摯摶摎攪撕撓撥撩撈撼據擒擅擇撻擘擂擱擧舉擠擡抬擣擯攬擶擴擲擺攀擽攘攜攅攤攣攫攴攵攷收攸畋效敖敕敍敘敞敝敲數斂斃變斛斟斫斷旃旆旁旄旌旒旛旙无旡旱杲昊昃旻杳昵昶昴昜晏晄晉晁晞晝晤晧晨晟晢晰暃暈暎暉暄暘暝曁暹曉暾暼���".split("");for(a=0;a!=t[157].length;++a)if(t[157][a].charCodeAt(0)!==65533){r[t[157][a]]=40192+a;e[40192+a]=t[157][a]}t[158]="����������������������������������������������������������������曄暸曖曚曠昿曦曩曰曵曷朏朖朞朦朧霸朮朿朶杁朸朷杆杞杠杙杣杤枉杰枩杼杪枌枋枦枡枅枷柯枴柬枳柩枸柤柞柝柢柮枹柎柆柧檜栞框栩桀桍栲桎�梳栫桙档桷桿梟梏梭梔條梛梃檮梹桴梵梠梺椏梍桾椁棊椈棘椢椦棡椌棍棔棧棕椶椒椄棗棣椥棹棠棯椨椪椚椣椡棆楹楷楜楸楫楔楾楮椹楴椽楙椰楡楞楝榁楪榲榮槐榿槁槓榾槎寨槊槝榻槃榧樮榑榠榜榕榴槞槨樂樛槿權槹槲槧樅榱樞槭樔槫樊樒櫁樣樓橄樌橲樶橸橇橢橙橦橈樸樢檐檍檠檄檢檣���".split("");for(a=0;a!=t[158].length;++a)if(t[158][a].charCodeAt(0)!==65533){r[t[158][a]]=40448+a;e[40448+a]=t[158][a]}t[159]="����������������������������������������������������������������檗蘗檻櫃櫂檸檳檬櫞櫑櫟檪櫚櫪櫻欅蘖櫺欒欖鬱欟欸欷盜欹飮歇歃歉歐歙歔歛歟歡歸歹歿殀殄殃殍殘殕殞殤殪殫殯殲殱殳殷殼毆毋毓毟毬毫毳毯�麾氈氓气氛氤氣汞汕汢汪沂沍沚沁沛汾汨汳沒沐泄泱泓沽泗泅泝沮沱沾沺泛泯泙泪洟衍洶洫洽洸洙洵洳洒洌浣涓浤浚浹浙涎涕濤涅淹渕渊涵淇淦涸淆淬淞淌淨淒淅淺淙淤淕淪淮渭湮渮渙湲湟渾渣湫渫湶湍渟湃渺湎渤滿渝游溂溪溘滉溷滓溽溯滄溲滔滕溏溥滂溟潁漑灌滬滸滾漿滲漱滯漲滌���".split("");for(a=0;a!=t[159].length;++a)if(t[159][a].charCodeAt(0)!==65533){r[t[159][a]]=40704+a;e[40704+a]=t[159][a]}t[224]="����������������������������������������������������������������漾漓滷澆潺潸澁澀潯潛濳潭澂潼潘澎澑濂潦澳澣澡澤澹濆澪濟濕濬濔濘濱濮濛瀉瀋濺瀑瀁瀏濾瀛瀚潴瀝瀘瀟瀰瀾瀲灑灣炙炒炯烱炬炸炳炮烟烋烝�烙焉烽焜焙煥煕熈煦煢煌煖煬熏燻熄熕熨熬燗熹熾燒燉燔燎燠燬燧燵燼燹燿爍爐爛爨爭爬爰爲爻爼爿牀牆牋牘牴牾犂犁犇犒犖犢犧犹犲狃狆狄狎狒狢狠狡狹狷倏猗猊猜猖猝猴猯猩猥猾獎獏默獗獪獨獰獸獵獻獺珈玳珎玻珀珥珮珞璢琅瑯琥珸琲琺瑕琿瑟瑙瑁瑜瑩瑰瑣瑪瑶瑾璋璞璧瓊瓏瓔珱���".split("");for(a=0;a!=t[224].length;++a)if(t[224][a].charCodeAt(0)!==65533){r[t[224][a]]=57344+a;e[57344+a]=t[224][a]}t[225]="����������������������������������������������������������������瓠瓣瓧瓩瓮瓲瓰瓱瓸瓷甄甃甅甌甎甍甕甓甞甦甬甼畄畍畊畉畛畆畚畩畤畧畫畭畸當疆疇畴疊疉疂疔疚疝疥疣痂疳痃疵疽疸疼疱痍痊痒痙痣痞痾痿�痼瘁痰痺痲痳瘋瘍瘉瘟瘧瘠瘡瘢瘤瘴瘰瘻癇癈癆癜癘癡癢癨癩癪癧癬癰癲癶癸發皀皃皈皋皎皖皓皙皚皰皴皸皹皺盂盍盖盒盞盡盥盧盪蘯盻眈眇眄眩眤眞眥眦眛眷眸睇睚睨睫睛睥睿睾睹瞎瞋瞑瞠瞞瞰瞶瞹瞿瞼瞽瞻矇矍矗矚矜矣矮矼砌砒礦砠礪硅碎硴碆硼碚碌碣碵碪碯磑磆磋磔碾碼磅磊磬���".split("");for(a=0;a!=t[225].length;++a)if(t[225][a].charCodeAt(0)!==65533){r[t[225][a]]=57600+a;e[57600+a]=t[225][a]}t[226]="����������������������������������������������������������������磧磚磽磴礇礒礑礙礬礫祀祠祗祟祚祕祓祺祿禊禝禧齋禪禮禳禹禺秉秕秧秬秡秣稈稍稘稙稠稟禀稱稻稾稷穃穗穉穡穢穩龝穰穹穽窈窗窕窘窖窩竈窰�窶竅竄窿邃竇竊竍竏竕竓站竚竝竡竢竦竭竰笂笏笊笆笳笘笙笞笵笨笶筐筺笄筍笋筌筅筵筥筴筧筰筱筬筮箝箘箟箍箜箚箋箒箏筝箙篋篁篌篏箴篆篝篩簑簔篦篥籠簀簇簓篳篷簗簍篶簣簧簪簟簷簫簽籌籃籔籏籀籐籘籟籤籖籥籬籵粃粐粤粭粢粫粡粨粳粲粱粮粹粽糀糅糂糘糒糜糢鬻糯糲糴糶糺紆���".split("");for(a=0;a!=t[226].length;++a)if(t[226][a].charCodeAt(0)!==65533){r[t[226][a]]=57856+a;e[57856+a]=t[226][a]}t[227]="����������������������������������������������������������������紂紜紕紊絅絋紮紲紿紵絆絳絖絎絲絨絮絏絣經綉絛綏絽綛綺綮綣綵緇綽綫總綢綯緜綸綟綰緘緝緤緞緻緲緡縅縊縣縡縒縱縟縉縋縢繆繦縻縵縹繃縷�縲縺繧繝繖繞繙繚繹繪繩繼繻纃緕繽辮繿纈纉續纒纐纓纔纖纎纛纜缸缺罅罌罍罎罐网罕罔罘罟罠罨罩罧罸羂羆羃羈羇羌羔羞羝羚羣羯羲羹羮羶羸譱翅翆翊翕翔翡翦翩翳翹飜耆耄耋耒耘耙耜耡耨耿耻聊聆聒聘聚聟聢聨聳聲聰聶聹聽聿肄肆肅肛肓肚肭冐肬胛胥胙胝胄胚胖脉胯胱脛脩脣脯腋���".split("");for(a=0;a!=t[227].length;++a)if(t[227][a].charCodeAt(0)!==65533){r[t[227][a]]=58112+a;e[58112+a]=t[227][a]}t[228]="����������������������������������������������������������������隋腆脾腓腑胼腱腮腥腦腴膃膈膊膀膂膠膕膤膣腟膓膩膰膵膾膸膽臀臂膺臉臍臑臙臘臈臚臟臠臧臺臻臾舁舂舅與舊舍舐舖舩舫舸舳艀艙艘艝艚艟艤�艢艨艪艫舮艱艷艸艾芍芒芫芟芻芬苡苣苟苒苴苳苺莓范苻苹苞茆苜茉苙茵茴茖茲茱荀茹荐荅茯茫茗茘莅莚莪莟莢莖茣莎莇莊荼莵荳荵莠莉莨菴萓菫菎菽萃菘萋菁菷萇菠菲萍萢萠莽萸蔆菻葭萪萼蕚蒄葷葫蒭葮蒂葩葆萬葯葹萵蓊葢蒹蒿蒟蓙蓍蒻蓚蓐蓁蓆蓖蒡蔡蓿蓴蔗蔘蔬蔟蔕蔔蓼蕀蕣蕘蕈���".split("");for(a=0;a!=t[228].length;++a)if(t[228][a].charCodeAt(0)!==65533){r[t[228][a]]=58368+a;e[58368+a]=t[228][a]}t[229]="����������������������������������������������������������������蕁蘂蕋蕕薀薤薈薑薊薨蕭薔薛藪薇薜蕷蕾薐藉薺藏薹藐藕藝藥藜藹蘊蘓蘋藾藺蘆蘢蘚蘰蘿虍乕虔號虧虱蚓蚣蚩蚪蚋蚌蚶蚯蛄蛆蚰蛉蠣蚫蛔蛞蛩蛬�蛟蛛蛯蜒蜆蜈蜀蜃蛻蜑蜉蜍蛹蜊蜴蜿蜷蜻蜥蜩蜚蝠蝟蝸蝌蝎蝴蝗蝨蝮蝙蝓蝣蝪蠅螢螟螂螯蟋螽蟀蟐雖螫蟄螳蟇蟆螻蟯蟲蟠蠏蠍蟾蟶蟷蠎蟒蠑蠖蠕蠢蠡蠱蠶蠹蠧蠻衄衂衒衙衞衢衫袁衾袞衵衽袵衲袂袗袒袮袙袢袍袤袰袿袱裃裄裔裘裙裝裹褂裼裴裨裲褄褌褊褓襃褞褥褪褫襁襄褻褶褸襌褝襠襞���".split("");for(a=0;a!=t[229].length;++a)if(t[229][a].charCodeAt(0)!==65533){r[t[229][a]]=58624+a;e[58624+a]=t[229][a]}t[230]="����������������������������������������������������������������襦襤襭襪襯襴襷襾覃覈覊覓覘覡覩覦覬覯覲覺覽覿觀觚觜觝觧觴觸訃訖訐訌訛訝訥訶詁詛詒詆詈詼詭詬詢誅誂誄誨誡誑誥誦誚誣諄諍諂諚諫諳諧�諤諱謔諠諢諷諞諛謌謇謚諡謖謐謗謠謳鞫謦謫謾謨譁譌譏譎證譖譛譚譫譟譬譯譴譽讀讌讎讒讓讖讙讚谺豁谿豈豌豎豐豕豢豬豸豺貂貉貅貊貍貎貔豼貘戝貭貪貽貲貳貮貶賈賁賤賣賚賽賺賻贄贅贊贇贏贍贐齎贓賍贔贖赧赭赱赳趁趙跂趾趺跏跚跖跌跛跋跪跫跟跣跼踈踉跿踝踞踐踟蹂踵踰踴蹊���".split("");for(a=0;a!=t[230].length;++a)if(t[230][a].charCodeAt(0)!==65533){r[t[230][a]]=58880+a;e[58880+a]=t[230][a]}t[231]="����������������������������������������������������������������蹇蹉蹌蹐蹈蹙蹤蹠踪蹣蹕蹶蹲蹼躁躇躅躄躋躊躓躑躔躙躪躡躬躰軆躱躾軅軈軋軛軣軼軻軫軾輊輅輕輒輙輓輜輟輛輌輦輳輻輹轅轂輾轌轉轆轎轗轜�轢轣轤辜辟辣辭辯辷迚迥迢迪迯邇迴逅迹迺逑逕逡逍逞逖逋逧逶逵逹迸遏遐遑遒逎遉逾遖遘遞遨遯遶隨遲邂遽邁邀邊邉邏邨邯邱邵郢郤扈郛鄂鄒鄙鄲鄰酊酖酘酣酥酩酳酲醋醉醂醢醫醯醪醵醴醺釀釁釉釋釐釖釟釡釛釼釵釶鈞釿鈔鈬鈕鈑鉞鉗鉅鉉鉤鉈銕鈿鉋鉐銜銖銓銛鉚鋏銹銷鋩錏鋺鍄錮���".split("");for(a=0;a!=t[231].length;++a)if(t[231][a].charCodeAt(0)!==65533){r[t[231][a]]=59136+a;e[59136+a]=t[231][a]}t[232]="����������������������������������������������������������������錙錢錚錣錺錵錻鍜鍠鍼鍮鍖鎰鎬鎭鎔鎹鏖鏗鏨鏥鏘鏃鏝鏐鏈鏤鐚鐔鐓鐃鐇鐐鐶鐫鐵鐡鐺鑁鑒鑄鑛鑠鑢鑞鑪鈩鑰鑵鑷鑽鑚鑼鑾钁鑿閂閇閊閔閖閘閙�閠閨閧閭閼閻閹閾闊濶闃闍闌闕闔闖關闡闥闢阡阨阮阯陂陌陏陋陷陜陞陝陟陦陲陬隍隘隕隗險隧隱隲隰隴隶隸隹雎雋雉雍襍雜霍雕雹霄霆霈霓霎霑霏霖霙霤霪霰霹霽霾靄靆靈靂靉靜靠靤靦靨勒靫靱靹鞅靼鞁靺鞆鞋鞏鞐鞜鞨鞦鞣鞳鞴韃韆韈韋韜韭齏韲竟韶韵頏頌頸頤頡頷頽顆顏顋顫顯顰���".split("");for(a=0;a!=t[232].length;++a)if(t[232][a].charCodeAt(0)!==65533){r[t[232][a]]=59392+a;e[59392+a]=t[232][a]}t[233]="����������������������������������������������������������������顱顴顳颪颯颱颶飄飃飆飩飫餃餉餒餔餘餡餝餞餤餠餬餮餽餾饂饉饅饐饋饑饒饌饕馗馘馥馭馮馼駟駛駝駘駑駭駮駱駲駻駸騁騏騅駢騙騫騷驅驂驀驃�騾驕驍驛驗驟驢驥驤驩驫驪骭骰骼髀髏髑髓體髞髟髢髣髦髯髫髮髴髱髷髻鬆鬘鬚鬟鬢鬣鬥鬧鬨鬩鬪鬮鬯鬲魄魃魏魍魎魑魘魴鮓鮃鮑鮖鮗鮟鮠鮨鮴鯀鯊鮹鯆鯏鯑鯒鯣鯢鯤鯔鯡鰺鯲鯱鯰鰕鰔鰉鰓鰌鰆鰈鰒鰊鰄鰮鰛鰥鰤鰡鰰鱇鰲鱆鰾鱚鱠鱧鱶鱸鳧鳬鳰鴉鴈鳫鴃鴆鴪鴦鶯鴣鴟鵄鴕鴒鵁鴿鴾鵆鵈���".split("");for(a=0;a!=t[233].length;++a)if(t[233][a].charCodeAt(0)!==65533){r[t[233][a]]=59648+a;e[59648+a]=t[233][a]}t[234]="����������������������������������������������������������������鵝鵞鵤鵑鵐鵙鵲鶉鶇鶫鵯鵺鶚鶤鶩鶲鷄鷁鶻鶸鶺鷆鷏鷂鷙鷓鷸鷦鷭鷯鷽鸚鸛鸞鹵鹹鹽麁麈麋麌麒麕麑麝麥麩麸麪麭靡黌黎黏黐黔黜點黝黠黥黨黯�黴黶黷黹黻黼黽鼇鼈皷鼕鼡鼬鼾齊齒齔齣齟齠齡齦齧齬齪齷齲齶龕龜龠堯槇遙瑤凜熙�������������������������������������������������������������������������������������������".split("");for(a=0;a!=t[234].length;++a)if(t[234][a].charCodeAt(0)!==65533){r[t[234][a]]=59904+a;e[59904+a]=t[234][a]}t[237]="����������������������������������������������������������������纊褜鍈銈蓜俉炻昱棈鋹曻彅丨仡仼伀伃伹佖侒侊侚侔俍偀倢俿倞偆偰偂傔僴僘兊兤冝冾凬刕劜劦勀勛匀匇匤卲厓厲叝﨎咜咊咩哿喆坙坥垬埈埇﨏�塚增墲夋奓奛奝奣妤妺孖寀甯寘寬尞岦岺峵崧嵓﨑嵂嵭嶸嶹巐弡弴彧德忞恝悅悊惞惕愠惲愑愷愰憘戓抦揵摠撝擎敎昀昕昻昉昮昞昤晥晗晙晴晳暙暠暲暿曺朎朗杦枻桒柀栁桄棏﨓楨﨔榘槢樰橫橆橳橾櫢櫤毖氿汜沆汯泚洄涇浯涖涬淏淸淲淼渹湜渧渼溿澈澵濵瀅瀇瀨炅炫焏焄煜煆煇凞燁燾犱���".split("");for(a=0;a!=t[237].length;++a)if(t[237][a].charCodeAt(0)!==65533){r[t[237][a]]=60672+a;e[60672+a]=t[237][a]}t[238]="����������������������������������������������������������������犾猤猪獷玽珉珖珣珒琇珵琦琪琩琮瑢璉璟甁畯皂皜皞皛皦益睆劯砡硎硤硺礰礼神祥禔福禛竑竧靖竫箞精絈絜綷綠緖繒罇羡羽茁荢荿菇菶葈蒴蕓蕙�蕫﨟薰蘒﨡蠇裵訒訷詹誧誾諟諸諶譓譿賰賴贒赶﨣軏﨤逸遧郞都鄕鄧釚釗釞釭釮釤釥鈆鈐鈊鈺鉀鈼鉎鉙鉑鈹鉧銧鉷鉸鋧鋗鋙鋐﨧鋕鋠鋓錥錡鋻﨨錞鋿錝錂鍰鍗鎤鏆鏞鏸鐱鑅鑈閒隆﨩隝隯霳霻靃靍靏靑靕顗顥飯飼餧館馞驎髙髜魵魲鮏鮱鮻鰀鵰鵫鶴鸙黑��ⅰⅱⅲⅳⅴⅵⅶⅷⅸⅹ￢￤＇＂���".split("");for(a=0;a!=t[238].length;++a)if(t[238][a].charCodeAt(0)!==65533){r[t[238][a]]=60928+a;e[60928+a]=t[238][a]}t[250]="����������������������������������������������������������������ⅰⅱⅲⅳⅴⅵⅶⅷⅸⅹⅠⅡⅢⅣⅤⅥⅦⅧⅨⅩ￢￤＇＂㈱№℡∵纊褜鍈銈蓜俉炻昱棈鋹曻彅丨仡仼伀伃伹佖侒侊侚侔俍偀倢俿倞偆偰偂傔僴僘兊�兤冝冾凬刕劜劦勀勛匀匇匤卲厓厲叝﨎咜咊咩哿喆坙坥垬埈埇﨏塚增墲夋奓奛奝奣妤妺孖寀甯寘寬尞岦岺峵崧嵓﨑嵂嵭嶸嶹巐弡弴彧德忞恝悅悊惞惕愠惲愑愷愰憘戓抦揵摠撝擎敎昀昕昻昉昮昞昤晥晗晙晴晳暙暠暲暿曺朎朗杦枻桒柀栁桄棏﨓楨﨔榘槢樰橫橆橳橾櫢櫤毖氿汜沆汯泚洄涇浯���".split("");for(a=0;a!=t[250].length;++a)if(t[250][a].charCodeAt(0)!==65533){r[t[250][a]]=64e3+a;e[64e3+a]=t[250][a]}t[251]="����������������������������������������������������������������涖涬淏淸淲淼渹湜渧渼溿澈澵濵瀅瀇瀨炅炫焏焄煜煆煇凞燁燾犱犾猤猪獷玽珉珖珣珒琇珵琦琪琩琮瑢璉璟甁畯皂皜皞皛皦益睆劯砡硎硤硺礰礼神�祥禔福禛竑竧靖竫箞精絈絜綷綠緖繒罇羡羽茁荢荿菇菶葈蒴蕓蕙蕫﨟薰蘒﨡蠇裵訒訷詹誧誾諟諸諶譓譿賰賴贒赶﨣軏﨤逸遧郞都鄕鄧釚釗釞釭釮釤釥鈆鈐鈊鈺鉀鈼鉎鉙鉑鈹鉧銧鉷鉸鋧鋗鋙鋐﨧鋕鋠鋓錥錡鋻﨨錞鋿錝錂鍰鍗鎤鏆鏞鏸鐱鑅鑈閒隆﨩隝隯霳霻靃靍靏靑靕顗顥飯飼餧館馞驎髙���".split("");for(a=0;a!=t[251].length;++a)if(t[251][a].charCodeAt(0)!==65533){r[t[251][a]]=64256+a;e[64256+a]=t[251][a]}t[252]="����������������������������������������������������������������髜魵魲鮏鮱鮻鰀鵰鵫鶴鸙黑������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������".split("");for(a=0;a!=t[252].length;++a)if(t[252][a].charCodeAt(0)!==65533){r[t[252][a]]=64512+a;e[64512+a]=t[252][a]}return{enc:r,dec:e}}();cptable[936]=function(){var e=[],r={},t=[],a;t[0]="\0\b\t\n\x0B\f\r !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~€�������������������������������������������������������������������������������������������������������������������������������".split("");for(a=0;a!=t[0].length;++a)if(t[0][a].charCodeAt(0)!==65533){r[t[0][a]]=0+a;e[0+a]=t[0][a]}t[129]="����������������������������������������������������������������丂丄丅丆丏丒丗丟丠両丣並丩丮丯丱丳丵丷丼乀乁乂乄乆乊乑乕乗乚乛乢乣乤乥乧乨乪乫乬乭乮乯乲乴乵乶乷乸乹乺乻乼乽乿亀亁亂亃亄亅亇亊�亐亖亗亙亜亝亞亣亪亯亰亱亴亶亷亸亹亼亽亾仈仌仏仐仒仚仛仜仠仢仦仧仩仭仮仯仱仴仸仹仺仼仾伀伂伃伄伅伆伇伈伋伌伒伓伔伕伖伜伝伡伣伨伩伬伭伮伱伳伵伷伹伻伾伿佀佁佂佄佅佇佈佉佊佋佌佒佔佖佡佢佦佨佪佫佭佮佱佲併佷佸佹佺佽侀侁侂侅來侇侊侌侎侐侒侓侕侖侘侙侚侜侞侟価侢�".split("");for(a=0;a!=t[129].length;++a)if(t[129][a].charCodeAt(0)!==65533){r[t[129][a]]=33024+a;e[33024+a]=t[129][a]}t[130]="����������������������������������������������������������������侤侫侭侰侱侲侳侴侶侷侸侹侺侻侼侽侾俀俁係俆俇俈俉俋俌俍俒俓俔俕俖俙俛俠俢俤俥俧俫俬俰俲俴俵俶俷俹俻俼俽俿倀倁倂倃倄倅倆倇倈倉倊�個倎倐們倓倕倖倗倛倝倞倠倢倣値倧倫倯倰倱倲倳倴倵倶倷倸倹倻倽倿偀偁偂偄偅偆偉偊偋偍偐偑偒偓偔偖偗偘偙偛偝偞偟偠偡偢偣偤偦偧偨偩偪偫偭偮偯偰偱偲偳側偵偸偹偺偼偽傁傂傃傄傆傇傉傊傋傌傎傏傐傑傒傓傔傕傖傗傘備傚傛傜傝傞傟傠傡傢傤傦傪傫傭傮傯傰傱傳傴債傶傷傸傹傼�".split("");for(a=0;a!=t[130].length;++a)if(t[130][a].charCodeAt(0)!==65533){r[t[130][a]]=33280+a;e[33280+a]=t[130][a]}t[131]="����������������������������������������������������������������傽傾傿僀僁僂僃僄僅僆僇僈僉僊僋僌働僎僐僑僒僓僔僕僗僘僙僛僜僝僞僟僠僡僢僣僤僥僨僩僪僫僯僰僱僲僴僶僷僸價僺僼僽僾僿儀儁儂儃億儅儈�儉儊儌儍儎儏儐儑儓儔儕儖儗儘儙儚儛儜儝儞償儠儢儣儤儥儦儧儨儩優儫儬儭儮儯儰儱儲儳儴儵儶儷儸儹儺儻儼儽儾兂兇兊兌兎兏児兒兓兗兘兙兛兝兞兟兠兡兣兤兦內兩兪兯兲兺兾兿冃冄円冇冊冋冎冏冐冑冓冔冘冚冝冞冟冡冣冦冧冨冩冪冭冮冴冸冹冺冾冿凁凂凃凅凈凊凍凎凐凒凓凔凕凖凗�".split("");for(a=0;a!=t[131].length;++a)if(t[131][a].charCodeAt(0)!==65533){r[t[131][a]]=33536+a;e[33536+a]=t[131][a]}t[132]="����������������������������������������������������������������凘凙凚凜凞凟凢凣凥処凧凨凩凪凬凮凱凲凴凷凾刄刅刉刋刌刏刐刓刔刕刜刞刟刡刢刣別刦刧刪刬刯刱刲刴刵刼刾剄剅剆則剈剉剋剎剏剒剓剕剗剘�剙剚剛剝剟剠剢剣剤剦剨剫剬剭剮剰剱剳剴創剶剷剸剹剺剻剼剾劀劃劄劅劆劇劉劊劋劌劍劎劏劑劒劔劕劖劗劘劙劚劜劤劥劦劧劮劯劰労劵劶劷劸効劺劻劼劽勀勁勂勄勅勆勈勊勌勍勎勏勑勓勔動勗務勚勛勜勝勞勠勡勢勣勥勦勧勨勩勪勫勬勭勮勯勱勲勳勴勵勶勷勸勻勼勽匁匂匃匄匇匉匊匋匌匎�".split("");for(a=0;a!=t[132].length;++a)if(t[132][a].charCodeAt(0)!==65533){r[t[132][a]]=33792+a;e[33792+a]=t[132][a]}t[133]="����������������������������������������������������������������匑匒匓匔匘匛匜匞匟匢匤匥匧匨匩匫匬匭匯匰匱匲匳匴匵匶匷匸匼匽區卂卄卆卋卌卍卐協単卙卛卝卥卨卪卬卭卲卶卹卻卼卽卾厀厁厃厇厈厊厎厏�厐厑厒厓厔厖厗厙厛厜厞厠厡厤厧厪厫厬厭厯厰厱厲厳厴厵厷厸厹厺厼厽厾叀參叄叅叆叇収叏叐叒叓叕叚叜叝叞叡叢叧叴叺叾叿吀吂吅吇吋吔吘吙吚吜吢吤吥吪吰吳吶吷吺吽吿呁呂呄呅呇呉呌呍呎呏呑呚呝呞呟呠呡呣呥呧呩呪呫呬呭呮呯呰呴呹呺呾呿咁咃咅咇咈咉咊咍咑咓咗咘咜咞咟咠咡�".split("");for(a=0;a!=t[133].length;++a)if(t[133][a].charCodeAt(0)!==65533){r[t[133][a]]=34048+a;e[34048+a]=t[133][a]}t[134]="����������������������������������������������������������������咢咥咮咰咲咵咶咷咹咺咼咾哃哅哊哋哖哘哛哠員哢哣哤哫哬哯哰哱哴哵哶哷哸哹哻哾唀唂唃唄唅唈唊唋唌唍唎唒唓唕唖唗唘唙唚唜唝唞唟唡唥唦�唨唩唫唭唲唴唵唶唸唹唺唻唽啀啂啅啇啈啋啌啍啎問啑啒啓啔啗啘啙啚啛啝啞啟啠啢啣啨啩啫啯啰啱啲啳啴啹啺啽啿喅喆喌喍喎喐喒喓喕喖喗喚喛喞喠喡喢喣喤喥喦喨喩喪喫喬喭單喯喰喲喴営喸喺喼喿嗀嗁嗂嗃嗆嗇嗈嗊嗋嗎嗏嗐嗕嗗嗘嗙嗚嗛嗞嗠嗢嗧嗩嗭嗮嗰嗱嗴嗶嗸嗹嗺嗻嗼嗿嘂嘃嘄嘅�".split("");for(a=0;a!=t[134].length;++a)if(t[134][a].charCodeAt(0)!==65533){r[t[134][a]]=34304+a;e[34304+a]=t[134][a]}t[135]="����������������������������������������������������������������嘆嘇嘊嘋嘍嘐嘑嘒嘓嘔嘕嘖嘗嘙嘚嘜嘝嘠嘡嘢嘥嘦嘨嘩嘪嘫嘮嘯嘰嘳嘵嘷嘸嘺嘼嘽嘾噀噁噂噃噄噅噆噇噈噉噊噋噏噐噑噒噓噕噖噚噛噝噞噟噠噡�噣噥噦噧噭噮噯噰噲噳噴噵噷噸噹噺噽噾噿嚀嚁嚂嚃嚄嚇嚈嚉嚊嚋嚌嚍嚐嚑嚒嚔嚕嚖嚗嚘嚙嚚嚛嚜嚝嚞嚟嚠嚡嚢嚤嚥嚦嚧嚨嚩嚪嚫嚬嚭嚮嚰嚱嚲嚳嚴嚵嚶嚸嚹嚺嚻嚽嚾嚿囀囁囂囃囄囅囆囇囈囉囋囌囍囎囏囐囑囒囓囕囖囘囙囜団囥囦囧囨囩囪囬囮囯囲図囶囷囸囻囼圀圁圂圅圇國圌圍圎圏圐圑�".split("");for(a=0;a!=t[135].length;++a)if(t[135][a].charCodeAt(0)!==65533){r[t[135][a]]=34560+a;e[34560+a]=t[135][a]}t[136]="����������������������������������������������������������������園圓圔圕圖圗團圙圚圛圝圞圠圡圢圤圥圦圧圫圱圲圴圵圶圷圸圼圽圿坁坃坄坅坆坈坉坋坒坓坔坕坖坘坙坢坣坥坧坬坮坰坱坲坴坵坸坹坺坽坾坿垀�垁垇垈垉垊垍垎垏垐垑垔垕垖垗垘垙垚垜垝垞垟垥垨垪垬垯垰垱垳垵垶垷垹垺垻垼垽垾垿埀埁埄埅埆埇埈埉埊埌埍埐埑埓埖埗埛埜埞埡埢埣埥埦埧埨埩埪埫埬埮埰埱埲埳埵埶執埻埼埾埿堁堃堄堅堈堉堊堌堎堏堐堒堓堔堖堗堘堚堛堜堝堟堢堣堥堦堧堨堩堫堬堭堮堯報堲堳場堶堷堸堹堺堻堼堽�".split("");for(a=0;a!=t[136].length;++a)if(t[136][a].charCodeAt(0)!==65533){r[t[136][a]]=34816+a;e[34816+a]=t[136][a]}t[137]="����������������������������������������������������������������堾堿塀塁塂塃塅塆塇塈塉塊塋塎塏塐塒塓塕塖塗塙塚塛塜塝塟塠塡塢塣塤塦塧塨塩塪塭塮塯塰塱塲塳塴塵塶塷塸塹塺塻塼塽塿墂墄墆墇墈墊墋墌�墍墎墏墐墑墔墕墖増墘墛墜墝墠墡墢墣墤墥墦墧墪墫墬墭墮墯墰墱墲墳墴墵墶墷墸墹墺墻墽墾墿壀壂壃壄壆壇壈壉壊壋壌壍壎壏壐壒壓壔壖壗壘壙壚壛壜壝壞壟壠壡壢壣壥壦壧壨壩壪壭壯壱売壴壵壷壸壺壻壼壽壾壿夀夁夃夅夆夈変夊夋夌夎夐夑夒夓夗夘夛夝夞夠夡夢夣夦夨夬夰夲夳夵夶夻�".split("");for(a=0;a!=t[137].length;++a)if(t[137][a].charCodeAt(0)!==65533){r[t[137][a]]=35072+a;e[35072+a]=t[137][a]}t[138]="����������������������������������������������������������������夽夾夿奀奃奅奆奊奌奍奐奒奓奙奛奜奝奞奟奡奣奤奦奧奨奩奪奫奬奭奮奯奰奱奲奵奷奺奻奼奾奿妀妅妉妋妌妎妏妐妑妔妕妘妚妛妜妝妟妠妡妢妦�妧妬妭妰妱妳妴妵妶妷妸妺妼妽妿姀姁姂姃姄姅姇姈姉姌姍姎姏姕姖姙姛姞姟姠姡姢姤姦姧姩姪姫姭姮姯姰姱姲姳姴姵姶姷姸姺姼姽姾娀娂娊娋娍娎娏娐娒娔娕娖娗娙娚娛娝娞娡娢娤娦娧娨娪娫娬娭娮娯娰娳娵娷娸娹娺娻娽娾娿婁婂婃婄婅婇婈婋婌婍婎婏婐婑婒婓婔婖婗婘婙婛婜婝婞婟婠�".split("");for(a=0;a!=t[138].length;++a)if(t[138][a].charCodeAt(0)!==65533){r[t[138][a]]=35328+a;e[35328+a]=t[138][a]}t[139]="����������������������������������������������������������������婡婣婤婥婦婨婩婫婬婭婮婯婰婱婲婳婸婹婻婼婽婾媀媁媂媃媄媅媆媇媈媉媊媋媌媍媎媏媐媑媓媔媕媖媗媘媙媜媝媞媟媠媡媢媣媤媥媦媧媨媩媫媬�媭媮媯媰媱媴媶媷媹媺媻媼媽媿嫀嫃嫄嫅嫆嫇嫈嫊嫋嫍嫎嫏嫐嫑嫓嫕嫗嫙嫚嫛嫝嫞嫟嫢嫤嫥嫧嫨嫪嫬嫭嫮嫯嫰嫲嫳嫴嫵嫶嫷嫸嫹嫺嫻嫼嫽嫾嫿嬀嬁嬂嬃嬄嬅嬆嬇嬈嬊嬋嬌嬍嬎嬏嬐嬑嬒嬓嬔嬕嬘嬙嬚嬛嬜嬝嬞嬟嬠嬡嬢嬣嬤嬥嬦嬧嬨嬩嬪嬫嬬嬭嬮嬯嬰嬱嬳嬵嬶嬸嬹嬺嬻嬼嬽嬾嬿孁孂孃孄孅孆孇�".split("");for(a=0;a!=t[139].length;++a)if(t[139][a].charCodeAt(0)!==65533){r[t[139][a]]=35584+a;e[35584+a]=t[139][a]}t[140]="����������������������������������������������������������������孈孉孊孋孌孍孎孏孒孖孞孠孡孧孨孫孭孮孯孲孴孶孷學孹孻孼孾孿宂宆宊宍宎宐宑宒宔宖実宧宨宩宬宭宮宯宱宲宷宺宻宼寀寁寃寈寉寊寋寍寎寏�寑寔寕寖寗寘寙寚寛寜寠寢寣實寧審寪寫寬寭寯寱寲寳寴寵寶寷寽対尀専尃尅將專尋尌對導尐尒尓尗尙尛尞尟尠尡尣尦尨尩尪尫尭尮尯尰尲尳尵尶尷屃屄屆屇屌屍屒屓屔屖屗屘屚屛屜屝屟屢層屧屨屩屪屫屬屭屰屲屳屴屵屶屷屸屻屼屽屾岀岃岄岅岆岇岉岊岋岎岏岒岓岕岝岞岟岠岡岤岥岦岧岨�".split("");for(a=0;a!=t[140].length;++a)if(t[140][a].charCodeAt(0)!==65533){r[t[140][a]]=35840+a;e[35840+a]=t[140][a]}t[141]="����������������������������������������������������������������岪岮岯岰岲岴岶岹岺岻岼岾峀峂峃峅峆峇峈峉峊峌峍峎峏峐峑峓峔峕峖峗峘峚峛峜峝峞峟峠峢峣峧峩峫峬峮峯峱峲峳峴峵島峷峸峹峺峼峽峾峿崀�崁崄崅崈崉崊崋崌崍崏崐崑崒崓崕崗崘崙崚崜崝崟崠崡崢崣崥崨崪崫崬崯崰崱崲崳崵崶崷崸崹崺崻崼崿嵀嵁嵂嵃嵄嵅嵆嵈嵉嵍嵎嵏嵐嵑嵒嵓嵔嵕嵖嵗嵙嵚嵜嵞嵟嵠嵡嵢嵣嵤嵥嵦嵧嵨嵪嵭嵮嵰嵱嵲嵳嵵嵶嵷嵸嵹嵺嵻嵼嵽嵾嵿嶀嶁嶃嶄嶅嶆嶇嶈嶉嶊嶋嶌嶍嶎嶏嶐嶑嶒嶓嶔嶕嶖嶗嶘嶚嶛嶜嶞嶟嶠�".split("");for(a=0;a!=t[141].length;++a)if(t[141][a].charCodeAt(0)!==65533){r[t[141][a]]=36096+a;e[36096+a]=t[141][a]}t[142]="����������������������������������������������������������������嶡嶢嶣嶤嶥嶦嶧嶨嶩嶪嶫嶬嶭嶮嶯嶰嶱嶲嶳嶴嶵嶶嶸嶹嶺嶻嶼嶽嶾嶿巀巁巂巃巄巆巇巈巉巊巋巌巎巏巐巑巒巓巔巕巖巗巘巙巚巜巟巠巣巤巪巬巭�巰巵巶巸巹巺巻巼巿帀帄帇帉帊帋帍帎帒帓帗帞帟帠帡帢帣帤帥帨帩帪師帬帯帰帲帳帴帵帶帹帺帾帿幀幁幃幆幇幈幉幊幋幍幎幏幐幑幒幓幖幗幘幙幚幜幝幟幠幣幤幥幦幧幨幩幪幫幬幭幮幯幰幱幵幷幹幾庁庂広庅庈庉庌庍庎庒庘庛庝庡庢庣庤庨庩庪庫庬庮庯庰庱庲庴庺庻庼庽庿廀廁廂廃廄廅�".split("");for(a=0;a!=t[142].length;++a)if(t[142][a].charCodeAt(0)!==65533){r[t[142][a]]=36352+a;e[36352+a]=t[142][a]}t[143]="����������������������������������������������������������������廆廇廈廋廌廍廎廏廐廔廕廗廘廙廚廜廝廞廟廠廡廢廣廤廥廦廧廩廫廬廭廮廯廰廱廲廳廵廸廹廻廼廽弅弆弇弉弌弍弎弐弒弔弖弙弚弜弝弞弡弢弣弤�弨弫弬弮弰弲弳弴張弶強弸弻弽弾弿彁彂彃彄彅彆彇彈彉彊彋彌彍彎彏彑彔彙彚彛彜彞彟彠彣彥彧彨彫彮彯彲彴彵彶彸彺彽彾彿徃徆徍徎徏徑従徔徖徚徛徝從徟徠徢徣徤徥徦徧復徫徬徯徰徱徲徳徴徶徸徹徺徻徾徿忀忁忂忇忈忊忋忎忓忔忕忚忛応忞忟忢忣忥忦忨忩忬忯忰忲忳忴忶忷忹忺忼怇�".split("");for(a=0;a!=t[143].length;++a)if(t[143][a].charCodeAt(0)!==65533){r[t[143][a]]=36608+a;e[36608+a]=t[143][a]}t[144]="����������������������������������������������������������������怈怉怋怌怐怑怓怗怘怚怞怟怢怣怤怬怭怮怰怱怲怳怴怶怷怸怹怺怽怾恀恄恅恆恇恈恉恊恌恎恏恑恓恔恖恗恘恛恜恞恟恠恡恥恦恮恱恲恴恵恷恾悀�悁悂悅悆悇悈悊悋悎悏悐悑悓悕悗悘悙悜悞悡悢悤悥悧悩悪悮悰悳悵悶悷悹悺悽悾悿惀惁惂惃惄惇惈惉惌惍惎惏惐惒惓惔惖惗惙惛惞惡惢惣惤惥惪惱惲惵惷惸惻惼惽惾惿愂愃愄愅愇愊愋愌愐愑愒愓愔愖愗愘愙愛愜愝愞愡愢愥愨愩愪愬愭愮愯愰愱愲愳愴愵愶愷愸愹愺愻愼愽愾慀慁慂慃慄慅慆�".split("");for(a=0;a!=t[144].length;++a)if(t[144][a].charCodeAt(0)!==65533){r[t[144][a]]=36864+a;e[36864+a]=t[144][a]}t[145]="����������������������������������������������������������������慇慉態慍慏慐慒慓慔慖慗慘慙慚慛慜慞慟慠慡慣慤慥慦慩慪慫慬慭慮慯慱慲慳慴慶慸慹慺慻慼慽慾慿憀憁憂憃憄憅憆憇憈憉憊憌憍憏憐憑憒憓憕�憖憗憘憙憚憛憜憞憟憠憡憢憣憤憥憦憪憫憭憮憯憰憱憲憳憴憵憶憸憹憺憻憼憽憿懀懁懃懄懅懆懇應懌懍懎懏懐懓懕懖懗懘懙懚懛懜懝懞懟懠懡懢懣懤懥懧懨懩懪懫懬懭懮懯懰懱懲懳懴懶懷懸懹懺懻懼懽懾戀戁戂戃戄戅戇戉戓戔戙戜戝戞戠戣戦戧戨戩戫戭戯戰戱戲戵戶戸戹戺戻戼扂扄扅扆扊�".split("");for(a=0;a!=t[145].length;++a)if(t[145][a].charCodeAt(0)!==65533){r[t[145][a]]=37120+a;e[37120+a]=t[145][a]}t[146]="����������������������������������������������������������������扏扐払扖扗扙扚扜扝扞扟扠扡扢扤扥扨扱扲扴扵扷扸扺扻扽抁抂抃抅抆抇抈抋抌抍抎抏抐抔抙抜抝択抣抦抧抩抪抭抮抯抰抲抳抴抶抷抸抺抾拀拁�拃拋拏拑拕拝拞拠拡拤拪拫拰拲拵拸拹拺拻挀挃挄挅挆挊挋挌挍挏挐挒挓挔挕挗挘挙挜挦挧挩挬挭挮挰挱挳挴挵挶挷挸挻挼挾挿捀捁捄捇捈捊捑捒捓捔捖捗捘捙捚捛捜捝捠捤捥捦捨捪捫捬捯捰捲捳捴捵捸捹捼捽捾捿掁掃掄掅掆掋掍掑掓掔掕掗掙掚掛掜掝掞掟採掤掦掫掯掱掲掵掶掹掻掽掿揀�".split("");for(a=0;a!=t[146].length;++a)if(t[146][a].charCodeAt(0)!==65533){r[t[146][a]]=37376+a;e[37376+a]=t[146][a]}t[147]="����������������������������������������������������������������揁揂揃揅揇揈揊揋揌揑揓揔揕揗揘揙揚換揜揝揟揢揤揥揦揧揨揫揬揮揯揰揱揳揵揷揹揺揻揼揾搃搄搆搇搈搉搊損搎搑搒搕搖搗搘搙搚搝搟搢搣搤�搥搧搨搩搫搮搯搰搱搲搳搵搶搷搸搹搻搼搾摀摂摃摉摋摌摍摎摏摐摑摓摕摖摗摙摚摛摜摝摟摠摡摢摣摤摥摦摨摪摫摬摮摯摰摱摲摳摴摵摶摷摻摼摽摾摿撀撁撃撆撈撉撊撋撌撍撎撏撐撓撔撗撘撚撛撜撝撟撠撡撢撣撥撦撧撨撪撫撯撱撲撳撴撶撹撻撽撾撿擁擃擄擆擇擈擉擊擋擌擏擑擓擔擕擖擙據�".split("");for(a=0;a!=t[147].length;++a)if(t[147][a].charCodeAt(0)!==65533){r[t[147][a]]=37632+a;e[37632+a]=t[147][a]}t[148]="����������������������������������������������������������������擛擜擝擟擠擡擣擥擧擨擩擪擫擬擭擮擯擰擱擲擳擴擵擶擷擸擹擺擻擼擽擾擿攁攂攃攄攅攆攇攈攊攋攌攍攎攏攐攑攓攔攕攖攗攙攚攛攜攝攞攟攠攡�攢攣攤攦攧攨攩攪攬攭攰攱攲攳攷攺攼攽敀敁敂敃敄敆敇敊敋敍敎敐敒敓敔敗敘敚敜敟敠敡敤敥敧敨敩敪敭敮敯敱敳敵敶數敹敺敻敼敽敾敿斀斁斂斃斄斅斆斈斉斊斍斎斏斒斔斕斖斘斚斝斞斠斢斣斦斨斪斬斮斱斲斳斴斵斶斷斸斺斻斾斿旀旂旇旈旉旊旍旐旑旓旔旕旘旙旚旛旜旝旞旟旡旣旤旪旫�".split("");for(a=0;a!=t[148].length;++a)if(t[148][a].charCodeAt(0)!==65533){r[t[148][a]]=37888+a;e[37888+a]=t[148][a]}t[149]="����������������������������������������������������������������旲旳旴旵旸旹旻旼旽旾旿昁昄昅昇昈昉昋昍昐昑昒昖昗昘昚昛昜昞昡昢昣昤昦昩昪昫昬昮昰昲昳昷昸昹昺昻昽昿晀時晄晅晆晇晈晉晊晍晎晐晑晘�晙晛晜晝晞晠晢晣晥晧晩晪晫晬晭晱晲晳晵晸晹晻晼晽晿暀暁暃暅暆暈暉暊暋暍暎暏暐暒暓暔暕暘暙暚暛暜暞暟暠暡暢暣暤暥暦暩暪暫暬暭暯暰暱暲暳暵暶暷暸暺暻暼暽暿曀曁曂曃曄曅曆曇曈曉曊曋曌曍曎曏曐曑曒曓曔曕曖曗曘曚曞曟曠曡曢曣曤曥曧曨曪曫曬曭曮曯曱曵曶書曺曻曽朁朂會�".split("");for(a=0;a!=t[149].length;++a)if(t[149][a].charCodeAt(0)!==65533){r[t[149][a]]=38144+a;e[38144+a]=t[149][a]}t[150]="����������������������������������������������������������������朄朅朆朇朌朎朏朑朒朓朖朘朙朚朜朞朠朡朢朣朤朥朧朩朮朰朲朳朶朷朸朹朻朼朾朿杁杄杅杇杊杋杍杒杔杕杗杘杙杚杛杝杢杣杤杦杧杫杬杮東杴杶�杸杹杺杻杽枀枂枃枅枆枈枊枌枍枎枏枑枒枓枔枖枙枛枟枠枡枤枦枩枬枮枱枲枴枹枺枻枼枽枾枿柀柂柅柆柇柈柉柊柋柌柍柎柕柖柗柛柟柡柣柤柦柧柨柪柫柭柮柲柵柶柷柸柹柺査柼柾栁栂栃栄栆栍栐栒栔栕栘栙栚栛栜栞栟栠栢栣栤栥栦栧栨栫栬栭栮栯栰栱栴栵栶栺栻栿桇桋桍桏桒桖桗桘桙桚桛�".split("");for(a=0;a!=t[150].length;++a)if(t[150][a].charCodeAt(0)!==65533){r[t[150][a]]=38400+a;e[38400+a]=t[150][a]}t[151]="����������������������������������������������������������������桜桝桞桟桪桬桭桮桯桰桱桲桳桵桸桹桺桻桼桽桾桿梀梂梄梇梈梉梊梋梌梍梎梐梑梒梔梕梖梘梙梚梛梜條梞梟梠梡梣梤梥梩梪梫梬梮梱梲梴梶梷梸�梹梺梻梼梽梾梿棁棃棄棅棆棇棈棊棌棎棏棐棑棓棔棖棗棙棛棜棝棞棟棡棢棤棥棦棧棨棩棪棫棬棭棯棲棳棴棶棷棸棻棽棾棿椀椂椃椄椆椇椈椉椊椌椏椑椓椔椕椖椗椘椙椚椛検椝椞椡椢椣椥椦椧椨椩椪椫椬椮椯椱椲椳椵椶椷椸椺椻椼椾楀楁楃楄楅楆楇楈楉楊楋楌楍楎楏楐楑楒楓楕楖楘楙楛楜楟�".split("");for(a=0;a!=t[151].length;++a)if(t[151][a].charCodeAt(0)!==65533){r[t[151][a]]=38656+a;e[38656+a]=t[151][a]}t[152]="����������������������������������������������������������������楡楢楤楥楧楨楩楪楬業楯楰楲楳楴極楶楺楻楽楾楿榁榃榅榊榋榌榎榏榐榑榒榓榖榗榙榚榝榞榟榠榡榢榣榤榥榦榩榪榬榮榯榰榲榳榵榶榸榹榺榼榽�榾榿槀槂槃槄槅槆槇槈槉構槍槏槑槒槓槕槖槗様槙槚槜槝槞槡槢槣槤槥槦槧槨槩槪槫槬槮槯槰槱槳槴槵槶槷槸槹槺槻槼槾樀樁樂樃樄樅樆樇樈樉樋樌樍樎樏樐樑樒樓樔樕樖標樚樛樜樝樞樠樢樣樤樥樦樧権樫樬樭樮樰樲樳樴樶樷樸樹樺樻樼樿橀橁橂橃橅橆橈橉橊橋橌橍橎橏橑橒橓橔橕橖橗橚�".split("");for(a=0;a!=t[152].length;++a)if(t[152][a].charCodeAt(0)!==65533){r[t[152][a]]=38912+a;e[38912+a]=t[152][a];
@@ -511,8 +585,6 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
 <script>
 (function(){
   const $=id=>document.getElementById(id);
-  const state={A:null,B:null,result:null,filter:null,fileA:'',fileB:'',loggedSig:'',logId:null,ack:new Set(),reason:new Map()};
-
   // ---------- options persistence (per-viewer convenience only)
   const optIds=['optSkipX','optSiteFilter','optShowOk'];
   try{const s=JSON.parse(localStorage.getItem('gp-check-opts2')||'{}');optIds.forEach(id=>{if(id in s)$(id).checked=!!s[id];});}catch(e){}
@@ -540,18 +612,13 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
   function vocabFromForm(){ VOCAB_FIELDS.forEach(([k,id])=>{VOCAB[k]= k==='products'? String($(id).value||'').split(/\n/).map(x=>x.trim()).filter(Boolean) : splitList($(id).value);}); }
   function vocabLoadLocal(){ try{const s=JSON.parse(localStorage.getItem('gp-check-vocab')||'null'); if(s) VOCAB=Object.assign(JSON.parse(JSON.stringify(VOCAB_DEFAULT)),s);}catch(e){} }
   function vocabSaveLocal(){ try{localStorage.setItem('gp-check-vocab',JSON.stringify(VOCAB));}catch(e){} }
-  async function vocabSave(){
-    vocabSaveLocal();
-    const db=await getDb();
-    if(db&&dbRef){ try{ await db.doc('config/vocab').set({v:VOCAB,ts:new Date().toISOString()}); }catch(e){} }
-  }
   vocabLoadLocal(); normalizeVocab(); vocabToForm();
 
   // ---------- file reading (binary xls/xlsx and HTML-table .xls)
   function isHtml(buf){
     const u=new Uint8Array(buf.slice(0,600)); let s='';
     for(let i=0;i<u.length;i++) s+=String.fromCharCode(u[i]);
-    s=s.replace(/^﻿/,'').trimStart().toLowerCase();
+    s=s.replace(/^\xEF\xBB\xBF/,'').trimStart().toLowerCase();
     return s.startsWith('<')&&(s.includes('<table')||s.includes('<html')||s.includes('<!doctype'));
   }
   function decodeText(buf){
@@ -563,33 +630,6 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
     return XLSX.read(buf,{type:'array',cellDates:false});
   }
   const norm=v=>String(v??'').replace(/\s+/g,' ').trim();
-  function extractTable(wb,requiredAny){
-    for(const name of wb.SheetNames){
-      const ws=wb.Sheets[name]; if(!ws||!ws['!ref']) continue;
-      const aoa=XLSX.utils.sheet_to_json(ws,{header:1,raw:false,defval:''});
-      let h=-1;
-      for(let i=0;i<Math.min(aoa.length,30);i++){const cells=aoa[i].map(norm); if(requiredAny.some(r=>cells.includes(r))){h=i;break;}}
-      if(h<0) continue;
-      const headers=aoa[h].map(norm);
-      const rows=[];
-      for(let i=h+1;i<aoa.length;i++){
-        const r=aoa[i]; if(!r||r.every(c=>norm(c)==='')) continue;
-        const o={}; headers.forEach((k,j)=>{if(k)o[k]=norm(r[j]);}); o.__row=i+1; rows.push(o);
-      }
-      return {headers:headers.filter(Boolean),rows};
-    }
-    return null;
-  }
-  function detect(wb){
-    const cat=extractTable(wb,['품명']);
-    if(cat&&cat.headers.includes('모델번호')&&cat.headers.includes('품명')&&!cat.headers.includes('접수번호')) return {kind:'catalog',...cat};
-    const emp=extractTable(wb,['수령자명','주문선택사항']);
-    if(emp&&emp.headers.includes('주문선택사항')) return {kind:'emp',...emp};
-    const gp=extractTable(wb,['접수번호']);
-    if(gp) return {kind:'gold',...gp,rows:gp.rows.filter(r=>r['접수번호'])};
-    throw new Error('발주서(수령자명·주문선택사항) 또는 골드펜(접수번호) 형식의 시트를 찾지 못했습니다.');
-  }
-
   // ---------- domain helpers
   const esc=s=>String(s??'').replace(/[&<>"]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
   const num=s=>{const m=String(s??'').replace(/,/g,'').match(/-?\d+(\.\d+)?/);return m?Number(m[0]):null;};
@@ -648,7 +688,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
     const t=String(m||'');
     if(/남/.test(t)) return '남'; if(/여/.test(t)) return '여';
     if(/(^|[^A-Z])RL($|[^A-Z])/.test(t)) return '남'; if(/(^|[^A-Z])RS($|[^A-Z])/.test(t)) return '여';
-    if(/대(\b|$|[\]\)])/.test(t)) return '남'; if(/소(\b|$|[\]\)])/.test(t)) return '여';
+
     return '';
   }
   function parseOptions(str){
@@ -660,7 +700,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
     const t=String(v||'');
     if(!t||/선택\s*안함|큐빅|기본\s*세팅|기본\s*셋팅/.test(t)&&!/랩|천연/.test(t)) return [];
     const out=[];
-    const m=t.match(/(\d)\s*부/); if(m) out.push(m[1]+'부');
+    const m=t.match(/(\d+(?:[.]\d+)?)\s*부/); if(m) out.push(m[1]+'부');
     if(/SV\s*랩|sv\s*랩|SV\s*다이아|보조.*랩/i.test(t)) out.push('SV랩');
     if(!out.length&&/랩\s*다이아|랩다이아/.test(t)) out.push('랩');
     return out;
@@ -681,7 +721,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
   }
   // ---- 안쪽막음
   const hit=(list,txt)=>{const t=compact(txt); return (list||[]).some(w=>w&&t.includes(compact(w)));};
-  const inlayInGold=r=>hit(VOCAB.inlayGold,r['기타설명']);
+  const inlayInGold=r=>!negativeInlay(r['기타설명'])&&hit(VOCAB.inlayGold,r['기타설명']);
   // 제품 자체가 안쪽막음인 경우 — 제조번호 "기본안막", 그리고 실버(SV925)처럼 기본이 안쪽막음인 재질
   const inlayIsBase=(r,p)=>hit(VOCAB.inlayBase,
     [r['제조번호'],r['모델번호'],r['제조사'],r['재질'],p&&p.prod,p&&p.material].filter(Boolean).join(' '))||!!(p&&defaultsFor(p.prod,r).inlay);
@@ -698,7 +738,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
   function defaultsFor(prod,r){
     const hay=compact([coreName(prod),r&&r['모델번호'],r&&r['제조번호']].filter(Boolean).join(' '));
     const out={guard:false,single:false,inlay:false,memo:[],keys:[]};
-    prodDefaults().forEach(d=>{ const k=compact(d.key); if(k.length>=2&&hay.includes(k)){ if(d.guard) out.guard=true; if(d.single) out.single=true; if(d.inlay) out.inlay=true; out.memo.push(...d.memo); out.keys.push(d.key); } });
+    prodDefaults().forEach(d=>{ const k=compact(d.key); if(k&&[coreName(prod),prod,r?.모델번호,r?.제조번호].some(x=>compact(x)===k)){ if(d.guard) out.guard=true; if(d.single) out.single=true; if(d.inlay) out.inlay=true; out.memo.push(...d.memo); out.keys.push(d.key); } });
     return out;
   }
   function addProductDefault(line){
@@ -710,7 +750,6 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
     const old=String(list[at]).split('=').slice(1).join('=').split(/[,/]/).map(x=>x.trim()).filter(Boolean);
     list[at]=key+' = '+[...new Set([...old,...flags])].join(', ');
   }
-
   // ---- 가드링(쌍지): 발주서 "가드링 선택" 옵션 ↔ 골드펜 쌍지 / 메인링만·가드링x
   const guardNoIn=t=>hit(VOCAB.guardNo,t);
   const guardYesIn=t=>!guardNoIn(t)&&hit(VOCAB.guardYes,t);
@@ -742,168 +781,377 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
   // 판매처 이름이 두 프로그램에서 다른 경우
   const SITE_ALIAS={'스마트스토어':'스토어팜','네이버':'스토어팜'};
   const siteName=s=>{ const t=norm(s); for(const k in SITE_ALIAS) if(t.includes(k)) return SITE_ALIAS[k]; return t; };
-
-  // ---- 골드펜 제품 목록(카탈로그): 모델번호 → 품명·단종·안막 여부. 이 브라우저에 저장해 두고 씀
-  const CAT_KEY='gp-catalog-v1';
-  let CAT=null;   // {at, n, m:{모델번호:[품명, 단종(1/0), 안막(1/0)]}}
   const INL=/안쪽막음|안막|판메움|초메움/;
-  function catClean(s){
-    let t=String(s||'').replace(/\[[^\]]*\]|\([^)]*\)/g,' ');
-    t=t.replace(/925\s*silver|950\s*pt|\b(10|14|18)\s*k\b|\d+(\.\d+)?\s*(ct|mm)|\d+\s*종|[A-Z]\s*타입|안쪽막음|가드링반지|_.*$|\*.*$/ig,' ');
-    return t.replace(/\s+/g,'');
-  }
-  const variantKey=nm=>String(nm||'').replace(/안쪽\s*막음|안막/g,'').replace(/[\s\[\]\(\)]+/g,'');
   const fmtPhone=k=>{ const d='0'+k; return d.length===11?d.replace(/(\d{3})(\d{4})(\d{4})/,'$1-$2-$3'):d.length===12?d.replace(/(\d{4})(\d{4})(\d{4})/,'$1-$2-$3'):d; };
-  function catFromTable(t){
-    const m={};
-    t.rows.forEach(r=>{ const id=norm(r['모델번호']); if(!id||m[id]) return; const nm=norm(r['품명']);
-      m[id]=[nm, norm(r['단종여부']).toUpperCase()==='Y'?1:0, (INL.test(nm)||INL.test(r['주문시유의사항']||'')||/기본안막/.test(r['제조번호']||''))?1:0, norm(r['기성사이즈'])]; });
-    return {ver:2,at:new Date().toISOString().slice(0,10),n:Object.keys(m).length,m};
-  }
-  function catIndex(){
-    if(!CAT||CAT._ix) return;
-    const byCore=new Map(), byVar=new Map();
-    for(const id in CAT.m){ const [nm,,inl]=CAT.m[id];
-      // "/" 로 이름 여러 개(사나래/카멜리아). 단 괄호 안의 "/"([1/2부])는 나누지 않는다
-      nm.replace(/\[[^\]]*\]|\([^)]*\)/g,m=>m.replace(/\//g,'∕')).split('/').map(catClean).filter(Boolean).forEach(c=>{ if(!byCore.has(c)) byCore.set(c,new Set()); byCore.get(c).add(id); });
-      const vk=variantKey(nm); if(!byVar.has(vk)) byVar.set(vk,{0:[],1:[]}); byVar.get(vk)[inl].push(id); }
-    CAT._ix={byCore,byVar};
-  }
-  function catLoad(){ try{ const s=localStorage.getItem(CAT_KEY); if(s) CAT=JSON.parse(s); }catch(e){} }
-  function catSave(){ try{ const {_ix,...plain}=CAT; localStorage.setItem(CAT_KEY,JSON.stringify(plain)); }catch(e){} }
-  const catGet=id=>{ const k=norm(id); const e=CAT&&CAT.m[k]; if(!e) return null; const name=e[0], size=e[3]||'';
-    return {id:k,name,dead:!!e[1],inlay:!!e[2],size,g:/\[남\]|\(남\)/.test(name)?'남':/\[여\]|\(여\)/.test(name)?'여':'',spec:specOf(name+' '+size)}; };
-  // ---- 규격: 부수(1부·3부·1/2부)·폭(mm)·타입(A타입). 상품명에서 괄호를 지우기 전에 따로 뽑아 비교한다
-  function specOf(t){
-    t=String(t||''); const bu=new Set(), mm=new Set(), ty=new Set();
-    t.replace(/((?:\d+(?:\.\d+)?\s*(?:부)?\s*[\/·,]\s*)*\d+(?:\.\d+)?)\s*부(?![가-힣])/g,(m,g)=>{ g.split(/[\/·,]|부/).forEach(x=>{x=x.trim(); if(x&&!isNaN(x)) bu.add(Number(x)+'부');}); return m; });
-    t.replace(/(\d+(?:\.\d+)?)\s*mm/gi,(m,g)=>{mm.add(Number(g)+'mm'); return m;});
-    t.replace(/(?:^|[^A-Za-z])([A-Z])\s*타입/g,(m,g)=>{ty.add(g+'타입'); return m;});
-    return {bu,mm,ty};
-  }
-  const SPEC_NAME={bu:'부수',mm:'폭',ty:'타입'};
-  const fmtSet=s=>[...s].join('·');
-  // 상품명 핵심 이름에 해당하는 모델들(이름이 카탈로그에 없으면 null — 그땐 검사하지 않음)
-  // 이름이 정확히 같은 모델이 있으면 그것만(사나래 ≠ 사나래플러스), 없을 때만 포함 관계로 찾는다
-  function catModelsFor(prod){
-    if(!CAT) return null; catIndex();
-    const core=catClean(String(prod||'').replace(/^┗\s*/,'')); if(core.length<2) return null;
-    if(CAT._ix.byCore.has(core)) return new Set(CAT._ix.byCore.get(core));
-    const out=new Set();
-    for(const [c,ids] of CAT._ix.byCore){ if(Math.min(c.length,core.length)>=2&&(c.includes(core)||core.includes(c))) ids.forEach(x=>out.add(x)); }
-    return out.size?out:null;
-  }
-  // 같은 이름 안에서 규격이 여러 가지인 상품(혼동 위험)
-  function familySpecs(ids,g){
-    const out={bu:new Set(),mm:new Set(),ty:new Set()};
-    [...(ids||[])].map(catGet).filter(m=>m&&!m.dead&&(!g||!m.g||m.g===g)).forEach(m=>['bu','mm','ty'].forEach(d=>m.spec[d].forEach(v=>out[d].add(v))));
-    return out;
-  }
-  function catRisk(){
-    if(!CAT) return {n:0,names:[]}; catIndex();
-    const names=[];
-    for(const [c,ids] of CAT._ix.byCore){ const f=familySpecs(ids); if(f.bu.size>1||f.ty.size>1) names.push(c); }
-    return {n:names.length,names};
-  }
-  // 주문(상품명 + 상품 선택 옵션)의 규격
-  function orderSpec(p){
-    const t=[p.prod,...(p.specOpts||[])].join(' ');
-    return specOf(t);
-  }
-  // 같은 이름의 반대 변형(일반 ↔ 안쪽막음) 모델이 있는지
-  function catCounterpart(m){
-    if(!CAT||!m) return null; catIndex();
-    const v=CAT._ix.byVar.get(variantKey(m.name)); if(!v) return null;
-    const other=v[m.inlay?0:1].filter(x=>!CAT.m[x][1]); return other.length?other:null;
-  }
-  catLoad();
-
-  // 검수기가 검사하는 발주 옵션 이름
   const KNOWN_OPT=/사이즈|색상|컬러|상품\s*선택|상품선택|타입|재질|함량|스톤|광\s*선택|광택|길이|가드\s*링/;
-
-  // ---------- EMP → expected pieces per customer
-  function buildExpected(emp){
-    const cust=new Map();
-    // 고객 = 전화번호(휴대폰 우선) — 수령자명이 "203호"·"반지"처럼 이상하거나 동명이인이어도 섞이지 않게. 번호가 없으면 이름으로.
-    const get=(n,ph)=>{const key=ph?'p:'+ph:'n:'+n; if(!cust.has(key)) cust.set(key,{key,name:n,items:[],pieces:[],stones:{남:[],여:[],공용:[]},finish:{},sites:new Set(),unknownOpts:[],phones:new Set(),msg:new Set()}); return cust.get(key);};
-    const sites=new Set();
-    // "┗" 로 시작하는 행은 바로 위 상품의 이어지는 옵션 → 위 행에 합친다
-    const src=[]; emp.rows.forEach(r=>{ const prod=norm(r['상품명']);
-      if(/^┗/.test(prod)&&src.length){ const up=src[src.length-1]; const o=norm(r['주문선택사항']);
-        if(o&&o.toLowerCase()!=='nan') up['주문선택사항']=[norm(up['주문선택사항']),o].filter(x=>x&&x.toLowerCase()!=='nan').join(', ');
-        return; }
-      src.push(Object.assign({},r)); });
-    src.forEach(r=>{
-      const name=norm(r['수령자명']); if(!name) return;
-      const phs=[phoneKey(r['수령자휴대폰번호']),phoneKey(r['수령자전화번호'])].filter(Boolean);
-      const c=get(name,phs[0]); phs.forEach(p=>c.phones.add(p));
-      const m=norm(r['배송메세지']); if(m&&m.toLowerCase()!=='nan') c.msg.add(m);
-      const site=siteName(r['판매사이트명']); if(site){c.sites.add(site);sites.add(site);}
-      const prod=norm(r['상품명']); const optRaw=norm(r['주문선택사항']); const opts=parseOptions(optRaw);
-      const qty=Math.max(1,num(r['주문수량'])||1);
-      const price=num(r['판매가']);
-      const isAddon=/추가\s*옵션/.test(prod)||(price===0&&opts.every(o=>/스톤/.test(o.k)));
-      // 검수기가 아는 옵션인지 — 모르는 옵션은 조용히 버리지 않고 "미검사 옵션"으로 올린다
-      if(optRaw&&optRaw.toLowerCase()!=='nan'&&!opts.length) c.unknownOpts.push({k:'(형식을 읽지 못한 옵션)',v:optRaw,prod});
-      opts.forEach(o=>{ if(!KNOWN_OPT.test(o.k)&&!hit(VOCAB.optIgnore,o.k)) c.unknownOpts.push({k:o.k,v:o.v,prod}); });
-      opts.forEach(o=>{
-        const g=genderOfKey(o.k);
-        if(/스톤/.test(o.k)){ const toks=stoneTokens(o.v), type=stoneType(o.v); if(toks.length||type){ const both=/1\s*\+\s*1/.test(o.v); c.stones[g].push({toks,type,raw:o.v,both,prod}); } }
-        if(/광\s*선택|광택/.test(o.k)&&/유광|무광/.test(o.v)){ c.finish[g]=(o.v.match(/유광|무광/)||[])[0]; }
+  function canon(v){let s=norm(v); if(s===''||s.toLowerCase()==='nan'||s==='-') return ''; if(/^-?\d+(\.\d+)?$/.test(s)) return String(Number(s)); const m=s.match(/^(\d{4})[-./](\d{1,2})[-./](\d{1,2})$/); if(m) return m[1]+'-'+m[2].padStart(2,'0')+'-'+m[3].padStart(2,'0'); if(/^0\d{1,2}-?\d{3,4}-?\d{4}$/.test(s)) return s.replace(/-/g,''); return s;}
+  function compareGold(A,B){
+    const skipX=$('optSkipX').checked; const KEY='접수번호';
+    const cols=A.headers.filter(h=>B.headers.includes(h)&&h!=='No'&&h!==KEY);
+    const group=rows=>{const m=new Map(); rows.forEach(r=>{const k=norm(r[KEY]); if(!m.has(k)) m.set(k,[]); m.get(k).push(r);}); return m;};
+    const gA=group(A.rows), gB=group(B.rows); const out=[]; const c={ok:0,err:0,warn:0,unv:0,miss:0,extra:0,skip:0};
+    for(const [k,la] of gA){ const lb=gB.get(k)||[];
+      la.forEach((a,i)=>{ const b=lb[i];
+        if(!b){ if(skipX&&norm(a['단계']).toUpperCase()==='X'){out.push({st:'skip',cust:a['실고객명'],r:a,note:'단계 X'});c.skip++;} else {out.push({st:'miss',cust:a['실고객명'],r:a,note:'골드펜 결과에 접수번호 '+k+' 없음',key:k});c.miss++;} return; }
+        const issues=cols.filter(col=>canon(a[col])!==canon(b[col])).map(col=>({level:'err',k:col,from:a[col]||'(빈칸)',to:b[col]||'(빈칸)'}));
+        const st=issues.length?'err':'ok'; c[st]++; out.push({st,cust:a['실고객명'],r:b,issues,gold:true,key:k});
       });
-      if(isAddon){ c.items.push({prod,addon:true,row:r}); return; }
-      const sizes={}, colors={}, mats={}, lengths={}, specOpts=[]; let guard=null, guardRaw='';
-      opts.forEach(o=>{
-        if(/가드\s*링|가드링/.test(o.k)){ guard=guardFromOption(o.v); guardRaw=o.k+' : '+o.v; return; }
-        const g=genderOfKey(o.k);
-        if(/사이즈/.test(o.k)&&!/측정/.test(o.k)){ const n=num(o.v); if(n!==null) sizes[g]=n; }
-        else if(/길이/.test(o.k)){ lengths[g]=o.v; }
-        else if(/색상|컬러/.test(o.k)){ colors[g]=o.v; }
-        else if(/상품\s*선택|상품선택|타입|재질|함량/.test(o.k)){ const m=material(o.v); if(m) mats[g]=m; }
-        if(/상품\s*선택|상품선택|타입|부수|폭|두께/.test(o.k)) specOpts.push(o.v);   // ┗ "함량 변경: 18K" 가 뒤에 오면 덮어씀
-      });
-      const baseMat=material(opts.map(o=>o.v).join(' '))||material(prod);
-      const inlay=hit(VOCAB.inlayEmp,prod+' '+optRaw);   // 상품명 + 주문선택사항 양쪽
-      const genders=[...new Set([...Object.keys(sizes),...Object.keys(lengths)])]; let noSize=false;
-      if(!genders.length){
-        if(/측정기|개인\s*결제|배송비|포장|쇼핑백|추가\s*결제/.test(prod)){ c.items.push({prod,skip:true,row:r,reason:'제작 상품 아님'}); return; }
-        genders.push('공용');   // 사이즈 옵션이 없는 상품(체인·뒷장식·귀걸이 등)도 골드펜 한 행으로 기대
-        noSize=true;
-      }
-      c.items.push({prod,row:r});
-      for(let q=0;q<qty;q++) genders.forEach(g=>{
-        c.pieces.push({cust:name,prod,noSize,specOpts,qty,gender:g,size:sizes[g]??null,length:lengths[g]??null,inlay,guard,guardRaw,
-          material:mats[g]||mats['공용']||baseMat||'',color:colorFromKorean(colors[g]||colors['공용']||''),
-          colorRaw:colors[g]||colors['공용']||'',matched:null});
-      });
-    });
-    return {cust,sites};
-  }
-
-  // ---------- scoring & matching
-  function pieceRowScore(p,r){
-    let s=0;
-    const rs=num(r['사이즈']);
-    if(p.size!==null&&rs!==null){ s+= p.size===rs?10:-4; }
-    if(p.length&&(rs===null||r['사이즈']==='')) s+=5;
-    const rg=genderOfModel(r['모델번호']); if(rg&&p.gender!=='공용') s+= rg===p.gender?3:-2;
-    const rm=material(r['재질']); if(rm&&p.material) s+= rm===p.material?2:-1;
-    const rc=colorFromGold(r['색상']); if(p.colorRaw) s+= setEq(rc.set,p.color.set)?2:-1;
-    // 제품 목록이 있으면: 주문 상품과 같은 이름의 모델 우선, 가드링 모델은 본 반지 조각과 덜 짝지음
-    const cm=catGet(r['모델번호']);
-    if(cm){ const ms=catModelsFor(p.prod); if(ms) s+= ms.has(cm.id)?3:-3;
-      if(/가드링/.test(cm.name)&&!/가드링/.test(p.prod)) s-=3; }
-    return s;
-  }
-  function matchCustomer(c,rows){
-    const pairs=[]; const P=c.pieces.slice(), R=rows.slice();
-    while(P.length&&R.length){
-      let best=null;
-      P.forEach((p,i)=>R.forEach((r,j)=>{const s=pieceRowScore(p,r); if(!best||s>best.s) best={i,j,s};}));
-      pairs.push({p:P[best.i],r:R[best.j]}); P.splice(best.i,1); R.splice(best.j,1);
+      lb.slice(la.length).forEach(b=>{out.push({st:'extra',cust:b['실고객명'],r:b,key:k+'x'});c.extra++;});
     }
-    return {pairs,missing:P,extra:R};
+    for(const [k,lb] of gB) if(!gA.has(k)) lb.forEach(b=>{out.push({st:'extra',cust:b['실고객명'],r:b,note:'기준 파일에 접수번호 '+k+' 없음',key:k+'x'});c.extra++;});
+    const order={err:0,miss:1,extra:2,warn:3,unv:4,ok:5,skip:6}; out.sort((a,b)=>order[a.st]-order[b.st]);
+    return {mode:'gold',out,c,info:`골드펜 형식 두 파일 · 접수번호 기준 ${cols.length}개 컬럼 셀 비교`};
   }
+  function stoneLabel(s){
+    const t=s.raw+' '+(s.prod||'');
+    const car=(s.raw.match(/(\d+(?:\.\d+)?)\s*부/)||[])[1], sv=/SV/i.test(s.raw), lab=(s.raw.match(LABS)||[])[0];
+    let out=car?car+'부 ':(sv?'SV':'');
+    out+= s.type==='천연'?'천연':(s.type==='랩'?'랩':'다이아');
+    if(s.type==='천연'&&lab) out+='('+lab+')';
+    if(/프린세스|프린/.test(t)) out+='(프린)';
+    return out.trim();
+  }
+  // 입력 카드에 보여줄 골드펜 색상 코드
+  function gpColorCode(p){
+    if(!p.colorRaw||p.color.none) return '';
+    if(p.color.real) return '(비움) + 기타설명 도금x';
+    const s=[...p.color.set]; if(!s.length) return '';
+    if(s.length===1) return ({W:'WG',Y:'YG',P:'PG'})[s[0]]||s[0];
+    return s.join('/');
+  }
+  function localLogRead(){ try{ return JSON.parse(localStorage.getItem(LOG_KEY)||'[]'); }catch(e){ return []; } }
+  const fmtWhen=iso=>{const d=new Date(iso); if(isNaN(d)) return iso; const p=n=>String(n).padStart(2,'0'); return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`;};
+  function arm(key,btn,txt){ if(armed===key) return true; armed=key; const orig=btn.textContent; btn.textContent=txt; clearTimeout(armTimer); armTimer=setTimeout(()=>{armed=null;btn.textContent=orig;},2500); return false; }
+  const TABS=['check','log','settings','help'];
+  function showTab(name){ TABS.forEach(t=>{ $('tab-'+t).hidden= t!==name; $('tabBtn-'+t).setAttribute('aria-selected',String(t===name)); }); window.scrollTo({top:0}); }
+  TABS.forEach(t=>$('tabBtn-'+t).addEventListener('click',()=>showTab(t)));
+
+
+// 원본은 바꾸지 않는다. 검색용 이름과 판정용 속성은 별개로 만든다.
+const simple=s=>String(s??'').normalize('NFKC').trim(), keyOf=s=>compact(simple(s)), idOf=s=>simple(s).toUpperCase();
+const unique=a=>[...new Set(a.filter(v=>v!==''&&v!=null))];
+const negativeInlay=s=>/(안쪽막음|안막|판메움|초메움)(?:x|없음|안함|제외)/i.test(compact(s));
+const qnum=s=>/^\d+(?:\.0+)?\s*(?:개|쌍|세트)?$/.test(norm(s))&&parseInt(s)>0?parseInt(s):null;
+function distances(v,emp){
+ const a=[...String(v).matchAll(/(\d+(?:\.\d+)?)\s*(mm|cm)/gi)].map(m=>Math.round(+m[1]*(m[2].toLowerCase()==='mm'?100:1000)));
+ return a.sort((a,b)=>a-b);
+}
+function checksum(str){
+ let n=2166136261;for(let i=0;i<str.length;i++)n=Math.imul(n^str.charCodeAt(i),16777619);
+ return (n>>>0).toString(16).padStart(8,'0');
+}
+function detect(wb){
+ const found=[];
+ for(const name of wb.SheetNames){
+  const ws=wb.Sheets[name];if(!ws||!ws['!ref'])continue;
+  const a=XLSX.utils.sheet_to_json(ws,{header:1,raw:false,defval:''});
+  for(let i=0;i<Math.min(30,a.length);i++){
+   let h=a[i].map(v=>norm(v).replace(/^\uFEFF/,''));
+   const has=k=>h.includes(k);
+   let kind=has('접수번호')?'gold':has('주문선택사항')?'emp':has('모델번호')&&has('품명')?'catalog':'';
+   if(!kind)continue;
+   const req={emp:['수령자명','상품명','주문수량','주문선택사항'],gold:['접수번호','모델번호','수량','실고객명','재질','색상','사이즈','기타설명'],catalog:['모델번호','품명']}[kind];
+   const bad=req.filter(x=>h.filter(y=>x===y).length!==1);
+   if(bad.length)throw Error('필수 열이 없거나 중복됩니다. '+bad.join(', '));
+   const rows=[];
+   for(let j=i+1;j<a.length;j++){
+    const cells=a[j]; if(!cells.some(v=>norm(v)))continue;
+    const r=Object.create(null);h.forEach((k,n)=>{if(k)r[k]=norm(cells[n]);});
+    r.__row=j+1+XLSX.utils.decode_range(ws['!ref']).s.r;r.__sheet=name;rows.push(r);
+   }
+   found.push({kind,rows,headers:h.filter(Boolean),name});break;
+  }
+ }
+ if(!found.length)throw Error('표를 읽지 못했습니다. 발주서, 골드펜 주문리스트, 제품 목록 중 하나를 선택하세요.');
+ if(found.length>1)throw Error('비교할 표가 여러 시트에 있습니다. 검수할 표 하나만 담아 올리세요.');
+ const d=found[0];if(!d.rows.length)throw Error('데이터가 0행입니다. 파일을 확인하세요.');
+ d.hash=checksum(JSON.stringify(d.rows));return d;
+}
+const catKey='gp-catalog-v501',fields={variant:'대·중·소',bu:'부수',mm:'폭',type:'타입',style:'세부 규격',pair:'구성'};
+// 제조번호의 하이픈과 뒤 숫자는 모델 고유 정보. 남녀 표기만 마지막에서 제거한다.
+const familyCode=id=>idOf(id).replace(/\s*(?:\[\s*(?:남|여|남자|여자)\s*\]|\(\s*(?:남|여|남자|여자)\s*\))$/,'').trim();
+const verified=new Map([['3019','대'],['3019-1','소']]);
+function dimension(s){
+ return unique([...simple(s).matchAll(/(?:^|[\s\[(])\s*(특대|대|중|소)(?:형)?(?=\s|[\])]|$)/g)].map(m=>m[1])).sort().join(' / ');
+}
+let CAT=null,catProblem='';
+const readLocal=(key,fallback=null)=>{try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}};
+function writeLocal(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}}
+function partSpec(str,standard=''){
+ const s=simple(str).replace(/(\d)\s*[·ㆍ/,]\s*(\d+)\s*부/g,'$1부 $2부');
+ const numbers=t=>unique([...t.matchAll(/(\d+(?:\.\d+)?)\s*(부(?!속|분|가|터)|캐럿|캐러트|캐라트|carat|ct(?![a-z]))/gi)].map(m=>+(+m[1]*(m[2]==='부'?1:10)).toFixed(5)+'부'));
+ const groups=(t,re,fn)=>unique([...t.matchAll(re)].map(fn));
+ const widths=t=>groups(t,/(\d+(?:\.\d+)?)\s*mm/gi,m=>Number(m[1])+'mm');
+ const types=t=>groups(t,/(?:([A-Z0-9]+)\s*(?:타입|TYPE)|(?:타입|TYPE)\s*[-:]?\s*([A-Z0-9]+))/gi,m=>(m[1]||m[2]).toUpperCase()+'타입');
+ const both=f=>unique([...f(s),...f(simple(standard))]).sort().join(' / ');
+ const style=groups(s,/[\[(]([^\])]+)[\])]/g,m=>{
+  const v=keyOf(m[1].replace(/\d+(?:\.\d+)?\s*(부|캐럿|캐러트|캐라트|carat|ct|mm)|[A-Z0-9]+\s*(타입|TYPE)|(타입|TYPE)\s*[-:]?\s*[A-Z0-9]+/gi,''));
+  return /^(남|여|남자|여자|대|소|공용|남성|여성|커플링|커플|안막|안쪽막음|일반|실버|주문제작|기본안막|가드링|쌍지|단지|메인링|silver|sv925|\d+k)$/.test(v)?'':v;
+ });
+ const pair=/쌍지|메인링\s*\+\s*가드링|가드링포함/.test(s)?'쌍지':/단지|메인링만|가드링제외/.test(s)?'단지':'';
+ const variant=unique([dimension(s),dimension(standard)]).join(' / ');
+ return {variant,bu:both(numbers),mm:both(widths),type:both(types),style:style.filter(v=>!dimension(v)).sort().join(' / '),pair};
+}
+function clean(s){
+ return keyOf(simple(s).replace(/^\s*┗/,'').replace(/\[[^\]]*\]|\([^)]*\)/g,' ').replace(/\s+(특대|대|중|소)형?(?=\s|$)/g,' ')
+ .replace(/925\s*silver|silver\s*925|sv925|950\s*pt|(?:10|14|18|24)\s*k\b|\d+(?:\.\d+)?\s*(?:부|캐럿|캐러트|ct|mm)|\d+\s*종|[A-Z0-9]+\s*(?:타입|TYPE)|(?:타입|TYPE)\s*[A-Z0-9]+|안쪽\s*막음|기본안막|안막|쌍지|단지|가드링포함|메인링만|커플링/gi,' ').replace(/^[\s_-]+|[\s_-]+$/g,''));
+}
+function sex(name,id){
+ const n=simple(name),male=/[\[(]\s*(남자?|남성)\s*[\])]|남성용|남자용/.test(n),female=/[\[(]\s*(여자?|여성)\s*[\])]|여성용|여자용/.test(n);
+ const a=male===female?'':male?'남':'여',b=genderOfModel(id);
+ return male&&female||a&&b&&a!==b?'충돌':a||b;
+}
+function catFromTable(t){
+ const m=Object.create(null);let invalid=0;
+ for(const r of t.rows){
+  const id=idOf(r.모델번호),nm=norm(r.품명);if(!id||!nm){invalid++;continue}
+  const std=unique([r.기성사이즈,r.표준사이즈,r['표준 사이즈'],r.기본사이즈,r.규격,r.검수규격,r.대중소,r.타입&&/^[a-z0-9]+$/i.test(r.타입)?r.타입+'타입':r.타입,r.폭&&/^\d+(\.\d+)?$/.test(r.폭)?r.폭+'mm':r.폭,r.부수&&/^\d+(\.\d+)?$/.test(r.부수)?r.부수+'부':r.부수]).join(' ');
+  const a=[nm,/^(Y|1|단종|예|YES)$/i.test(norm(r.단종여부||r.단종))?1:0,(!negativeInlay(nm)&&INL.test(nm)||INL.test(r.주문시유의사항||'')&&!negativeInlay(r.주문시유의사항)||/기본안막/.test(r.제조번호||''))?1:0,std];
+  if(m[id]&&JSON.stringify(m[id])!==JSON.stringify(a)){m[id][4]=1;continue}
+  m[id]=a;
+ }
+ if(!Object.keys(m).length)throw Error('품명과 모델번호가 모두 있는 제품이 없습니다.');
+ return {m,invalid,at:new Date().toLocaleDateString('sv-SE'),hash:t.hash||checksum(JSON.stringify(m))};
+}
+function indexCat(raw){
+ if(!raw?.m)return null;
+ const items=new Map(),groups=new Map(),risks=[];
+ for(const [code,data] of Object.entries(raw.m)){
+  const id=idOf(code),[name,dead,inlay,std='',dup]=data;
+  const keys=unique(name.replace(/\[[^\]]*\]|\([^)]*\)/g,s=>s.replaceAll('/','∕')).split('/').map(clean));
+  const ref=fixedModels.get(id), spec=partSpec(name,std),gender=sex(name,id)||ref?.gender||'';
+  if(!spec.variant)spec.variant=dimension(id);
+  let inconsistent=false;
+  if(ref){
+   inconsistent=!keys.includes(ref.name)||ref.gender!==gender||!!(ref.variant&&spec.variant&&ref.variant!==spec.variant)||
+    !!(ref.bu&&spec.bu&&!sharedMatches(spec.bu,ref.bu))||!!(ref.mm&&spec.mm&&ref.mm!==spec.mm)||
+    !!(ref.inside===false&&/안쪽막음|안막/.test(name)&&!negativeInlay(name));
+   if(ref.variant)spec.variant=ref.variant;
+   if(ref.bu)spec.bu=ref.bu;
+   if(!spec.mm&&ref.mm)spec.mm=ref.mm;
+  }
+  const fixed=keys.includes('알비레오')?verified.get(familyCode(id)):null;
+  if(fixed&&!spec.variant)spec.variant=fixed;
+  const conflict=!!(inconsistent||dup||items.has(id)||!name||!keys.length||gender==='충돌'||fixed&&fixed!==spec.variant||dimension(id)&&dimension(id)!==spec.variant||[spec.mm,spec.type,spec.variant].some(x=>x.includes(' / ')));
+  const m={id,name,dead:!!dead,inlay:ref?.inside??!!inlay,std,gender,spec,keys,conflict,ref};
+  items.set(id,m);
+  for(const k of keys){if(!groups.has(k))groups.set(k,[]);groups.get(k).push(m)}
+  if(conflict)risks.push({key:id,list:[m],why:'품명·규격 충돌 또는 중복 번호'});
+ }
+ for(const [key,list] of groups){
+  const reasons=new Set();
+  for(const gender of unique(list.map(m=>m.gender||'공용'))){
+    const same=list.filter(m=>(m.gender||'공용')===gender);
+    if(same.length<2)continue;
+    for(const k in fields)if(new Set(same.map(m=>m.spec[k])).size>1)reasons.add(fields[k]);
+    if(new Set(same.map(m=>m.inlay)).size>1)reasons.add('안막');
+    if(!reasons.size)reasons.add('동일명 모델');
+  }
+  for(const k of Object.keys(fields))if(new Set(list.map(x=>x.spec[k])).size>1)reasons.add(fields[k]);
+  if(key==='알비레오')reasons.add('대·중·소');
+  if(reasons.size)risks.push({key,list,why:[...reasons].join(' · ')});
+ }
+ risks.sort((a,b)=>Number(!a.why.includes('충돌'))-Number(!b.why.includes('충돌'))||a.key.localeCompare(b.key,'ko'));
+ return {items,groups,risks,n:items.size,invalid:raw.invalid||0,at:raw.at,hash:raw.hash||checksum(JSON.stringify(raw.m)),legacy:!!raw.legacy};
+}
+const catGet=id=>CAT?.items.get(idOf(id))||null;
+const family=p=>CAT?.groups.get(clean(p.prod))||[];
+const specText=s=>Object.values(s).filter(Boolean).join(' · ');
+const describe=m=>m.id+' '+m.name+(m.std?' · '+m.std:'')+(m.dead?' · 단종':'')+(m.conflict?' · 충돌':'');
+const riskFor=p=>fixedRisk(clean(p.prod))||CAT?.riskMap?.get(clean(p.prod))||'';
+function useCat(raw){
+ CAT=indexCat(raw);if(CAT)CAT.riskMap=new Map(CAT.risks.map(r=>[r.key,r.why]));
+}
+function modelChecks(p,m){
+ const issues=[],checks=[],add=(level,k,from,to,note='')=>issues.push({level,k,from,to,note});
+ if(!m)return {issues:[{level:'unknown',k:'모델',from:p.prod,to:'조회 불가',note:'골드펜 제품 목록을 확인하세요.'}],checks};
+ const list=family(p),same=list.filter(x=>!x.gender||p.gender==='공용'||x.gender===p.gender);
+ if(m.conflict)add('unknown','제품 정보',p.prod,describe(m),'중복 번호 또는 품명·표준사이즈 충돌을 정리하세요.');
+ if(!list.length)add('unknown','상품명',p.prod,m.name,'제품 목록과 정확히 연결되지 않은 상품입니다.');
+ else if(!m.keys.includes(clean(p.prod)))add('err','모델',p.prod,m.name,'주문한 상품의 모델을 선택하세요.');
+ else checks.push({k:'상품명',ok:true});
+ if(m.dead)add('unknown','단종',p.prod,m.id,'단종 여부를 제품 목록에서 확인하세요.');
+ if(p.gender!=='공용'){
+  if(!m.gender||m.gender==='충돌')add('unknown','성별',p.gender,m.gender||'표기 없음','성별을 확정할 수 없습니다.');
+  else if(p.gender!==m.gender)add('err','성별',p.gender,m.gender,'남녀 모델과 호수를 확인하세요.');
+  else checks.push({k:'성별',ok:true});
+ }
+ for(const k in fields){
+  const a=p.spec[k],b=m.spec[k],field=fields[k],distinct=new Set(same.map(x=>x.spec[k]));
+  if(k==='mm'&&!a&&m.ref)continue;
+  if(k==='bu'&&!b&&m.ref?.name==='디오브제'&&m.ref.kind==='기본형'&&a==='2부')continue;
+  if(a&&a.includes(' / ')&&k!=='style'&&!(k==='bu'&&a===b&&m.ref?.kind==='1/2부'))add('unknown',field,a,b||'미표기','발주 규격이 여러 개입니다.');
+  else if(a&&b&&a!==b&&!(k==='bu'&&sharedMatches(a,b)))add('err',field,a,b,'골드펜 모델을 수정하고 다시 검사하세요.');
+  else if(a&&b)checks.push({k:field,ok:true});
+  else if(k==='bu'&&m.ref?.name==='디오브제'&&m.ref.kind==='기본형'&&!a&&p.spec.mm==='2.5mm')continue;
+  else if(a&&!b||!a&&(k==='variant'&&b||k==='bu'&&b||distinct.size>1||k==='type'&&b||k==='style'&&b))add('unknown',field,a||'발주 미표기',b||'품명 미표기','양쪽 규격을 확인할 수 없습니다.');
+ }
+ if(m.ref?.inside==null&&p.material!=='SV925'&&same.some(x=>x.inlay!==m.inlay&&x.spec.bu===m.spec.bu&&x.spec.variant===m.spec.variant&&x.spec.type===m.spec.type)&&m.inlay!==p.inlay)add('err','안막 모델',p.inlay?'안막':'일반',m.inlay?'안막':'일반');
+ specChecks(p,m,issues,checks);
+ if(clean(p.prod)==='알비레오'&&verified.get(familyCode(m.id))!==p.spec.variant&&!issues.some(i=>i.k==='대·중·소'))add('unknown','제품 번호',p.spec.variant,m.id,'등록된 대·소 기준과 대조할 수 없습니다.');
+ if(same.filter(x=>!x.dead&&x.inlay===m.inlay&&JSON.stringify(x.spec)===JSON.stringify(m.spec)&&x.gender===m.gender).length>1)add('unknown','유사 모델',p.prod,m.id,'같은 규격의 활성 모델이 여러 개입니다. 제품 정보를 확인하세요.');
+ return {issues,checks};
+}
+function suggested(p){
+ if(p.flags?.length)return null;
+ const list=family(p).filter(m=>!modelChecks(p,m).issues.length);
+ return list.length===1?list[0]:null;
+}
+
+
+
+// 2026-12-17 사용자가 제공한 골드펜 상세 화면의 모델 쌍.
+// 기성사이즈에 없던 부수는 임의로 채우지 않는다. 괄호 문자는 모델번호의 일부다.
+const fixedPairs=[
+ ['르네','기본형','KB1427남','KB1427여'],
+ ['르네','소','JN3147RL','JN3147RS'],
+ ['디오브제','기본형','4391R남','4391R여',null,'2.5mm'],
+ ['디오브제','2부','4590R남','4590R여',false],
+ ['디오브제','2부','4590R[남]','4590R[여]',true],
+ ['파르도아','1부','3095(남)','3095(여)'],
+ ['파르도아','3부','4518R(남)','4518R(여)',false],
+ ['파르도아','3부','4518R[남]','4518R[여]',true],
+ ['미라그로','1/2부','AC839L','AC839S'],
+ ['미라그로','3부','AC839-1RL','AC839-1RS',null,'4.25mm'],
+ ['아르웬','1부','4413R남','4413R여',false,'3mm'],
+ ['아르웬','1부','4413R[남]','4413R[여]',true,'3mm'],
+ ['아르웬','2부','4589R남','4589R여',false],
+ ['아르웬','2부','4589R[남]','4589R[여]',true],
+ ['아르웬','3부','4412R남','4412R여',false],
+ ['아르웬','3부','4412R[남]','4412R[여]',true]
+];
+const fixedModels=new Map(),fixedProducts=new Set();
+for(const [name,kind,male,female,inside,mm] of fixedPairs){
+ fixedProducts.add(name);
+ for(const [id,gender] of [[male,'남'],[female,'여']]){
+  const bu=kind==='1/2부'?'1부 / 2부':kind.endsWith('부')?kind:'';
+  const variant=name==='르네'?kind:'';
+  const display=name+`[${gender}]`+(inside?'안쪽막음':'')+(kind==='기본형'?'':kind==='소'?'(소)':`[${kind}]`);
+  fixedModels.set(id,{name,id,gender,kind,bu,variant,inside,mm,display});
+ }
+}
+function fixedRisk(name){
+ return unique(fixedPairs.filter(a=>a[0]===name).map(x=>x[1]+(x[4]?' 안쪽막음':''))).join(' · ');
+}
+function orderDimension(name,spec){
+ if(name==='르네'&&!spec.variant)spec.variant='기본형';
+ return spec;
+}
+function sharedMatches(a,b){return !!a&&!!b&&a.split(' / ').every(v=>b.split(' / ').includes(v))}
+function referenceInfo(id){
+ const f=fixedModels.get(id);if(!f)return null;
+ return {id,name:f.display,keys:[f.name],gender:f.gender,dead:false,inlay:!!f.inside,ref:f,spec:{variant:f.variant,bu:f.bu,mm:f.mm||'',type:'',style:'',pair:''}};
+}
+function specChecks(p,m,issues,checks){
+ const name=clean(p.prod),ref=m.ref;
+ const add=(level,k,from,to,note)=>{if(!issues.some(i=>i.k===k&&i.level===level))issues.push(problem(level,k,from,to,note))};
+ if(!ref){
+  if(fixedProducts.has(name)&&!m.spec.bu&&!m.spec.variant&&!(name==='디오브제'&&!p.spec.bu))add('unknown','모델 규격',p.prod,m.id,'품명이나 검수규격에서 세부 모델을 확인하세요.');
+  return;
+ }
+ if(name!==ref.name){
+  if(fixedProducts.has(name)&&!m.keys.includes(name))add('err','모델',p.prod,ref.display,'선택한 모델의 상품명이 다릅니다.');
+  return;
+ }
+ if(ref.inside!=null&&ref.inside!==p.inlay)add('err','안막 모델',p.inlay?'안쪽막음':'일반',ref.inside?'안쪽막음':'일반','일반형과 안쪽막음형은 번호의 괄호까지 확인하세요.');
+ if(name==='디오브제'){
+  if(ref.kind==='기본형'&&p.spec.bu==='2부')add('err','부수','2부','4391R 기본형','2부 모델은 4590R 계열입니다.');
+  if(ref.bu==='2부'&&!p.spec.bu&&p.spec.mm==='2.5mm')add('err','폭','2.5mm 기본형','2부 모델','4391R 계열을 확인하세요.');
+ }
+ if(ref.variant==='기본형'&&p.spec.variant==='기본형')checks.push({k:'기본형',ok:true});
+}
+function refTable(){
+ return fixedPairs.map(([name,v,m,f,inside,mm])=>`<div class="riskRow"><strong>${esc(name)}</strong><div>${esc(line([v,mm,inside===true?'안쪽막음':inside===false?'일반':'','남 '+m,'여 '+f]))}</div></div>`).join('');
+}
+
+
+
+const oid=r=>norm(r.주문번호||r.쇼핑몰주문번호||r.판매처주문번호),pid=r=>norm(r.주문상품번호||r.상품주문번호);
+const phones=r=>unique([phoneKey(r.수령자휴대폰번호),phoneKey(r.수령자전화번호)]);
+function compatible(a,b){return !(oid(a)&&oid(b)&&oid(a)!==oid(b)||pid(a)&&pid(b)&&pid(a)!==pid(b))}
+const problem=(level,k,from,to,note='')=>({level,k,from:from||'미표기',to:to||'미표기',note});
+const rawSize=s=>/^\s*\d+(?:\.\d+)?\s*(?:호)?\s*$/.test(s)?num(s):null;
+function buildExpected(emp,link=new Map()){
+ const units=[],addons=[],notes=[],loose=[],sites=new Set();let prev;
+ function fail(r,n,st='unknown'){notes.push({st,cust:r.수령자명,prod:r.상품명,note:`발주서 ${r.__row}행 · ${n}`})}
+ for(const row of emp.rows){
+  const r={...row},prod=norm(r.상품명),name=norm(r.수령자명),site=siteName(r.판매사이트명);
+  if(site)sites.add(site);
+  if(/^┗/.test(prod)){
+   if(!prev||!compatible(prev,r)||name&&name!==prev.수령자명||phones(r).length&&!phones(prev).some(x=>phones(r).includes(x))||!r.주문선택사항){fail(r,'연결할 원상품을 찾지 못했습니다.');continue}
+   prev.주문선택사항=[prev.주문선택사항,r.주문선택사항].filter(Boolean).join(', ');continue;
+  }
+  prev=null;
+  if(!name||!prod){fail(r,'수령자명 또는 상품명이 없습니다.');continue}
+  if(/측정기|개인\s*결제|배송비|포장|쇼핑백|추가\s*결제/.test(prod)){fail(r,'제작 상품 아님','skip');continue}
+  const opts=parseOptions(r.주문선택사항);
+  if(/추가\s*옵션/.test(prod)||num(r.판매가)===0&&opts.length&&opts.every(o=>/스톤/.test(o.k))){addons.push(r);continue}
+  prev=r;
+  units.push({r,name,site,prod,phones:new Set(phones(r)),extras:[],pieces:[],stones:{남:[],여:[],공용:[]},finish:{},msg:new Set(),flags:[],key:r.__row});
+ }
+ for(const a of addons){
+  const targets=units.filter(u=>compatible(u.r,a)&&(!a.판매사이트명||siteName(a.판매사이트명)===u.site)&&u.name===a.수령자명&&(!phones(a).length||phones(a).some(ph=>u.phones.has(ph))));
+  const pick=targets.length===1?targets[0]:targets.find(u=>u.key===link.get(a.__row));
+  if(targets.length>1)loose.push({a,targets,pick});
+  if(!pick){fail(a,targets.length?'추가 옵션이 어느 상품인지 선택하세요.':'추가 옵션에 해당하는 원상품이 없습니다.');continue}
+  pick.extras.push(a);
+ }
+ for(const u of units){
+  const {r,prod,name}=u,sz={},colors={},mats={},lens={},specs=[],all=[];
+  const flag=(k,v,note,level='unknown')=>u.flags.push(problem(level,k,v,'확인 필요',note));
+  const qty=qnum(r.주문수량);
+  if(!qty||qty>1000){fail(r,'주문수량을 확인하세요.');continue}
+  let guard=null,guardRaw='',combined=prod;
+  for(const a of [r,...u.extras]){
+   const raw=norm(a.주문선택사항),opts=parseOptions(simple(raw));
+   if(a.배송메세지&&!blank(a.배송메세지))u.msg.add(norm(a.배송메세지));
+   if((!blank(raw)||a!==r)&&!opts.length)flag('옵션 해석',raw,'원본 옵션의 형식을 확인하세요.');
+   if(a!==r&&qnum(a.주문수량)!==qty)flag('추가 옵션 수량',a.주문수량,'주문수량과 다릅니다.','warn');
+   for(const o of opts){
+    const {k,v}=o,g=genderOfKey(k);
+    if(/스톤/.test(k)){
+     const toks=stoneTokens(v),type=stoneType(v);
+     if(toks.length||type)u.stones[g].push({toks,type,raw:v,both:/1\s*\+\s*1/.test(v),prod});
+     else if(!/선택\s*안함|기본|큐빅|없음|미선택/.test(v))flag('스톤 옵션',v,'종류를 확인하세요.','warn');
+    }else if(/광\s*선택|광택/.test(k)&&/유광|무광/.test(v))u.finish[g]=v.match(/유광|무광/)[0];
+    else if(/가드\s*링/.test(k)){guard=guardFromOption(v);guardRaw=k+' '+v}
+    else if(/사이즈|호수/.test(k)&&!/측정/.test(k)&&!dimension(v)){
+     if(g in sz&&sz[g]!==rawSize(v))flag('중복 호수',v,'호수 값이 서로 다릅니다.');
+     sz[g]=rawSize(v);if(sz[g]===null)flag('호수 해석',v,'발주서의 호수를 확인하세요.');
+    }else if(/길이/.test(k))lens[g]=v;
+    else if(/색상|컬러/.test(k))colors[g]=v;
+    else if(/상품\s*선택|타입|재질|함량|부수|폭|두께|사이즈|규격|크기|모델|안막|안쪽막음/.test(k)){
+     const m=material(v);if(m)mats[g]=m;
+     let val=v;
+     if(/타입/.test(k)&&/^[a-z0-9]+$/i.test(v))val+='타입';
+     if(/부수/.test(k)&&/^\d+$/.test(v))val+='부';
+     if(/폭|두께/.test(k)&&/^\d+(\.\d+)?$/.test(v))val+='mm';
+     if(!m&&!specText(partSpec(val))&&!/커플링|단품|안막|안쪽막음|남자|여자/.test(val))flag(k,v,'해석할 수 없는 상품 옵션입니다.','warn');
+     specs.push({g,val});
+    }else if(!VOCAB.optIgnore.some(x=>keyOf(x)===keyOf(k)))flag('미검사 옵션',k+' '+v,'직접 대조하고 근거를 남기세요.','warn');
+    if(a===r){combined+=' '+k+' '+v;all.push(v)}
+   }
+  }
+  if([...u.msg].some(s=>/변경|수정|도금|각인|사이즈|[0-9]\s*호|색상|스톤/.test(s)))flag('배송메세지',[...u.msg].join(' / '),'제작 지시가 있는지 확인하세요.','warn');
+  const duo=all.some(v=>/커플링|한\s*쌍/.test(v)&&!/단품|남자만|여자만/.test(v));
+  let genders=unique([...Object.keys(sz),...Object.keys(lens)]);
+  if(duo)genders=['남','여'];
+  if(!genders.length)genders=['공용'];
+  for(let n=1;n<=qty;n++)for(const g of genders){
+   const raw=colors[g]||colors.공용||'';
+   const spec=orderDimension(clean(prod),partSpec([prod,...specs.filter(s=>s.g===g||s.g==='공용').map(s=>s.val)].join(' ')));
+   const p={prod,spec,gender:g,cust:name,qty,seq:n,size:sz[g]??null,length:lens[g]||'',guard,guardRaw,noSize:sz[g]==null,inlay:hit(VOCAB.inlayEmp,combined)&&!negativeInlay(combined),
+    material:mats[g]||mats['공용']||material(prod)||material(all.join(' ')),colorRaw:raw,color:colorFromKorean(raw),flags:[],row:r};
+   if(!p.material)p.flags.push(problem('unknown','재질',prod,'발주 재질 없음'));
+   if((duo||/반지|커플링/.test(prod))&&!p.length&&p.size===null)p.flags.push(problem('unknown','호수',g,'발주 호수 없음'));
+   if((duo||Object.keys(colors).length)&&!raw)p.flags.push(problem('unknown','색상',g,'발주 색상 없음'));
+   u.pieces.push(p);
+  }
+ }
+ return {units,loose,notes,sites};
+}
+
+
 
   function checkPair(p,r,c,sib){
     const issues=[], checks=[];
@@ -921,10 +1169,9 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
       else mark('사이즈',true);
     }
     if(p.length){
-      const nums=(String(p.length).match(/\d+(\.\d+)?/g)||[]); const hay=compact(r['사이즈']+' '+r['기타설명']);
-      const miss=nums.filter(n=>!hay.includes(n));
-      if(miss.length){ issues.push({level:'err',k:'길이',from:p.length,to:(r['사이즈']||'')+' '+(r['기타설명']||''),note:'길이 숫자 '+miss.join(', ')+'가 골드펜에 없음'}); mark('길이',false); }
-      else mark('길이',true);
+      const target=distances(p.length,true), got=distances([r.사이즈,r.기타설명].join(" "),false);
+      if(!target.length||!got.length){ issues.push({level:'unknown',k:'길이',from:p.length,to:r.사이즈||r.기타설명,note:'단위와 길이를 확인하세요.'});mark('길이',false); }
+      else if(target.join(',')!==got.join(',')){issues.push({level:'err',k:'길이',from:p.length,to:r.사이즈+' '+r.기타설명});mark('길이',false);}else mark('길이',true);
     }
     // 재질
     const rm=material(r['재질']);
@@ -937,7 +1184,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
         // 리얼실버 = 색상 칸 비우고, 기타설명에 "도금x"
         let bad=false;
         if(rc.set.size){ issues.push({level:'err',k:'색상',from:p.colorRaw,to:r['색상'],note:'리얼실버(도금 없음)는 색상 칸을 비워야 합니다 — 도금 색상이 들어가 있음'}); bad=true; }
-        if(!/도금\s*x|무도금|도금\s*없음|도금\s*안/i.test(etcRaw)){ issues.push({level:'err',k:'도금',from:'도금 없음',to:etcRaw||'(빈칸)',note:'기타설명에 "도금x" 표기가 없음'}); bad=true; }
+        if(!/도금\s*x|무도금|도금\s*없음|도금\s*안(?!쪽)/i.test(etcRaw)){ issues.push({level:'err',k:'도금',from:'도금 없음',to:etcRaw||'(빈칸)',note:'기타설명에 "도금x" 표기가 없음'}); bad=true; }
         mark('색상',!bad);
       }
       else if(p.color.none){ /* "선택 없음" — 색상 옵션이 없는 주문 */ }
@@ -957,55 +1204,10 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
       }
       else mark('색상',true);
       if(p.color.plated&&p.material==='SV925'){
-        const et=r['기타설명']||'', noPlate=/무도금|도금\s*[xX×]|도금\s*없|도금\s*안/.test(et), plate=/(^|[^무])도금(?!\s*[xX×없안])/.test(et);
+        const et=r['기타설명']||'', noPlate=/무도금|도금\s*[xX×]|도금\s*없|도금\s*안(?!쪽)/.test(et), plate=/(^|[^무])도금(?!\s*[xX×없])/.test(et);
         if(noPlate) issues.push({level:'err',k:'도금',from:p.colorRaw,to:et,note:'도금 주문인데 기타설명에 무도금·도금x가 적혀 있습니다'});
         else if(!plate) issues.push({level:'warn',k:'도금',from:p.colorRaw,to:et||'(빈칸)',note:'실버 도금 주문인데 기타설명에 "도금" 표기 없음'});
       }
-    }
-    // 남/여
-    // 남/여: 제품 목록 품명의 [남]/[여]가 있으면 그걸 믿고, 없을 때만 모델번호 표기로 본다
-    const cmg=catGet(r['모델번호']), rg=(cmg&&cmg.g)||genderOfModel(r['모델번호']);
-    if(rg&&p.gender!=='공용'&&rg!==p.gender){
-      const fam=catModelsFor(p.prod), hasOwn=fam&&[...fam].map(catGet).some(m=>m&&!m.dead&&m.g===p.gender);
-      if(cmg&&cmg.g&&hasOwn) issues.push({level:'err',k:'남/여',from:p.gender+' '+(p.size??'')+'호',to:r['모델번호']+' '+cmg.name+' · '+(r['사이즈']||''),note:`${p.gender}자 반지 자리에 ${rg}자 모델이 들어갔습니다 — 남녀 모델이나 사이즈가 서로 바뀌었는지 보세요`});
-      else issues.push({level:'warn',k:'남/여',from:p.gender,to:rg+' ('+r['모델번호']+')',note:'모델 성별 표기가 발주와 다름 — 사이즈로 짝지음'});
-    }
-
-    // 모델 — 골드펜 제품 목록(카탈로그) 기준. 검사하지 못한 것은 '미검증'으로 남겨 초록색(일치)으로 보이지 않게 한다
-    const cm=catGet(r['모델번호']);
-    if(blank(r['모델번호'])){ issues.push({level:'err',k:'모델',from:p.prod,to:'(빈칸)',note:'골드펜 모델번호가 비어 있습니다'}); mark('모델',false); }
-    else if(!CAT){ issues.push({level:'unv',k:'모델',from:p.prod,to:r['모델번호'],note:'제품 목록이 등록되지 않아 모델·규격을 검사하지 못했습니다 — 제품 목록 엑셀을 한 번 올려주세요'}); mark('모델',false); }
-    else if(!cm){ issues.push({level:'unv',k:'모델',from:p.prod,to:r['모델번호'],note:'제품 목록에 없는 모델번호입니다 — 오타가 아닌지, 새 모델이면 제품 목록을 새로 받아 올려주세요'}); mark('모델',false); }
-    else {
-      let ok=true;
-      const models=catModelsFor(p.prod);
-      if(!models){ ok=false; issues.push({level:'unv',k:'모델',from:p.prod,to:cm.id+' '+cm.name,note:'상품 이름을 제품 목록에서 찾지 못해 모델이 맞는지 검사하지 못했습니다 — 품명을 보고 직접 확인하세요'}); }
-      else if(!models.has(cm.id)){ ok=false; issues.push({level:'err',k:'모델',from:p.prod,to:cm.id+' '+cm.name,note:'주문한 상품과 다른 이름의 모델입니다 — 테트라에서 모델을 다시 확인하세요'}); }
-      if(cm.dead){ ok=false; issues.push({level:'warn',k:'단종',from:p.prod,to:cm.id+' '+cm.name,note:'제품 목록에 단종으로 표시된 모델입니다'}); }
-      // 규격(부수·폭·타입): 주문과 모델 둘 다 적혀 있는데 겹치지 않으면 불일치
-      const os=orderSpec(p), fam=models&&models.has(cm.id)?familySpecs(models,p.gender==='공용'?'':p.gender):null;
-      ['bu','mm','ty'].forEach(d=>{
-        if(os[d].size&&cm.spec[d].size&&![...os[d]].some(v=>cm.spec[d].has(v))){
-          ok=false; const right=models?[...models].map(catGet).filter(m=>m&&!m.dead&&(!m.g||p.gender==='공용'||m.g===p.gender)&&[...os[d]].some(v=>m.spec[d].has(v))).slice(0,2):[];
-          issues.push({level:'err',k:SPEC_NAME[d],from:p.prod+' ('+fmtSet(os[d])+')',to:cm.id+' '+cm.name+' ('+fmtSet(cm.spec[d])+')',
-            note:`주문은 ${fmtSet(os[d])}인데 ${fmtSet(cm.spec[d])} 모델을 골랐습니다`+(right.length?` — 맞는 모델: ${right.map(m=>m.id+' '+m.name).join(', ')}`:'')}); }
-        else if(d==='bu'&&!os.bu.size&&fam&&fam.bu.size>1&&!(()=>{   // 상품명에 부수가 없으면 스톤 옵션의 부수(1부 랩다이아 등)가 모델과 맞는지로 대신 본다
-            const sb=new Set(); [...(c.stones[p.gender]||[]),...(c.stones['공용']||[]),...(p.gender!=='공용'?(c.stones[p.gender==='남'?'여':'남']||[]).filter(x=>x.both):[])].forEach(x=>x.toks.forEach(t=>{ if(/부$/.test(t)) sb.add(t); }));
-            return [...sb].some(v=>cm.spec.bu.has(v)); })()){
-          ok=false; issues.push({level:'warn',k:'부수',from:p.prod+' (부수 표기 없음)',to:cm.id+' '+cm.name,note:`이 상품은 ${fmtSet(fam.bu)} 모델이 따로 있습니다 — 주문한 부수가 맞는지 확인하세요`}); }
-      });
-      // 일반 ↔ 안쪽막음 변형: 같은 이름의 반대 변형 모델이 있을 때만(미라그로 1·2부처럼 한 가지뿐이면 검사 안 함). 실버는 기본이 안막이라 제외
-      const other=catCounterpart(cm);
-      if(other&&p.material!=='SV925'&&cm.inlay!==!!p.inlay){ ok=false;
-        issues.push({level:'err',k:'안막 모델',from:'발주: '+(p.inlay?'안쪽막음':'일반'),to:cm.id+' '+cm.name,
-          note:`${p.inlay?'안쪽막음':'일반'} 주문인데 ${cm.inlay?'안쪽막음':'일반'} 모델을 골랐습니다 — ${other.slice(0,2).map(x=>x+' '+CAT.m[x][0]).join(', ')} 쪽이 맞는지 확인하세요`}); }
-      mark('모델',ok);
-    }
-    // 수량: 골드펜 한 행의 수량이 발주보다 많으면 불일치
-    const rq=num(r['수량']);
-    if(rq!==null&&rq>1){
-      const same=c.pieces.filter(q=>q.prod===p.prod&&q.gender===p.gender).length;
-      if(rq>same){ issues.push({level:'err',k:'수량',from:same+'개',to:String(r['수량'])+'개',note:'골드펜 수량이 발주 수량보다 많습니다'}); mark('수량',false); }
     }
     // 붙여넣은 전화번호
     if(c.phones&&c.phones.size){
@@ -1021,7 +1223,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
     if(p.inlay){
       if(gold||base) mark('안쪽막음',true);
       else { issues.push({level:'warn',k:'안쪽막음',from:'발주: 안쪽막음',to:r['기타설명']||'(빈칸)',
-        note:'골드펜에 안쪽막음 표기가 없습니다 — 제품 자체가 기본 안막이면 아래 버튼으로 등록하세요',
+        note:'골드펜에 안쪽막음 표기가 없습니다 — 제품 자체가 기본 안막이면 설정에서 근거를 확인하고 등록하세요',
         fix:{type:'prod',val:coreName(p.prod)+' = 안막',label:'기본 안막 상품으로 등록'}}); mark('안쪽막음',false); }
     }else{
       if(gold&&!base){ issues.push({level:'err',k:'안쪽막음',from:'발주: 안쪽막음 아님',to:r['기타설명']||'(빈칸)',
@@ -1049,10 +1251,10 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
         if(dflt.guard) issues.push({level:'err',k:'가드링',from,to:allRawG||'(빈칸)',
           note:'기본 쌍지 상품이라 가드링 없는 주문이면 반드시 "메인링만·가드링x"를 적어야 합니다'});
         else issues.push({level:'warn',k:'가드링',from,to:allRawG||'(빈칸)',
-          note:'"메인링만·가드링x" 표기가 이 고객의 어느 행에도 없습니다 — 기본이 쌍지인 상품이면 꼭 적어야 합니다',
+          note:'"메인링만·가드링x" 표기가 이 상품의 어느 행에도 없습니다 — 기본이 쌍지인 상품이면 꼭 적어야 합니다',
           fix:{type:'prod',val:coreName(p.prod)+' = 단지',label:'가드링 표기 필요 없는 상품으로 등록'}}); }
       else if(host&&p.guard==='yes'&&!anyYes&&!(sib&&sib.guardRow)){ ok=false; issues.push({level:'warn',k:'가드링',from,to:allRawG||'(빈칸)',
-        note:'가드링을 선택했는데 "쌍지" 표기가 이 고객의 어느 행에도 없습니다'}); }
+        note:'가드링을 선택했는데 "쌍지" 표기가 이 상품의 어느 행에도 없습니다'}); }
       mark('가드링',ok);
     }
 
@@ -1063,7 +1265,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
     // "1+1" 스톤은 반대쪽 반지에도 들어간다. 단, 사이즈가 작아 1부가 안 들어가는 반지는 SV랩으로 대신하므로 둘 다 인정(예: 아리나)
     const own=[...(c.stones[p.gender]||[]),...(p.gender!=='공용'?(c.stones[p.gender==='남'?'여':'남']||[]).filter(s=>s.both).map(s=>({...s,inherited:true})):[])].filter(mine);
     const shared=p.gender==='공용'?[]:[...(c.stones['공용']||[])];
-    const hasTok=(t,hay)=> t==='SV랩'? /sv랩|sv다이아/.test(hay) : t==='랩'? /랩/.test(hay) : hay.includes(compact(t));
+    const hasTok=(t,hay)=> t==='SV랩'? /sv랩|sv다이아/.test(hay) : t==='랩'? /랩/.test(hay) : (hay.match(/\d+(?:\.\d+)?부/g)||[]).includes(compact(t));
     let stoneBad=false;
     [[own,etc,r['기타설명']||'(빈칸)',false],[shared,allEtc,allRaw||'(빈칸)',true]].forEach(([list,hay,shown,isShared])=>{
       if(!list.length) return;
@@ -1072,7 +1274,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
         if(hasTok(t,hay)) return;
         stoneBad=true;
         issues.push({level:'warn',k:'스톤',from:list.filter(s=>s.toks.includes(t)).map(s=>s.raw).join(' / '),to:shown,
-          note:'"'+t+'" 표기가 '+(isShared?'이 고객의 어느 행에도':'기타설명에')+' 없음'});
+          note:'"'+t+'" 표기가 '+(isShared?'이 상품의 어느 행에도':'기타설명에')+' 없음'});
       });
       new Set(list.map(s=>s.type).filter(Boolean)).forEach(ty=>{
         const target=isShared?allRaw:r['기타설명'];
@@ -1080,7 +1282,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
         stoneBad=true;
         const other= ty==='천연'?'랩':'천연';
         issues.push({level:'err',k:'스톤종류',from:list.filter(s=>s.type===ty).map(s=>s.raw).join(' / '),to:shown,
-          note: typeInEtc(other,target)? `발주는 ${ty}다이아인데 골드펜은 ${other}으로 입력됨` : `${isShared?'이 고객의 어느 행에도':'기타설명에'} "${ty}" 표기가 없음`});
+          note: typeInEtc(other,target)? `발주는 ${ty}다이아인데 골드펜은 ${other}으로 입력됨` : `${isShared?'이 상품의 어느 행에도':'기타설명에'} "${ty}" 표기가 없음`});
       });
     });
     if(own.length||shared.length) mark('스톤',!stoneBad);
@@ -1092,566 +1294,530 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
     if(fin){ if(etc.includes(fin)) mark('광',true); else { issues.push({level:'warn',k:'광',from:fin,to:r['기타설명']||'(빈칸)',note:'기타설명에 "'+fin+'" 표기 없음'}); mark('광',false); } }
 
     // 해석 못한 표기 — 검수가 모르고 지나친 작업을 드러낸다
-    const unknown=fragments(r['기타설명']).filter(f=>!fragKnown(f));
+    const unknown=fragments(r['기타설명']).filter(f=>!fragKnown(f)||/취소|변경|제외|정정|잘못|대신/.test(f));
     if(unknown.length) issues.push({level:'warn',k:'해석 못함',from:unknown.join(' / '),to:'(뜻을 모르는 표기)',
       note:'작업 메모라면 용어 설정에 추가하세요',fix:{type:'ignore',val:unknown.join(', ')}});
 
     return {issues,checks};
   }
 
-  // ---------- compare (EMP mode)
-  function compareEmp(emp,gold){
-    const skipX=$('optSkipX').checked, siteF=$('optSiteFilter').checked;
-    const {cust,sites}=buildExpected(emp);
-    let rows=gold.rows.slice(); const c={ok:0,err:0,warn:0,unv:0,miss:0,extra:0,skip:0};
-    const skippedRows=[];
-    if(skipX){ const keep=[]; rows.forEach(r=>{ if(norm(r['단계']).toUpperCase()==='X'){skippedRows.push({r,why:'단계 X'});} else keep.push(r); }); rows=keep; }
-    if(siteF&&sites.size){ const keep=[]; rows.forEach(r=>{ if(sites.has(siteName(r['고객명']))) keep.push(r); else skippedRows.push({r,why:'고객명 '+(r['고객명']||'(빈칸)')+' — 발주서 판매사이트와 다름'}); }); rows=keep; }
-    // 골드펜 행을 고객에 붙이기: 1) 전화번호  2) 번호로 못 찾으면 이름
-    const used=new Set();
-    const idx=(f)=>{const m=new Map(); rows.forEach(r=>{const k=f(r); if(!k) return; if(!m.has(k)) m.set(k,[]); m.get(k).push(r);}); return m;};
-    const byPhone=idx(r=>phoneKey(r['전화번호'])), byName=idx(r=>norm(r['실고객명']));
-    const take=list=>(list||[]).filter(r=>!used.has(r));
-    const assign=new Map();
-    for(const [key,cu] of cust){ let got=[]; cu.phones.forEach(ph=>got.push(...take(byPhone.get(ph)))); got=[...new Set(got)]; got.forEach(r=>used.add(r)); assign.set(key,got); }
-    for(const [key,cu] of cust){ if(assign.get(key).length) continue; const got=take(byName.get(cu.name)); got.forEach(r=>used.add(r)); assign.set(key,got); }
-    for(const [key,cu] of cust){ const got=take(byName.get(cu.name)).filter(r=>!phoneKey(r['전화번호'])); got.forEach(r=>{used.add(r); assign.get(key).push(r);}); }
-    // 이름·전화번호를 안 붙여넣은 행 → 바로 앞(또는 뒤) 접수번호 행의 고객에게 붙인다(같은 주문을 이어서 입력했을 때)
-    const rno=r=>{const m=String(r['접수번호']||'').match(/\d+/); return m?Number(m[0]):null;};
-    const owner=new Map(); for(const [key,list] of assign) list.forEach(r=>{const n=rno(r); if(n!==null) owner.set(n,key);});
-    rows.filter(r=>!used.has(r)&&blank(r['실고객명'])&&!phoneKey(r['전화번호'])).sort((a,b)=>rno(a)-rno(b)).forEach(r=>{
-      const n=rno(r); if(n===null) return; const key=owner.get(n-1)||owner.get(n+1); if(!key) return;
-      assign.get(key).push(r); used.add(r); owner.set(n,key); r.__orphan=true; });
-    const out=[];
-    for(const [key,cu] of cust){
-      const name=cu.name;
-      const rowsFor=assign.get(key)||[];
-      cu.items.filter(i=>i.skip).forEach(i=>{out.push({st:'skip',cust:name,prod:i.prod,note:i.reason+' — 비교 제외'}); c.skip++;});
-      if(!cu.pieces.length){ rowsFor.forEach(r=>{out.push({st:'extra',cust:name,r}); c.extra++;}); continue; }
-      const {pairs,missing,extra}=matchCustomer(cu,rowsFor);
-      const isGuardRow=r=>{const cm=catGet(r['모델번호']); return /가드링/.test(cm?cm.name:'')||/가드/.test(r['모델번호']||'');};
-      const sib={raw:pairs.map(({r})=>r['기타설명']||'').filter(Boolean).join(' / '),guardRow:extra.some(isGuardRow)};
-      sib.guardYes=pairs.some(({r})=>guardYesIn(r['기타설명'])); sib.guardNo=pairs.some(({r})=>guardNoIn(r['기타설명']));
-      { const gp=pairs.filter(({p,r})=>p.guard||defaultsFor(p.prod,r).guard); const h=gp.find(({p})=>p.gender==='여')||gp[0]; if(h) sib.guardHost=h.p.gender+'|'+(h.r['접수번호']||''); }
-      pairs.forEach(({p,r},pi)=>{
-        const {issues,checks}=checkPair(p,r,cu,sib);
-        if(pi===0&&cu.unknownOpts.length){
-          const keys=[...new Set(cu.unknownOpts.map(o=>o.k.replace(/^(남자|여자|남|여)\s*/,'').trim()))].filter(k=>!/^\(/.test(k));
-          issues.push({level:'warn',k:'미검사 옵션',from:cu.unknownOpts.map(o=>o.k+' : '+o.v).join(' / '),to:'(검사 규칙 없음)',
-            note:'검수기가 검사하지 않는 옵션입니다 — 골드펜 입력을 직접 확인하세요. 신경 쓸 필요 없는 옵션이면 등록하세요',
-            fix:keys.length?{type:'optIgnore',val:keys.join(', '),label:'검사 안 해도 되는 옵션으로 등록'}:null});
-          checks.push({k:'옵션',ok:false});
-        }
-        const st=issues.some(i=>i.level==='err')?'err':issues.some(i=>i.level==='warn')?'warn':issues.some(i=>i.level==='unv')?'unv':'ok'; c[st]++;
-        out.push({st,cust:name,p,r,issues,checks,stones:cu.stones,key:name+'|'+p.gender+'|'+(r['접수번호']||'')});
-      });
-      missing.forEach(p=>{out.push({st:'miss',cust:name,p,stones:cu.stones,key:cu.key+'|'+p.gender+'|'+p.prod+'|miss'}); c.miss++;});
-      const wantGuard=cu.pieces.some(p=>p.guard==='yes');
-      extra.forEach(r=>{
-        if(wantGuard&&isGuardRow(r)){ out.push({st:'ok',cust:name,prod:'가드링 행 — 가드링을 선택한 주문',r,issues:[],checks:[{k:'가드링 행',ok:true}],key:cu.key+'|g|'+(r['접수번호']||'')}); c.ok++; return; }
-        out.push({st:'extra',cust:name,r,key:name+'|x|'+(r['접수번호']||'')}); c.extra++;});
-    }
-    rows.filter(r=>!used.has(r)).forEach(r=>{const name=norm(r['실고객명']); out.push({st:'extra',cust:name,r,note:'발주서에 이 전화번호·수령자가 없음',key:name+'|x|'+(r['접수번호']||'')}); c.extra++;});
-    skippedRows.forEach(({r,why})=>{out.push({st:'skip',cust:norm(r['실고객명']),r,note:why}); c.skip++;});
-    const order={err:0,miss:1,extra:2,warn:3,unv:4,ok:5,skip:6};
-    const worst=new Map(); out.forEach(x=>{const w=worst.get(x.cust); if(w===undefined||order[x.st]<w) worst.set(x.cust,order[x.st]);});
-    out.sort((a,b)=>worst.get(a.cust)-worst.get(b.cust)||String(a.cust).localeCompare(String(b.cust))||order[a.st]-order[b.st]||String(a.p?.gender||'').localeCompare(String(b.p?.gender||'')));
-    return {mode:'emp',out,c,info:`발주서 고객 ${cust.size}명 · 기대 조각 ${[...cust.values()].reduce((s,x)=>s+x.pieces.length,0)}건 · 골드펜 비교 대상 ${rows.length}행`};
+const label={err:'불일치',unknown:'미검증',warn:'확인 필요',miss:'누락',extra:'추가',ok:'일치',skip:'비교 제외'};
+function checkIdentity(p,r,issues,checks){
+ const id=idOf(r.모델번호),code=familyCode(id),m=catGet(id);
+ const issue=(...a)=>issues.push(problem(...a));
+ if(!id){issue('err','모델번호',p.prod,'빈칸','모델을 입력하세요.');return}
+ const result=modelChecks(p,m);
+ if(!m){
+  result.issues[0].to=id+' · '+(CAT?'목록에 없음':'제품 목록 미등록');
+  const ref=referenceInfo(id);
+  if(ref)result.issues.push(...modelChecks(p,ref).issues.filter(i=>i.level==='err'));
+ }
+ const known=fixedModels.get(id);
+ if(known?.kind==='1/2부'&&sharedMatches(p.spec.bu,known.bu)&&!p.spec.bu.includes('/')&&!sharedMatches(p.spec.bu,partSpec(r.기타설명).bu)){
+  const marked=partSpec(r.기타설명).bu;
+  issue(marked?'err':'warn','공용 모델 부수',p.spec.bu,marked||'1·2부 공용','이 번호만으로는 1부와 2부를 구분할 수 없습니다. 실제 제작 지시를 확인하세요.');
+ }
+ if(clean(p.prod)==='알비레오'){
+  const v=p.spec.variant,want=[...verified].find(([,s])=>s===v)?.[0],actual=verified.get(code);
+  if(!want)issue('unknown','대·중·소',v||'주문 규격 미확인',id,'알비레오의 대 또는 소를 확인하세요.');
+  else if(code!==want){
+   issue(actual?'err':'unknown','대·중·소',`${v} · ${want}`,`${actual||'미확인'} · ${code}`,actual?`알비레오 [${v}] 주문입니다. ${p.gender} 모델 ${want}[${p.gender}]을 확인하세요.`:'전체 모델번호를 조회하세요.');
+   result.issues=result.issues.filter(i=>i.k!=='대·중·소');
   }
+  if(verified.has(familyCode(r.제조번호))&&familyCode(r.제조번호)!==code)issue('err','모델·제조번호',id,r.제조번호,'알비레오 두 번호의 규격이 다릅니다.');
+ }
+ // 확인된 과거 오입력은 제품 목록이 누락되어도 차단한다.
+ if(id==='JN3055RL'&&clean(p.prod)==='사나래'&&p.spec.bu&&p.spec.bu!=='1부'&&!result.issues.some(x=>x.k==='부수'))issue('err','부수',p.spec.bu,'1부 · JN3055RL','골드펜 상세에서 확인된 1부 모델입니다.');
+ issues.push(...result.issues);checks.push(...result.checks);
+}
+function affinity(p,r,u){
+ const ph=phoneKey(r.전화번호),contact=u.phones.has(ph),nm=keyOf(u.name)===keyOf(r.실고객명);
+ const sameOrder=oid(u.r)&&oid(u.r)===oid(r),sameItem=pid(u.r)&&pid(u.r)===pid(r);
+ if(!compatible(u.r,r)||!(contact||nm||sameOrder||sameItem))return -1;
+ const m=catGet(r.모델번호);
+ let s=(sameOrder?1600:0)+(sameItem?3200:0)+(contact?600:0)+(nm?150:0)+(u.site===siteName(r.고객명)?50:0);
+ if(m?.keys.includes(clean(p.prod)))s+=250;
+ if((m?.gender||genderOfModel(r.모델번호))===p.gender)s+=100;
+ if(m)for(const k in fields)if(p.spec[k]&&m.spec[k]===p.spec[k])s+=24;
+ if(p.size!==null&&p.size===rawSize(r.사이즈))s+=12;
+ if(p.material&&p.material===material(r.재질))s+=4;
+ if(p.colorRaw&&setEq(colorFromGold(r.색상).set,p.color.set))s+=2;
+ return s;
+}
+function compareEmp(emp,gold,plan=buildExpected(emp),opts={skip:$('optSkipX').checked,site:$('optSiteFilter').checked}){
+ const {units,sites,notes}=plan,out=[...notes],entries=[],rids=new Map(),targets=[];
+ for(const u of units)for(const p of u.pieces)targets.push({u,p});
+ for(const r of gold.rows){
+  const why=opts.skip&&idOf(r.단계)==='X'?'단계 X':opts.site&&sites.size&&r.고객명&&!sites.has(siteName(r.고객명))?'판매처 범위 밖':'';
+  if(why){out.push({st:'skip',cust:r.실고객명,r,note:why});continue}
+  const id=idOf(r.접수번호);
+  rids.set(id,(rids.get(id)||0)+1);
+  const q=qnum(r.수량);
+  entries.push({r,q,left:Math.min(q||1,Math.max(1,targets.length+1)),assigned:[]});
+ }
+ // 주문번호, 고객, 모델과 성별을 우선시한다. 동일 점수에 다른 주문이 걸리면 보류한다.
+ const edges=[];
+ for(const t of targets)for(const e of entries){
+  const score=affinity(t.p,e.r,t.u);
+  if(score>=0)edges.push({score,t,e});
+ }
+ edges.sort((a,b)=>b.score-a.score);
+ const seen=new Map();
+ for(const {score,t,e} of edges){
+  if(!e.left||t.e)continue;
+  t.e=e;t.score=score;e.left--;e.assigned.push(t);
+  seen.set(e,score);
+ }
+ for(const {score,t,e} of edges)if(t.e!==e&&score===seen.get(e)&&e.assigned.some(x=>x.u!==t.u)&&(!t.e||t.score===score)){
+  e.uncertain=true;if(t.e)t.e.uncertain=true;
+ }
+ const guards=new Map();
+ for(const e of entries){
+  const r=e.r,m=catGet(r.모델번호);
+  if(e.assigned.length||!m||m.dead||m.conflict||!m.name.includes('가드링'))continue;
+  const candidates=targets.filter(({u,p})=>p.guard==='yes'&&compatible(u.r,r)&&u.phones.has(phoneKey(r.전화번호))&&u.name===r.실고객명&&(!u.site||u.site===siteName(r.고객명))&&
+   clean(m.name.replace(/가드링(?:반지)?/g,''))===clean(p.prod)&&p.size===rawSize(r.사이즈)&&p.material&&p.material===material(r.재질)&&(!m.gender||m.gender===p.gender));
+  if(candidates.length!==1||e.q!==1||!r.접수번호||rids.get(idOf(r.접수번호))!==1)continue;
+  const {u,p}=candidates[0];
+  if(guards.has(u))continue;
+  guards.set(u,r);e.guard=true;
+  u.flags.push(problem('warn','별도 가드링',p.prod,line([describe(m),r.접수번호,r.사이즈,r.색상,r.기타설명]),'가드링 행 1개를 연결했습니다. 원본 색상·도금·제작 조건을 확인하세요.'));
+ }
+ for(const u of units){
+  const group=targets.filter(t=>t.u===u&&t.e),rows=group.map(t=>t.e.r);
+  const host=group.find(t=>t.p.gender==='여')||group[0];
+  const sib={raw:rows.map(r=>r.기타설명).join(' / '),guardYes:rows.some(r=>guardYesIn(r.기타설명)),guardNo:rows.some(r=>guardNoIn(r.기타설명)),guardHost:host?.p.gender+'|'+host?.e.r.접수번호};
+  sib.guardRow=guards.has(u);
+  for(const {p,e} of group){
+   const r=e.r,{issues,checks}=checkPair(p,r,u,sib);
+   const add=(...a)=>issues.push(problem(...a));
+   issues.push(...p.flags,...u.flags);
+   checkIdentity(p,r,issues,checks);
+   if(!r.접수번호||rids.get(idOf(r.접수번호))>1)add('err','접수번호','고유 번호',r.접수번호,'비어 있거나 중복된 접수번호입니다.');
+   if(!e.q||e.q!==e.assigned.length)add('err','수량',e.assigned.length+'개',r.수량||'빈칸','골드펜 수량과 대응하는 주문 수량이 다릅니다.');
+   else checks.push({k:'수량',ok:true});
+   if(e.uncertain||new Set(e.assigned.map(t=>t.u)).size>1)add('unknown','상품 연결',u.prod,r.모델번호,'주문상품번호로 구분할 수 있도록 원본을 확인하세요.');
+   if(keyOf(u.name)!==keyOf(r.실고객명))add('warn','고객명',u.name,r.실고객명,'수령자와 실고객을 확인하세요.');
+   if(!u.phones.size)add('warn','전화번호','발주서 번호 없음',r.전화번호,'동명이인과 주문번호를 확인하세요.');
+   if(u.site&&siteName(r.고객명)!==u.site)add('warn','판매처',u.site,r.고객명);
+   if(p.size!==null&&rawSize(r.사이즈)===null&&num(r.사이즈)!==null)add('unknown','호수',p.size+'호',r.사이즈,'숫자와 단위를 확인하세요.');
+   if(p.inlay&&negativeInlay(r.기타설명))add('err','안막','안쪽막음',r.기타설명);
+   if(p.spec.bu&&/부/.test(r.기타설명)&&partSpec(r.기타설명).bu&&partSpec(r.기타설명).bu!==p.spec.bu)add('warn','기타설명 부수',p.spec.bu,r.기타설명,'메인과 보조 스톤을 구분해 확인하세요.');
+   const st=['err','unknown','warn'].find(s=>issues.some(i=>i.level===s))||'ok';
+   out.push({st,cust:u.name,p,r,issues,checks,u});
+  }
+ }
+ for(const {p,u,e} of targets)if(!e)out.push({st:'miss',cust:u.name,p,u,note:'대응하는 골드펜 행이 없습니다. 호수와 주문 수량을 확인하세요.'});
+ for(const e of entries)if(!e.assigned.length&&!e.guard)out.push({st:'extra',cust:e.r.실고객명,r:e.r,note:'발주서와 연결되지 않습니다. 별도 가드링도 모델·수량·호수를 원본과 대조하세요.'});
+ const c=Object.fromEntries(Object.keys(label).map(k=>[k,0]));
+ out.forEach(x=>c[x.st]++);
+ out.sort((a,b)=>Object.keys(label).indexOf(a.st)-Object.keys(label).indexOf(b.st)||String(a.cust).localeCompare(String(b.cust),'ko'));
+ return {mode:'emp',c,out,expected:targets.length,info:`발주 ${targets.length}개 · 골드펜 ${entries.length}행 · 제외 ${c.skip}건`};
+}
 
-  // ---------- compare (gold vs gold fallback)
-  function canon(v){let s=norm(v); if(s===''||s.toLowerCase()==='nan'||s==='-') return ''; if(/^-?\d+(\.\d+)?$/.test(s)) return String(Number(s)); const m=s.match(/^(\d{4})[-./](\d{1,2})[-./](\d{1,2})$/); if(m) return m[1]+'-'+m[2].padStart(2,'0')+'-'+m[3].padStart(2,'0'); if(/^0\d{1,2}-?\d{3,4}-?\d{4}$/.test(s)) return s.replace(/-/g,''); return s;}
-  function compareGold(A,B){
-    const skipX=$('optSkipX').checked; const KEY='접수번호';
-    const cols=A.headers.filter(h=>B.headers.includes(h)&&h!=='No'&&h!==KEY);
-    const group=rows=>{const m=new Map(); rows.forEach(r=>{const k=norm(r[KEY]); if(!m.has(k)) m.set(k,[]); m.get(k).push(r);}); return m;};
-    const gA=group(A.rows), gB=group(B.rows); const out=[]; const c={ok:0,err:0,warn:0,unv:0,miss:0,extra:0,skip:0};
-    for(const [k,la] of gA){ const lb=gB.get(k)||[];
-      la.forEach((a,i)=>{ const b=lb[i];
-        if(!b){ if(skipX&&norm(a['단계']).toUpperCase()==='X'){out.push({st:'skip',cust:a['실고객명'],r:a,note:'단계 X'});c.skip++;} else {out.push({st:'miss',cust:a['실고객명'],r:a,note:'골드펜 결과에 접수번호 '+k+' 없음',key:k});c.miss++;} return; }
-        const issues=cols.filter(col=>canon(a[col])!==canon(b[col])).map(col=>({level:'err',k:col,from:a[col]||'(빈칸)',to:b[col]||'(빈칸)'}));
-        const st=issues.length?'err':'ok'; c[st]++; out.push({st,cust:a['실고객명'],r:b,issues,gold:true,key:k});
-      });
-      lb.slice(la.length).forEach(b=>{out.push({st:'extra',cust:b['실고객명'],r:b,key:k+'x'});c.extra++;});
-    }
-    for(const [k,lb] of gB) if(!gA.has(k)) lb.forEach(b=>{out.push({st:'extra',cust:b['실고객명'],r:b,note:'기준 파일에 접수번호 '+k+' 없음',key:k+'x'});c.extra++;});
-    const order={err:0,miss:1,extra:2,warn:3,unv:4,ok:5,skip:6}; out.sort((a,b)=>order[a.st]-order[b.st]);
-    return {mode:'gold',out,c,info:`골드펜 형식 두 파일 · 접수번호 기준 ${cols.length}개 컬럼 셀 비교`};
-  }
 
-  function compare(opts){
-    if(!state.A||!state.B) return;
-    let A=state.A, B=state.B;
-    if(A.kind==='gold'&&B.kind==='emp'){ [A,B]=[B,A]; }
-    try{
-      if(A.kind==='emp'&&B.kind==='gold') state.result=compareEmp(A,B);
-      else if(A.kind==='gold'&&B.kind==='gold') state.result=compareGold(A,B);
-      else throw new Error('발주서 파일 두 개가 올라왔습니다. 오른쪽에는 골드펜 주문리스트를 올려주세요.');
-      setMsg(''); state.filter=null;
-      if(opts&&opts.fresh){ state.ack=new Set(); state.reason=new Map(); state.logId=null; state.logTs=null; state.done=null; $('cardsPanel').open=false; }
-      render();
-      if(opts&&opts.log) logResult();
-    }catch(e){ setMsg(e.message||String(e)); }
-  }
 
-  // ---------- render
-  const label={ok:'일치',err:'불일치',warn:'확인',unv:'미검증',miss:'누락',extra:'추가',skip:'제외'};
-  function pieceHtml(p){
-    if(!p) return '';
-    const bits=[];
-    if(p.material) bits.push(`<b>${esc(p.material)}</b>`);
-    if(p.size!==null) bits.push(`<b>${esc(p.size)}호</b>`);
-    if(p.length) bits.push(`<b>${esc(p.length)}</b>`);
-    if(p.colorRaw) bits.push(esc(p.colorRaw));
-    if(p.inlay) bits.push('<b>안쪽막음</b>');
-    if(p.guard==='no') bits.push('<b>가드링 없음</b>'); else if(p.guard==='yes') bits.push('<b>가드링 선택</b>');
-    return `<div class="spec"><span class="g">${esc(p.gender)}</span>${bits.join('<span class="dim">·</span>')}</div><div class="spec dim" style="font-size:12px">${esc(p.prod)}</div>`;
-  }
-  function stonesHtml(stones,gender){
-    if(!stones) return '';
-    const list=[...(stones[gender]||[]),...(stones['공용']||[]),...(gender!=='공용'?(stones[gender==='남'?'여':'남']||[]).filter(s=>s.both):[])];
-    if(!list.length) return '';
-    return `<div class="spec dim" style="font-size:12px">스톤: ${list.map(s=>esc(s.raw)).join(' / ')}</div>`;
-  }
-  function rowHtml(r){
-    if(!r) return '';
-    const bits=[];
-    if(r['모델번호']){ const cm=catGet(r['모델번호']); bits.push(`<b>${esc(r['모델번호'])}</b>`+(cm?` <span class="mname">${esc(cm.name)}${cm.size?' · '+esc(cm.size):''}</span>`:'')); }
-    if(!blank(r['수량'])&&num(r['수량'])>1) bits.push(`<b>수량 ${esc(r['수량'])}</b>`);
-    if(!blank(r['제조번호'])&&norm(r['제조번호'])!==norm(r['모델번호'])) bits.push(esc(r['제조번호']));
-    if(!blank(r['재질'])) bits.push(esc(r['재질']));
-    if(!blank(r['색상'])) bits.push(esc(r['색상']));
-    if(!blank(r['사이즈'])) bits.push(`<b>${esc(r['사이즈'])}</b>`);
-    const etc=!blank(r['기타설명'])?`<div class="spec dim" style="font-size:12px">${esc(r['기타설명'])}</div>`:'';
-    return `<div class="spec"><span class="dim">${esc(r['접수번호']||'')}</span>${bits.join('<span class="dim">·</span>')}</div>${etc}`;
-  }
-  function covHtml(checks){
-    if(!checks||!checks.length) return `<span style="color:var(--ink-3)">검사할 항목이 없습니다</span>`;
-    return `<div class="cov">${checks.map(c=>`<span class="${c.ok?'':'na'}">${esc(c.k)} ${c.ok?'✓':'✗'}</span>`).join('')}</div>`;
-  }
-  // 처리 방법: 확인·미검증은 체크, 불일치·누락·추가는 고친 뒤 다시 올리는 게 원칙이고, 못 고치는 사정이면 사유를 적어야 넘어간다
-  function ackHtml(x,idx){
-    const key=x.key||('i'+idx);
-    if(x.st==='warn'||x.st==='unv') return `<label class="ackbox"><input type="checkbox" data-ack="${esc(key)}" ${state.ack.has(key)?'checked':''}> ${x.st==='unv'?'직접 확인했음':'확인했음'}</label>`;
-    if(state.ack.has(key)) return `<div class="reason done">넘김 사유: <b>${esc(state.reason.get(key)||'')}</b> <button class="btn ghost" data-unreason="${esc(key)}" type="button">취소</button></div>`;
-    return `<div class="reason">골드펜을 고치고 주문리스트를 다시 올리세요. 고칠 수 없는 사정이면 → <input type="text" data-reasonfor="${esc(key)}" placeholder="사유 (예: 고객 카톡으로 3부→1부 변경)"><button class="btn" data-reason="${esc(key)}" type="button">사유 적고 넘기기</button></div>`;
-  }
-  function issuesHtml(x,idx){
-    if(x.st==='miss') return `골드펜에 이 조각의 행이 없습니다 — 입력이 빠졌는지 확인하세요.`+ackHtml(x,idx);
-    if(x.st==='extra') return (x.note?esc(x.note)+' — ':'')+`발주서에 대응하는 조각이 없는 골드펜 행입니다.`+ackHtml(x,idx);
-    if(x.st==='skip') return `<span style="color:var(--ink-3)">${esc(x.note||'')}</span>`;
-    const cov=x.gold?'':covHtml(x.checks);
-    if(!x.issues||!x.issues.length) return cov;
-    const list=`<div class="issues">${x.issues.map(i=>{
-      const FIXL={base:'기본 안막 제품으로 등록',ignore:'무시할 메모로 등록',optIgnore:'검사 안 해도 되는 옵션으로 등록',prod:'상품 기본값으로 등록'};
-      const fix=i.fix?`<button class="fix" data-fix="${esc(i.fix.type)}" data-val="${esc(i.fix.val)}">${esc(i.fix.label||FIXL[i.fix.type]||'등록')}</button>`:'';
-      return `<div class="iss ${i.level}"><span class="k">${esc(i.k)}</span><span class="v old">${esc(i.from)}</span><span class="arrow">→</span><span class="v new">${esc(i.to)}</span>${i.note?`<span class="note">${esc(i.note)}</span>`:''}${fix}</div>`;
-    }).join('')}</div>`;
-    return cov+list+ackHtml(x,idx);
-  }
-  function render(){
-    const R=state.result; if(!R) return; const {c}=R;
-    const errs=c.err+c.miss+c.extra;
-    const pending=R.out.filter(x=>(x.st==='err'||x.st==='warn'||x.st==='unv'||x.st==='miss'||x.st==='extra')&&!state.ack.has(x.key)).length;
-    const v=$('verdict');
-    const unv=c.unv||0;
-    if(c.ok+c.err+c.warn+unv+c.miss+c.extra===0){ v.className='verdict warn'; v.innerHTML=`△ 검사할 항목이 없습니다 <small>· 두 파일에서 비교할 주문을 찾지 못했습니다. 파일이 맞는지 확인하세요.</small>`; }
-    else if(errs+c.warn+unv===0){ v.className='verdict ok'; v.innerHTML=`✓ 모두 일치합니다 <small>· ${c.ok}건 검사${c.skip?` · ${c.skip}건 제외`:''}</small>`; }
-    else if(pending===0){ v.className='verdict ok'; v.innerHTML=`✓ 지적 항목을 모두 처리했습니다 <small>· ${errs+c.warn+unv}건 처리</small>`; }
-    else { v.className='verdict '+(errs?'err':'warn');
-      v.innerHTML= errs ? `⚠ 수정이 필요한 항목 ${errs}건 <small>· 불일치 ${c.err} · 누락 ${c.miss} · 추가 ${c.extra}${c.warn?` · 확인 ${c.warn}`:''}${unv?` · 미검증 ${unv}`:''} · 남은 검토 ${pending}건</small>`
-        : `△ 값은 모두 일치, 확인할 항목 ${c.warn+unv}건 <small>${c.warn?`· 확인 ${c.warn} `:''}${unv?`· 미검증 ${unv} `:''}· 남은 검토 ${pending}건</small>`; }
-    // 짝이 맞지 않는 파일 조합 — 날짜가 다른 파일을 올리면 전부 누락·추가로만 나온다
-    if(R.mode==='emp'&&c.ok+c.err+c.warn===0&&c.miss>0&&c.extra>0){
-      v.className='verdict err';
-      v.innerHTML=`⚠ 두 파일이 서로 짝이 맞지 않는 것 같습니다 <small>· 짝지어진 건이 하나도 없습니다 (발주서 ${c.miss}건 전부 누락, 골드펜 ${c.extra}행 전부 추가). 발주서를 골드펜에 입력한 뒤 주문리스트를 다시 내려받아 올려보세요.</small>`;
-    }
-    renderFinish(); updateStepper();
-    $('nOk').textContent=c.ok;$('nUnv').textContent=c.unv||0;$('nErr').textContent=c.err;$('nWarn').textContent=c.warn;$('nMiss').textContent=c.miss;$('nExtra').textContent=c.extra;$('nSkip').textContent=c.skip;
-    $('tiles').hidden=false;$('results').hidden=false;$('btnCopy').hidden=false;$('colInfo').textContent=R.info;
-    document.querySelectorAll('.tile').forEach(t=>t.classList.toggle('active',t.dataset.st===state.filter));
-    $('filterbar').hidden=!state.filter;
-    if(state.filter) $('filterLabel').textContent=`"${label[state.filter]}" 항목만 표시 중`;
-    const showOk=$('optShowOk').checked;
-    const rows=R.out.filter(x=> state.filter ? x.st===state.filter : (showOk||(x.st!=='ok'&&x.st!=='skip')));
-    const tb=$('tbody');
-    if(!rows.length){tb.innerHTML=`<tr><td colspan="5" class="empty">${state.filter?`"${label[state.filter]}" 항목이 없습니다.`:'표시할 항목이 없습니다.'}</td></tr>`;return;}
-    let prev=null;
-    tb.innerHTML=rows.map((x,idx)=>{
-      const first=x.cust!==prev; prev=x.cust;
-      const left = x.p ? pieceHtml(x.p)+stonesHtml(x.stones,x.p.gender) : x.prod ? `<div class="spec dim">${esc(x.prod)}</div>` : x.gold ? rowHtml(x.r) : '<span style="color:var(--ink-3)">—</span>';
-      const right = x.gold ? '<span style="color:var(--ink-3)">골드펜 형식 비교</span>' : (rowHtml(x.r) || '<span style="color:var(--ink-3)">—</span>');
-      const acked=state.ack.has(x.key)?' acked':'';
-      return `<tr class="${first?'cust-first':''}${acked}"><td><span class="pill ${x.st}">${label[x.st]}</span></td><td class="who">${first?esc(x.cust||''):''}</td><td>${left}</td><td>${right}</td><td>${issuesHtml(x,idx)}</td></tr>`;
-    }).join('');
-  }
+const paths={
+ lab:'M4 4h16v16H4z M4 10h16 M10 4v16',history:'M3 11a9 9 0 1 1 2.4 7.2 M3 5v6h6 M12 7v5l3 2',
+ sliders:'M3 7h4m4 0h10M3 17h10m4 0h4 M7 5h4v4H7zM13 15h4v4h-4z',
+ help:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0 M9 9a3 3 0 1 1 5 2.2C13 12 12 12 12 14 M12 17h.01',
+ file:'M6 3h8l5 5v13H6z M14 3v6h5 M9 13h7m-7 4h4',
+ layers:'M2 7l10-5 10 5-10 5z M2 12l10 5 10-5 M2 17l10 5 10-5',
+ reset:'M5 5v5h5 M5 10a8 8 0 1 1 0 5',check:'M4 12l5 5L20 6',
+ up:'M12 15V3 M7 8l5-5 5 5 M4 14v5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5',
+ down:'M5 9l7 7 7-7',warn:'M10.1 4a2.2 2.2 0 0 1 3.8 0l8 14a2 2 0 0 1-2 3H4a2 2 0 0 1-2-3z M12 9v4m0 3h.01',
+ copy:'M9 9h11v12H9z M5 16H3V3h11v2',lock:'M5 10h14v11H5z M8 10V7a4 4 0 1 1 8 0v3 M12 14v3',
+ shield:'M12 2l8 3v6q0 7-8 11-8-4-8-11V5z M8.5 11.5l2.5 2.5 4.5-5'
+};
+const icon=(k,size=18)=>`<svg class="ico" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="${size}" height="${size}" viewBox="0 0 24 24"><path d="${paths[k]}"/></svg>`;
+function decorate(){
+ ['lab','history','sliders','help'].forEach((k,i)=>$('tabBtn-'+TABS[i]).insertAdjacentHTML('afterbegin',icon(k,16)));
+ $('btnReset').insertAdjacentHTML('afterbegin',icon('reset',16));
+ $('btnReset').insertAdjacentHTML('beforebegin','<button type="button" aria-expanded="false" class="btn" id="filesToggle" hidden></button>');
+ $('filesToggle').onclick=()=>{const on=document.body.classList.toggle('openFiles');$('filesToggle').setAttribute('aria-expanded',String(on));$('filesToggle').innerHTML=icon('file',16)+(on?'파일 접기':'파일 · 제품 목록')};
+ for(const side of ['A','B']){
+  const d=$('drop'+side);
+  d.insertAdjacentHTML('afterbegin',`<div class="docIcon"><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="currentColor" opacity=".17" d="M10 12L42 6l9 45-33 6z"/><path d="M20 9h21l12 12v34H20z" fill="var(--panel)" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M41 9v12h12" stroke="currentColor" stroke-width="1.8" fill="none"/>${side==='A'?'<path d="M28 29h17v17H28z M28 35h17M28 40h17M34 29v17" stroke="currentColor" stroke-width="1.8" fill="none"/>':'<path d="M27 30h18m-18 7h18m-18 7h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'}</svg></div><span class="upMark">${icon('up',19)}</span>`);
+ }
+ $('catLine').insertAdjacentHTML('beforebegin','<div class="catalogIcon">'+icon('layers',20)+'</div>');
+ $('btnCopy').insertAdjacentHTML('afterbegin',icon('copy',15));
+ $('cardsPanel').querySelector('summary').insertAdjacentHTML('afterbegin',icon('file',17));
+ $('heading').insertAdjacentHTML('beforebegin','<div class="eyetext">TWINKRING　 /　 GOLDPEN</div>');
+ $('retry').innerHTML=icon('up',16)+'주문리스트 다시 올리기';
+ $('openRisk').insertAdjacentHTML('afterend','<button class="btn ghost" id="refBtn">모델 기준표</button>');
+ $('refBtn').onclick=()=>{showTab('help');$('refList').parentElement.open=true;$('refList').parentElement.scrollIntoView({block:'start'})};
+}
+function summaryBanner(R,title,approved,ok){
+ const first=R.out.find(x=>['err','unknown','miss','extra'].includes(x.st))||R.out.find(x=>x.st==='warn'&&!state.approvals.has(x.key));
+ const i=first?.issues?.find(t=>t.level===first.st)||first?.issues?.[0];
+ const info=first?.p?i?.k==='대·중·소'||i?.k==='부수'
+  ?`${first.p.prod}　주문 ${i.from}　/　골드펜 ${i.to}`
+  :line([first.p.prod,i?.k,i?`${i.from||'빈칸'} → ${i.to||'빈칸'}`:first.note]):first?.note||'';
+ const brief=info.length>92?info.slice(0,91)+'…':info;
+ const next=R.mode==='gold'?'공통 열의 변경 사항을 표시합니다.':!R.expected?'제작 대상이 있는 파일을 확인하세요.':!state.tests?'도움말의 자동 점검을 확인하세요.':state.done?'완료 기록을 저장했습니다.':ok?'완료 전에 검수자 이름을 확인하세요.':'검사 결과에서 확인할 항목을 검토하세요.';
+ const count=summaryLine(R.c)+(approved?' · 예외 승인 '+approved+'건':'');
+ $('verdict').innerHTML=`<div class="symbol">${icon(ok?'shield':R.mode==='gold'?'file':'warn',24)}</div><div class="headline"><div><strong>${esc(title)}</strong><small>${esc(count)}</small></div><span>${esc(brief||next)}</span></div>`+(first?`<button class="btn jump" id="jump">항목 보기 ${icon('down',14)}</button>`:'');
+ if($('jump'))$('jump').onclick=()=>{state.filter=first.st;$('search').value='';render();$('results').scrollIntoView({block:'start'})};
+}
 
-  // 표 안의 버튼/체크박스
-  $('tbody').addEventListener('click',async e=>{
-    const fix=e.target.closest('[data-fix]');
-    if(fix){
-      const t=fix.dataset.fix, val=fix.dataset.val;
-      if(t==='prod') addProductDefault(val);
-      else { const key={base:'inlayBase',ignore:'ignore',optIgnore:'optIgnore'}[t]; VOCAB[key]=[...new Set([...(VOCAB[key]||[]),...splitList(val)])]; }
-      vocabToForm(); await vocabSave(); compare(); renderCards();
-      return;
-    }
+
+
+const state={A:null,B:null,plan:null,result:null,filter:null,approvals:new Map(),done:null,logId:null,busy:new Set(),links:new Map(),cards:new Set(),tests:true};
+const val=(id,s)=>$(id).textContent=s;
+const msg=s=>{$('msg').hidden=!s;val('msg',s)};
+const warning=s=>{val('storageWarning',s);$('storageWarning').hidden=!s};
+const diff=()=>$('diffMode').checked;
+const details=s=>`<span class="detailText">${esc(s)}</span>`;
+const line=a=>a.filter(x=>x!==null&&x!==undefined&&x!=='').join(' · ');
+const badge=(k,t=label[k])=>`<span class="pill ${k}">${esc(t)}</span>`;
+const codeButton=id=>`<button type="button" class="copyCode" data-code="${esc(id)}">${esc(id)}  복사</button>`;
+let cardTexts=[],riskLimit=40;
+function renderCat(){
+ $('catLine').innerHTML=CAT?`<strong>제품 목록 ${CAT.n.toLocaleString()}개</strong>　${esc(CAT.at)} 등록　<span class="warning">혼동 주의 ${CAT.risks.length}개</span>`+(CAT.invalid?` · 읽지 못한 행 ${CAT.invalid}개`:'')+(CAT.legacy?details('이전 목록에서 불러왔습니다. 기성사이즈 확인을 위해 최신 목록을 다시 등록하세요.'):''):`<b class="warnline">${esc(catProblem||'제품 목록이 없습니다.')}</b>　모델과 규격을 검증하려면 골드펜 제품 목록을 등록하세요.`;
+ $('openRisk').hidden=!CAT;val('uploadCat',CAT?'제품 목록 갱신':'제품 목록 올리기');
+ if(!CAT)$('riskPanel').hidden=true;
+ if(!$('riskPanel').hidden)renderRisk();
+}
+function renderRisk(){
+ const key=keyOf($('riskQuery').value);
+ const list=($('riskOnly').checked?CAT.risks:[...CAT.groups].map(([key,list])=>({key,list,why:CAT.riskMap.get(key)||''}))).filter(x=>!key||keyOf(x.key).includes(key)||x.list.some(m=>keyOf(describe(m)).includes(key)));
+ val('riskCount',list.length.toLocaleString()+'개 그룹');
+ $('riskList').innerHTML=list.slice(0,riskLimit).map(x=>`<div class="riskRow"><div><b>${esc(x.key)}</b>${details(x.why)}</div><div>${x.list.map(m=>esc(line([describe(m),m.spec.variant,m.inlay?'안막':'']))).join('<br>')}</div></div>`).join('')||details('해당하는 제품이 없습니다.');
+ $('riskMore').hidden=riskLimit>=list.length;
+}
+function renderCards(){
+ const plan=state.plan;$('links').hidden=!plan?.loose.length;
+ if(plan?.loose.length)$('links').innerHTML='<b>추가 옵션을 적용할 상품을 선택하세요</b>'+plan.loose.map(({a,targets,pick})=>`<label>${esc(line([a.수령자명,a.__row+'행',a.상품명,a.주문선택사항]))}<select data-connect="${a.__row}"><option value="">연결 대기</option>${targets.map(t=>`<option value="${t.key}" ${pick===t?'selected':''}>${esc(line([t.key+'행',t.prod,t.r.주문선택사항]))}</option>`).join('')}</select></label>`).join('');
+ $('cardsPanel').hidden=!plan;cardTexts=[];
+ if(!plan)return;
+ const cards=plan.units.map(u=>{
+  const head=line([u.name,[...u.phones].map(fmtPhone).join(' / '),u.key+'행',oid(u.r)]);
+  const text=[head,u.prod],risk=riskFor({prod:u.prod})||(clean(u.prod)==='알비레오'?'대·소':'');
+  const defaults=defaultsFor(u.prod,null);
+  let html=`<div class="top"><strong class="nm">${esc(u.name)}</strong><label class="ackbox"><input type="checkbox" data-card="${u.key}" ${state.cards.has(u.key)?'checked':''}>입력함</label></div><div class="memo">${esc(head)}</div><strong>${esc(u.prod)}</strong>`;
+  if(risk){
+   const choices=unique(family({prod:u.prod}).map(m=>specText(m.spec))).join(' / ');
+   const note=clean(u.prod)==='알비레오'?'대 3019 · 소 3019-1':fixedRisk(clean(u.prod))||line([risk,choices]);
+   html+=`<div class="alert">혼동 주의　${esc(note)}</div>`;text.push('혼동 주의 '+note);
+  }
+  const base=line([defaults.guard?'기본 쌍지':'',defaults.inlay?'기본 안막':'',defaults.single?'단지':'',...defaults.memo]);
+  if(base){html+=details(base);text.push(base)}
+  u.pieces.forEach(p=>{
+   const candidate=suggested(p);
+   const spec=line([specText(p.spec),p.size!==null?p.size+'호':'',p.length,p.material,p.colorRaw,gpColorCode(p)]);
+   const stones=[...u.stones[p.gender],...(p.gender==='공용'?[]:u.stones[p.gender==='여'?'남':'여'].filter(x=>x.both))];
+   const todo=unique([p.inlay&&p.material!=='SV925'?'안쪽막음':'',p.guard==='yes'?'쌍지':p.guard==='no'?'메인링만 · 가드링x':'',...stones.map(stoneLabel),p.material==='SV925'?(p.color.real?'도금x':p.color.plated?'도금':''):'',u.finish[p.gender]||u.finish.공용]);
+   const choice=candidate?describe(candidate):'모델 미확정 · 제품 목록과 주문 규격 확인';
+   text.push(line([p.gender,spec,choice,todo.join(', ')]));
+   html+=`<div class="ln"><span class="g">${esc(p.gender)}</span><div>${esc(spec)}<div>${candidate?codeButton(candidate.id)+' '+esc(candidate.name):details(choice)}</div><div class="todo">${todo.map(s=>`<span class="hot">${esc(s)}</span>`).join('')}</div></div></div>`;
   });
-  $('tbody').addEventListener('click',e=>{
-    const rb=e.target.closest('[data-reason]');
-    if(rb){ const k=rb.dataset.reason; const inp=[...document.querySelectorAll('[data-reasonfor]')].find(i=>i.dataset.reasonfor===k);
-      const why=(inp&&inp.value||'').trim(); if(why.length<2){ if(inp){inp.focus(); inp.placeholder='사유를 적어야 넘길 수 있습니다';} return; }
-      state.ack.add(k); state.reason.set(k,why); render(); saveAck(); return; }
-    const ub=e.target.closest('[data-unreason]');
-    if(ub){ state.ack.delete(ub.dataset.unreason); state.reason.delete(ub.dataset.unreason); render(); saveAck(); }
-  });
-  $('tbody').addEventListener('keydown',e=>{ if(e.key==='Enter'&&e.target.matches('[data-reasonfor]')){ e.preventDefault(); const b=[...document.querySelectorAll('[data-reason]')].find(x=>x.dataset.reason===e.target.dataset.reasonfor); if(b) b.click(); } });
-  $('tbody').addEventListener('change',e=>{
-    const ack=e.target.closest('[data-ack]');
-    if(ack){ const k=ack.dataset.ack; if(ack.checked) state.ack.add(k); else state.ack.delete(k); render(); saveAck(); }
-  });
+  const more=[...u.stones.공용.map(s=>'공용 스톤 '+s.raw),...u.msg,...u.flags.map(i=>i.k+' '+i.from),...u.pieces.flatMap(p=>p.flags.map(i=>i.k+' '+i.to))];
+  if(more.length){html+=`<div class="alert">${esc(line(more))}</div>`;text.push(...more)}
+  cardTexts.push(text.join('\n'));
+  return `<div class="card ${state.cards.has(u.key)?'doneCard':''}">${html}<details><summary>발주서 원문</summary>${[u.r,...u.extras].map(r=>details(`${r.__row}행　${r.상품명}　${r.주문선택사항}`)).join('')}</details></div>`;
+ });
+ val('cardsCount',`상품 ${cards.length}건 · 입력함 ${state.cards.size}건`);
+ $('cardList').innerHTML=plan.notes.map(n=>`<div class="card">${badge(n.st)}${esc(n.prod)}${details(n.note)}</div>`).join('')+cards.join('');
+}
+function counts(R=state.result,ap=state.approvals){
+ const c=R.c,hard=c.err+c.miss+c.extra+(c.unknown||0),pending=c.warn-ap.size;
+ return {hard,pending,ready:R.mode==='emp'&&R.expected>0&&hard===0&&pending===0&&c.ok+c.warn===R.expected};
+}
+function canFinish(){return !!state.result&&!state.busy.size&&state.tests&&counts().ready}
+function steps(){
+ const current=!state.A?1:!state.B?(state.cards.size&&state.cards.size===state.plan?.units.length?3:2):!state.result?3:canFinish()?5:4;
+ $('stepper').hidden=diff();
+ document.querySelectorAll('.step').forEach((s,i)=>{s.classList.toggle('done',i+1<current||!!state.done);s.classList.toggle('now',i+1===current&&!state.done);s.querySelector('.no').textContent=i+1<current||state.done?'✓':i+1});
+}
+function issueView(x){
+ const receipt=state.approvals.get(x.key);
+ let html=x.note?esc(x.note):'';
+ const issues=x.issues||[];
+ html+=issues.map(i=>`<div class="issue ${i.level}"><b>${esc(i.k)}</b> <span>${esc(i.from||'빈칸')}</span><span>→</span><span class="actual">${esc(i.to||'빈칸')}</span>${i.note?`<small>${esc(i.note)}</small>`:''}</div>`).join('');
+ if(x.p&&issues.some(i=>['모델','부수','대·중·소','타입','폭','성별','모델번호'].includes(i.k))){
+  const m=suggested(x.p);if(m&&m.id!==idOf(x.r?.모델번호))html+=`<div>주문 후보 ${codeButton(m.id)} ${esc(m.name)}</div>`;
+ }
+ if(x.st==='warn'&&!diff())html+=receipt?`<div>${badge('warn','예외 승인')} ${esc(receipt.by+' · '+receipt.reason)} <button class="btn ghost" data-undo="${x.key}">승인 취소</button></div>`:`<form class="approval" data-key="${x.key}"><input aria-label="승인자" name="who" maxlength="40" placeholder="승인자" required><input aria-label="승인 사유" name="why" maxlength="300" placeholder="CS 변경 내역 · 확인 근거" required><button class="btn">근거 기록 후 승인</button></form>`;
+ if(x.checks?.length)html+=`<details ${x.st==='ok'?'open':''}><summary>대조 항목 보기</summary><div class="cov">${unique(x.checks.filter(t=>t.ok&&!issues.some(i=>i.k===t.k)).map(t=>t.k)).map(k=>`<span>${esc(k)} ✓</span>`).join('')}</div></details>`;
+ return html;
+}
+function goldText(r){
+ if(!r)return '—';
+ const m=catGet(r.모델번호)||referenceInfo(idOf(r.모델번호));
+ return `<b>${esc(r.모델번호||'모델번호 없음')}</b><div>${esc(m?line([m.name,m.std]):'')}</div>${details(line([r.재질,r.색상,r.사이즈,r.수량+'개']))}${details(r.기타설명||'')}${details(line([r.접수번호,r.__row+'행']))}`;
+}
+function rowView(x){
+ const p=x.p,r=x.r;
+ const left=p?`<b>${esc(line([p.gender,p.size!==null?p.size+'호':'',specText(p.spec),p.length]))}</b><div>${esc(p.prod)}</div>${details(line([p.material,p.colorRaw,p.qty===1?'1개':p.seq+'/'+p.qty+'개',p.row.__row+'행']))}<details><summary>주문 원문</summary>${[p.row,...x.u.extras].map(v=>details(v.상품명+' '+v.주문선택사항)).join('')}</details>`:esc(x.prod||(diff()?'기준 파일':'—'));
+ return `<tr data-status="${x.st}"><td>${badge(x.st,state.approvals.has(x.key)?'예외 승인':label[x.st])}</td><td class="who">${esc(x.cust||'미상')}</td><td data-caption="플레이오토">${left}</td><td data-caption="골드펜">${goldText(r)}</td><td>${issueView(x)}</td></tr>`;
+}
+function render(){
+ steps();const R=state.result;if(!R)return;
+ const {c,out}=R,{hard,pending,ready}=counts(),diffOnly=R.mode==='gold',ok=canFinish();
+ const v=$('verdict'),approved=state.approvals.size;
+ v.className='verdict '+(diffOnly?'idle':hard||!state.tests?'err':pending||approved||!ready?'warn':'ok');
+ const title=diffOnly?'골드펜 변경 비교 · 제작 승인 불가':!state.tests?'자동 점검 실패 · 완료 차단':hard?'제작 보류':!R.expected?'검사할 제작 상품이 없습니다':pending?'직접 확인이 필요합니다':state.done?'검수 완료':approved?'예외 승인 포함 · 검토 완료':'필수 항목 일치';
+ summaryBanner(R,title,approved,ok);
+ document.body.classList.add('compared');$('filesToggle').hidden=false;
+ for(const k of ['tiles','results','btnCopy','finishBar'])$(k).hidden=false;
+ $('finishBar').hidden=diffOnly;
+ $('tiles').innerHTML=Object.keys(label).map(k=>`<button class="tile ${k} ${state.filter===k?'active':''}" data-st="${k}" aria-pressed="${state.filter===k}"><span class="t">${label[k]}</span><span class="n">${c[k]||0}</span></button>`).join('');
+ const q=keyOf($('search').value);
+ const rows=out.filter(x=>state.filter?x.st===state.filter:$('optShowOk').checked||q||!['ok','skip'].includes(x.st)||!hard&&!pending).filter(x=>!q||keyOf(line([x.cust,x.prod,x.p?.prod,x.r?.모델번호,x.r?.접수번호,catGet(x.r?.모델번호)?.name])).includes(q));
+ $('filterbar').hidden=!state.filter;val('filterLabel',label[state.filter]||'');
+ val('colInfo',R.info+' · 표시 '+rows.length+'건');
+ $('tbody').innerHTML=rows.map(rowView).join('')||'<tr><td colspan="5" class="empty">표시할 항목이 없습니다. 검색어나 필터를 확인하세요.</td></tr>';
+ $('btnFinish').disabled=!ok;
+ $('finishBar').classList.toggle('done',!!state.done);
+ val('btnFinish',state.done?'완료 취소':ok?'검수 완료':'완료 잠김');
+ $('btnFinish').insertAdjacentHTML('afterbegin',icon(ok?'check':'lock',15));
+ val('finishNote',state.done?`검수 완료 · ${state.done.by} · ${fmtWhen(state.done.at)}`:!state.tests?'자동 점검 실패 · 도움말을 확인하세요.':!R.expected?'발주서의 제작 상품을 확인하세요.':hard?`수정·미검증 ${hard}건 · 확인 대기 ${pending}건` :pending?`확인 근거가 필요한 항목 ${pending}건`:approved?'예외 승인 '+approved+'건 포함 · 검수자를 기록하세요.':'모든 필수 항목을 대조했습니다.');
+}
 
-  function summaryLine(c){ return `일치 ${c.ok} / 불일치 ${c.err} / 확인 ${c.warn} / 미검증 ${c.unv||0} / 누락 ${c.miss} / 추가 ${c.extra} / 제외 ${c.skip}`; }
-  function issueLines(R){
-    const lines=[];
-    R.out.filter(x=>x.st!=='ok'&&x.st!=='skip').forEach(x=>{
-      const who=x.cust||''; const g=x.p?`(${x.p.gender}${x.p.size!==null?' '+x.p.size+'호':''})`:''; const rid=x.r?` ${x.r['접수번호']||''} ${x.r['모델번호']||''}`:'';
-      const ack=state.ack.has(x.key)?(state.reason.has(x.key)?` [넘김: ${state.reason.get(x.key)}]`:' [확인함]'):'';
-      if(x.st==='miss') lines.push(`[누락] ${who} ${g} ${x.p?.prod||''} — 골드펜에 없음${ack}`);
-      else if(x.st==='extra') lines.push(`[추가] ${who}${rid} — 발주서에 없음${ack}`);
-      else lines.push(`[${label[x.st]}] ${who} ${g}${rid}: `+x.issues.map(i=>`${i.k} "${i.from}"→"${i.to}"`).join(', ')+ack);
-    });
-    return lines;
-  }
-  function copyText(){
-    const R=state.result; if(!R) return;
-    const lines=[`골드펜 입력 검수 — ${summaryLine(R.c)}`+(state.done?` — 검수 완료 ${state.done.by} ${fmtWhen(state.done.at)}`:' — 검수 미완료'),...issueLines(R)];
-    navigator.clipboard.writeText(lines.join('\n')).then(()=>{const b=$('btnCopy');b.textContent='복사됨';setTimeout(()=>b.textContent='결과 텍스트 복사',1500);}).catch(()=>{});
-  }
 
-  // ---------- comparison log
-  const LOG_KEY='gp-check-log'; const LOG_MAX=200;
-  let dbRef=null, dbTried=false, logEntries=[], logOpen=null;
-  async function getDb(){
-    if(dbTried) return dbRef; dbTried=true;
-    try{ if(window.claude&&typeof window.claude.use==='function') dbRef=await window.claude.use('db'); }catch(e){ dbRef=null; }
-    return dbRef;
-  }
-  function localLogRead(){ try{ return JSON.parse(localStorage.getItem(LOG_KEY)||'[]'); }catch(e){ return []; } }
-  function localLogWrite(list){ try{ localStorage.setItem(LOG_KEY,JSON.stringify(list.slice(0,LOG_MAX))); }catch(e){} }
-  const fmtWhen=iso=>{const d=new Date(iso); if(isNaN(d)) return iso; const p=n=>String(n).padStart(2,'0'); return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`;};
-  async function initLog(){
-    const db=await getDb();
-    if(db){
-      $('logWhere').textContent='어느 PC에서 열어도 같은 기록이 보입니다';
-      $('vocabWhere').textContent='용어 설정도 모든 PC에서 공유됩니다';
-      try{
-        const snap=await db.doc('config/vocab').get();
-        if(snap.exists&&snap.data()&&snap.data().v){ VOCAB=Object.assign(JSON.parse(JSON.stringify(VOCAB_DEFAULT)),snap.data().v); normalizeVocab(); vocabToForm(); vocabSaveLocal(); if(state.result) compare(); renderCards(); }
-      }catch(e){}
-      try{
-        db.collection('logs').orderBy('ts','desc').limit(LOG_MAX).onSnapshot(snap=>{
-          logEntries=snap.docs.map(d=>({id:d.id,...d.data()})); renderLog();
-        },err=>{ $('logWhere').textContent='공유 기록을 불러오지 못해 이 브라우저 기록만 표시합니다'; dbRef=null; logEntries=localLogRead(); renderLog(); });
-      }catch(e){ dbRef=null; logEntries=localLogRead(); renderLog(); }
-    }else{
-      $('logWhere').textContent='이 PC의 브라우저에만 저장됩니다';
-      $('vocabWhere').textContent='용어 설정은 이 PC의 브라우저에 저장됩니다';
-      logEntries=localLogRead(); renderLog();
-    }
-  }
-  function logPayload(){
-    const R=state.result;
-    return {ts:state.logTs||new Date().toISOString(),fileA:state.fileA,fileB:state.fileB,mode:R.mode,c:R.c,info:R.info,
-      acked:state.ack.size,done:!!state.done,doneAt:state.done?state.done.at:null,doneBy:state.done?state.done.by:null,
-      lines:issueLines(R).slice(0,300)};
-  }
-  async function logResult(){
-    const R=state.result; if(!R) return;
-    const lines=issueLines(R);
-    const sig=[state.fileA,state.fileB,summaryLine(R.c),lines.join('\n')].join('|');
-    if(sig===state.loggedSig) return; state.loggedSig=sig;
-    state.logTs=new Date().toISOString();
-    const entry=logPayload();
-    const db=await getDb();
-    if(db&&dbRef){
-      const id=entry.ts.replace(/[^0-9]/g,'').slice(0,17)+'-'+Math.random().toString(36).slice(2,7);
-      state.logId=id;
-      try{ await db.collection('logs').doc(id).set(entry); return; }catch(e){}
-    }
-    state.logId='l'+Date.now();
-    logEntries=[{id:state.logId,...entry},...localLogRead()].slice(0,LOG_MAX); localLogWrite(logEntries); renderLog();
-  }
-  let ackTimer=null;
-  function saveAck(){
-    if(!state.logId||!state.result) return;
-    clearTimeout(ackTimer);
-    ackTimer=setTimeout(async()=>{
-      const entry=logPayload();
-      const db=await getDb();
-      if(db&&dbRef&&!String(state.logId).startsWith('l')){ try{ await db.collection('logs').doc(state.logId).set(entry); return; }catch(e){} }
-      logEntries=logEntries.map(e=>e.id===state.logId?{id:e.id,...entry}:e); localLogWrite(logEntries); renderLog();
-    },600);
-  }
-  async function deleteLog(id){
-    const db=await getDb();
-    if(db&&dbRef){ try{ await db.collection('logs').doc(id).delete(); return; }catch(e){} }
-    logEntries=logEntries.filter(e=>e.id!==id); localLogWrite(logEntries); renderLog();
-  }
-  let armed=null, armTimer=null;
-  function arm(key,btn,txt){ if(armed===key) return true; armed=key; const orig=btn.textContent; btn.textContent=txt; clearTimeout(armTimer); armTimer=setTimeout(()=>{armed=null;btn.textContent=orig;},2500); return false; }
-  async function clearLog(){
-    const db=await getDb();
-    if(db&&dbRef){ for(const e of logEntries){ try{ await db.collection('logs').doc(e.id).delete(); }catch(x){} } return; }
-    logEntries=[]; localLogWrite([]); renderLog();
-  }
-  function renderLog(){
-    const ul=$('logList'); $('btnClearLog').hidden=!logEntries.length;
-    { const today=fmtWhen(new Date().toISOString()).slice(0,10); const und=logEntries.filter(e=>fmtWhen(e.ts).slice(0,10)===today&&!e.done).length;
-      $('logToday').textContent= und?`오늘 검수 미완료 ${und}건`:''; $('logBadge').hidden=!und; $('logBadge').textContent=und; }
-    if(!logEntries.length){ ul.innerHTML=`<li class="empty">아직 비교 기록이 없습니다. 비교를 실행하면 자동으로 남습니다.</li>`; return; }
-    ul.innerHTML=logEntries.map(e=>{
-      const c=e.c||{}; const bad=(c.err||0)+(c.miss||0)+(c.extra||0);
-      const pills=[bad?`<span class="pill err">수정 ${bad}</span>`:'',c.warn?`<span class="pill warn">확인 ${c.warn}</span>`:'',
-        e.acked?`<span class="pill skip">확인함 ${e.acked}</span>`:'',
-        `<span class="pill ok">일치 ${c.ok||0}</span>`,
-        e.done?`<span class="pill ok">✓ 검수 완료${e.doneBy?' · '+esc(e.doneBy):''}</span>`:`<span class="pill warn">미완료</span>`].join('');
-      const open=logOpen===e.id;
-      const detail=open?`<div class="detail">${e.done?esc('검수 완료: '+(e.doneBy||'')+' · '+fmtWhen(e.doneAt||e.ts))+'\n':'검수 미완료\n'}${esc(summaryLine(c))}${e.info?'\n'+esc(e.info):''}${(e.lines&&e.lines.length)?'\n\n'+e.lines.map(esc).join('\n'):'\n\n지적사항 없음 — 모두 일치'}</div>`:'';
-      return `<li><div class="row" data-id="${esc(e.id)}"><span class="when">${esc(fmtWhen(e.ts))}</span><span class="files">${esc(e.fileA||'')} ↔ ${esc(e.fileB||'')}</span><span class="sum">${pills}</span><button class="del" data-del="${esc(e.id)}" title="이 기록 삭제">삭제</button></div>${detail}</li>`;
-    }).join('');
-  }
-  $('logList').addEventListener('click',e=>{
-    const del=e.target.closest('[data-del]'); if(del){ e.stopPropagation(); if(arm('del:'+del.dataset.del,del,'다시 누르면 삭제')){armed=null;deleteLog(del.dataset.del);} return; }
-    const row=e.target.closest('.row'); if(row){ logOpen= logOpen===row.dataset.id?null:row.dataset.id; renderLog(); }
-  });
-  $('btnClearLog').addEventListener('click',()=>{ const b=$('btnClearLog'); if(arm('clear',b,'다시 누르면 전체 삭제')){armed=null;b.textContent='기록 전체 삭제';clearLog();} });
-  setTimeout(initLog,300);
 
-  // ---------- 입력 카드: 발주서를 고객별 한 장으로 — 입력하기 전에 보고 넣는 용도
-  const cardDone=new Set();
-  function empData(){ return state.A&&state.A.kind==='emp'?state.A:(state.B&&state.B.kind==='emp'?state.B:null); }
-  function cardStoreKey(){ const e=empData(); return 'gp-cards-'+(e===state.A?state.fileA:state.fileB); }
-  function stoneLabel(s){
-    const t=s.raw+' '+(s.prod||'');
-    const car=(s.raw.match(/(\d)\s*부/)||[])[1], sv=/SV/i.test(s.raw), lab=(s.raw.match(LABS)||[])[0];
-    let out=car?car+'부 ':(sv?'SV':'');
-    out+= s.type==='천연'?'천연':(s.type==='랩'?'랩':'다이아');
-    if(s.type==='천연'&&lab) out+='('+lab+')';
-    if(/프린세스|프린/.test(t)) out+='(프린)';
-    return out.trim();
-  }
-  // 입력 카드에 보여줄 골드펜 색상 코드
-  function gpColorCode(p){
-    if(!p.colorRaw||p.color.none) return '';
-    if(p.color.real) return '(비움) + 기타설명 도금x';
-    const s=[...p.color.set]; if(!s.length) return '';
-    if(s.length===1) return ({W:'WG',Y:'YG',P:'PG'})[s[0]]||s[0];
-    return s.join('/');
-  }
-  // 상품명으로 제품 목록에서 찾은 모델(일반/안쪽막음 변형을 주문에 맞춰 거름)
-  function modelCandidates(prod,p0){
-    const ids=catModelsFor(prod); if(!ids) return null;
-    let list=[...ids].map(catGet).filter(m=>m&&!m.dead);
-    const silver=p0.material==='SV925';
-    if(!silver){ const pick=list.filter(m=>!catCounterpart(m)||m.inlay===!!p0.inlay); if(pick.length) list=pick; }
-    // 주문 규격(부수·폭·타입)에 맞는 모델만 — 사나래 [3부] 주문이면 1부 모델은 빼고 보여준다
-    const os=orderSpec(p0);
-    ['bu','mm','ty'].forEach(d=>{ if(!os[d].size) return; const pick=list.filter(m=>!m.spec[d].size||[...os[d]].some(v=>m.spec[d].has(v))); if(pick.length) list=pick; });
-    if(!list.length) return null;
-    const fam=familySpecs(ids);
-    const risk=[]; if(fam.bu.size>1) risk.push(fmtSet(fam.bu)); if(fam.ty.size>1) risk.push(fmtSet(fam.ty));
-    const shown=list.slice(0,6);
-    return {html:shown.map(m=>`<button class="mcopy" type="button" data-copy="${esc(m.id)}" title="눌러서 모델번호 복사">${esc(m.id)}</button> <span>${esc(m.name)}${m.size?' · '+esc(m.size):''}</span>`).join('<br>')+(list.length>6?`<br>외 ${list.length-6}개`:''),
-      text:shown.map(m=>m.id+' '+m.name).join(' · '), risk:risk.length?`주의! 이 상품은 ${risk.join(' / ')} 모델이 따로 있습니다 — 주문 규격과 같은 모델인지 꼭 보세요`:''};
-  }
-  function cardFor(cu,emp){
-    const msgs=[...cu.msg];
-    const byProd=new Map(); cu.pieces.forEach(p=>{ if(!byProd.has(p.prod)) byProd.set(p.prod,[]); byProd.get(p.prod).push(p); });
-    const phone=[...cu.phones].map(fmtPhone).join(' / ');
-    const parts=[], texts=[cu.name+(phone?' · '+phone:'')];
-    if(phone) parts.push(`<div class="memo">☎ ${esc(phone)} · 골드펜 전화번호 칸에 붙여넣기</div>`);
-    byProd.forEach((ps,prod)=>{
-      const p0=ps[0], d=defaultsFor(prod,null), silver=p0.material==='SV925';
-      const flags=[]; if(d.guard) flags.push('기본 쌍지'); if(d.single) flags.push('단지'); if(d.inlay) flags.push('기본 안막'); flags.push(...d.memo);
-      const lines=[], tlines=[];
-      const guardHost=ps.find(p=>p.gender==='여')||ps[0];
-      ps.forEach(p=>{
-        const todo=[];
-        if(p.inlay&&!silver&&!d.inlay) todo.push({t:'안쪽막음',note:'제조번호가 기본안막인 제품이면 생략해도 됩니다'});
-        if(p===guardHost){
-          if(p.guard==='no'&&!d.single) todo.push({t:'메인링만·가드링x',hot:true});
-          else if(p.guard==='yes') todo.push({t:'쌍지',hot:true});
-        }
-        const own=[...(cu.stones[p.gender]||[]),...(p.gender!=='공용'?(cu.stones[p.gender==='남'?'여':'남']||[]).filter(s=>s.both):[])];
-        own.forEach(s=>todo.push({t:stoneLabel(s),hot:s.type==='천연'}));
-        if(silver){ if(p.color.real) todo.push({t:'도금x 리얼실버'}); else if(p.color.plated) todo.push({t:'도금'}); }
-        const fin=cu.finish[p.gender]||cu.finish['공용']; if(fin) todo.push({t:fin});
-        const code=gpColorCode(p);
-        const spec=[p.size!==null?p.size+'호':'',p.length||'',p.colorRaw,code?'→ 색상 '+code:''].filter(Boolean).join(' · ');
-        lines.push(`<div class="ln"><span class="g">${esc(p.gender)}</span><div>${esc(spec)}${todo.length?`<div class="todo">${todo.map(x=>`<span class="${x.hot?'hot':''}"${x.note?` title="${esc(x.note)}"`:''}>${esc(x.t)}${x.note?' *':''}</span>`).join('')}</div>`:''}</div></div>`);
-        tlines.push(`  ${p.gender} ${spec}${todo.length?' | 기타설명: '+todo.map(x=>x.t).join(', '):''}`);
-      });
-      const shared=cu.stones['공용']||[];
-      if(shared.length){
-        lines.push(`<div class="ln"><span class="g">공용</span><div><div class="todo">${shared.map(s=>`<span class="${s.type==='천연'?'hot':''}">${esc(stoneLabel(s))}</span>`).join('')}</div><span class="memo">성별 없는 스톤 옵션 — 해당 반지 한 곳에 적으면 됩니다</span></div></div>`);
-        tlines.push('  공용 스톤: '+shared.map(stoneLabel).join(', '));
-      }
-      if(!p0.guard&&d.guard) lines.push(`<div class="memo">기본 쌍지 상품 — 가드링 옵션이 없으니 쌍지 그대로</div>`);
-      if(p0.inlay&&!silver&&!d.inlay) lines.push(`<div class="memo">* 안쪽막음: 제조번호가 기본안막인 제품이면 생략해도 됩니다</div>`);
-      const cand=modelCandidates(prod,p0);
-      if(cand){ lines.unshift(`<div class="memo">모델 후보(제품 목록, 주문 규격에 맞는 것만):<br>${cand.html}</div>`); if(cand.risk) lines.unshift(`<div class="risk">⚠ ${esc(cand.risk)}</div>`); tlines.unshift('  모델 후보: '+cand.text+(cand.risk?' / '+cand.risk:'')); }
-      parts.push(`<div class="phead"><span class="prod">${esc(prod)}</span>${p0.material?' · '+esc(p0.material):''}${flags.length?` <span class="memo">(${esc(flags.join(', '))})</span>`:''}</div>${lines.join('')}`);
-      texts.push(`- ${prod}${p0.material?' · '+p0.material:''}${flags.length?' ('+flags.join(', ')+')':''}`,...tlines);
-    });
-    cu.items.filter(i=>i.skip).forEach(i=>{ parts.push(`<div class="memo">비교 제외: ${esc(i.prod)} (${esc(i.reason)})</div>`); texts.push(`- (비교 제외) ${i.prod}`); });
-    if(cu.unknownOpts.length){ const u=cu.unknownOpts.map(o=>o.k+' : '+o.v).join(' / '); parts.push(`<div class="alert">⚠ 검수기가 검사하지 않는 옵션: ${esc(u)} — 직접 확인하세요</div>`); texts.push('  ⚠ 미검사 옵션: '+u); }
-    if(msgs.length){ parts.push(`<div class="memo">배송메세지: ${esc(msgs.join(' / '))}</div>`); texts.push('  배송메세지: '+msgs.join(' / ')); }
-    return {name:cu.name,html:parts.join(''),text:texts.join('\n')};
-  }
-  let cardTexts=[];
-  function renderCards(){
-    const emp=empData(), panel=$('cardsPanel');
-    if(!emp){ panel.hidden=true; lastCardCount=0; updateStepper(); return; }
-    const {cust}=buildExpected(emp);
-    cardDone.clear(); try{ JSON.parse(localStorage.getItem(cardStoreKey())||'[]').forEach(x=>cardDone.add(x)); }catch(e){}
-    const cards=[...cust.values()].filter(cu=>cu.pieces.length||cu.unknownOpts.length).map(cu=>cardFor(cu,emp));   // 측정기만 산 고객은 카드 없음
-    cardTexts=cards.map(c=>c.text);
-    lastCardCount=cards.length;
-    $('cardsCount').textContent=`${cards.length}명 · 입력함 ${cards.filter(c=>cardDone.has(c.name)).length}명`;
-    $('cardList').innerHTML=cards.map(c=>`<div class="card${cardDone.has(c.name)?' doneCard':''}"><div class="top"><span class="nm">${esc(c.name)}</span><label class="ackbox" style="margin:0"><input type="checkbox" data-card="${esc(c.name)}" ${cardDone.has(c.name)?'checked':''}> 입력함</label></div>${c.html}</div>`).join('');
-    panel.hidden=false; updateStepper();
-  }
-  $('cardList').addEventListener('click',e=>{
-    const b=e.target.closest('[data-copy]'); if(!b) return;
-    navigator.clipboard.writeText(b.dataset.copy).then(()=>{ const t=b.textContent; b.textContent='복사됨'; setTimeout(()=>b.textContent=t,1200); }).catch(()=>{});
-  });
-  $('cardList').addEventListener('change',e=>{
-    const cb=e.target.closest('[data-card]'); if(!cb) return;
-    if(cb.checked) cardDone.add(cb.dataset.card); else cardDone.delete(cb.dataset.card);
-    try{ localStorage.setItem(cardStoreKey(),JSON.stringify([...cardDone])); }catch(x){}
-    renderCards();
-  });
-  $('btnCopyCards').addEventListener('click',()=>{ navigator.clipboard.writeText(cardTexts.join('\n\n')).then(()=>{const b=$('btnCopyCards');b.textContent='복사됨';setTimeout(()=>b.textContent='카드 전체 복사',1500);}).catch(()=>{}); });
 
-  // ---------- 검수 완료: 남은 검토가 0건일 때만 완료할 수 있고, 이름·시각이 기록에 남는다
-  try{ $('optReviewer').value=localStorage.getItem('gp-reviewer')||''; }catch(e){}
-  $('optReviewer').addEventListener('input',()=>{ try{ localStorage.setItem('gp-reviewer',$('optReviewer').value.trim()); }catch(e){} });
-  function pendingCount(){ const R=state.result; if(!R) return 0; return R.out.filter(x=>(x.st==='err'||x.st==='warn'||x.st==='unv'||x.st==='miss'||x.st==='extra')&&!state.ack.has(x.key)).length; }
-  function renderFinish(){
-    const bar=$('finishBar'), btn=$('btnFinish'), note=$('finishNote');
-    if(!state.result){ bar.hidden=true; return; }
-    bar.hidden=false;
-    const pend=pendingCount();
-    if(pend>0&&state.done) state.done=null;   // 확인을 풀면 완료도 풀린다
-    bar.classList.toggle('done',!!state.done);
-    if(state.done){ note.innerHTML=`✓ <b>검수 완료</b> — ${esc(state.done.by)} · ${esc(fmtWhen(state.done.at))}. 이제 골드펜 단계를 넘겨도 됩니다.`; btn.textContent='완료 취소'; btn.disabled=false; btn.classList.remove('primary'); }
-    else if(pend>0){ note.textContent=`남은 검토 ${pend}건을 모두 확인해야 검수를 완료할 수 있습니다. 완료 전에는 골드펜 단계를 넘기지 마세요.`; btn.textContent='검수 완료'; btn.disabled=true; btn.classList.add('primary'); }
-    else { note.textContent='모든 항목을 확인했습니다. 검수 완료를 눌러 마무리하세요 — 기록에 이름과 시각이 남습니다.'; btn.textContent='검수 완료'; btn.disabled=false; btn.classList.add('primary'); }
+const LOG_KEY='gp-check-log',summaryLine=c=>Object.entries(label).map(([k,t])=>c[k]?`${t} ${c[k]}건`:'').filter(Boolean).join(' · ')||'0건';
+let armed=null,armTimer=null,logOpen='',generation={A:0,B:0,C:0};
+function issuesText(){
+ const R=state.result;
+ return R.out.filter(x=>x.st!=='ok').map(x=>{
+  const receipt=state.approvals.get(x.key);
+  return line([label[x.st],x.cust,x.p?.prod||x.prod,x.p?.gender,x.r?.접수번호,x.r?.모델번호,x.note,...(x.issues||[]).map(i=>`${i.k} ${i.from} → ${i.to}`),receipt&&`승인 ${receipt.by} ${fmtWhen(receipt.at)} ${receipt.reason}`]);
+ });
+}
+function renderLog(){
+ const logs=localLogRead(),today=fmtWhen(new Date().toISOString()).slice(0,10),count=logs.filter(e=>fmtWhen(e.ts).slice(0,10)===today&&!e.done&&e.mode!=='gold'&&!e.replaced).length;
+ val('logToday',count?`오늘 미완료 ${count}건`:'');val('logBadge',count);$('logBadge').hidden=!count;
+ $('btnClearLog').hidden=!logs.length;
+ $('logList').innerHTML=logs.map((e,j)=>`<li><div class="row" data-log="${j}"><span class="when">${esc(fmtWhen(e.ts))}</span><span class="files">${esc(e.fileA+' ↔ '+e.fileB)}</span><span class="sum">${badge(e.done?'ok':'skip',e.done?'완료 · '+(e.doneBy||''):e.replaced?'재검사 전':e.mode==='gold'?'파일 비교':'미완료')}${esc(summaryLine(e.c||{}))}</span><button class="del" data-del="${j}">삭제</button></div>${logOpen===e.id?`<div class="detail">${esc([e.info,e.doneAt?fmtWhen(e.doneAt):'',...(e.lines||[])].filter(Boolean).join('\n'))}</div>`:''}</li>`).join('')||'<li class="empty">비교 기록이 없습니다.</li>';
+}
+function storeLog(){
+ const R=state.result;if(!R)return true;
+ const now=new Date().toISOString(),logs=localLogRead();
+ if(!state.logId){state.logId=now+Math.random();state.logTs=now}
+ const info=line(['v5.0.1',R.info,'발주 '+state.A.hash,'결과 '+state.B.hash,'제품 '+(CAT?.hash||'없음'),'규칙 '+checksum(JSON.stringify([VOCAB,$('optSkipX').checked,$('optSiteFilter').checked]))]);
+ const entry={id:state.logId,ts:state.logTs,mode:R.mode,fileA:state.A.filename,fileB:state.B.filename,c:R.c,info,base:state.A.hash,done:!!state.done,doneBy:state.done?.by,doneAt:state.done?.at,lines:[...Array.from(state.links,([a,b])=>`추가 옵션 ${a}행 → ${b}행`),...issuesText()]};
+ const rest=logs.filter(e=>e.id!==entry.id);
+ rest.filter(e=>!e.done&&e.base===entry.base&&e.mode===entry.mode).forEach(e=>e.replaced=true);
+ const saved=writeLocal(LOG_KEY,[entry,...rest].slice(0,200));
+ if(!saved)warning('검수 기록을 저장하지 못했습니다. 브라우저 저장 공간을 확인하세요.');
+ renderLog();return saved;
+}
+function invalidate(){
+ document.body.classList.remove('compared','openFiles');$('filesToggle').hidden=true;$('filesToggle').setAttribute('aria-expanded','false');$('filesToggle').innerHTML=icon('file',16)+'파일 · 제품 목록';
+ state.result=null;state.done=null;state.filter=null;state.approvals.clear();state.logId=null;
+ $('search').value='';$('btnFinish').disabled=true;
+ for(const k of ['tiles','results','btnCopy','finishBar'])$(k).hidden=true;
+ $('tbody').innerHTML='';$('verdict').className='verdict idle';val('verdict','파일과 제품 정보를 확인하세요.');steps();
+}
+function verify(data,side,mode){
+ if(data.kind!==(side==='A'&&!mode?'emp':'gold'))throw Error(side==='A'&&!mode?'왼쪽에는 플레이오토 발주서를 올리세요. 두 골드펜 파일 비교는 설정에서 켤 수 있습니다.':'골드펜 주문리스트를 올리세요.');
+}
+function recalc(){
+ invalidate();if(state.busy.size)return;
+ try{
+  state.plan=state.A?.kind==='emp'?buildExpected(state.A,state.links):null;
+  renderCards();steps();
+  if(!state.A||!state.B){
+   val('verdict',diff()?'골드펜 주문리스트 두 개를 올리세요.':!state.A?'발주서를 올리면 상품별 입력 카드가 만들어집니다.':'입력 카드를 확인한 뒤 골드펜 주문리스트를 올리세요.');
+   $('cardsPanel').open=!!state.plan;return;
   }
-  $('btnFinish').addEventListener('click',()=>{
-    if(state.done){ state.done=null; render(); saveAck(); return; }
-    const by=$('optReviewer').value.trim();
-    if(!by){ $('optReviewer').focus(); setMsg('검수자 이름을 적은 뒤 검수 완료를 눌러주세요.'); return; }
-    setMsg(''); state.done={at:new Date().toISOString(),by}; render(); saveAck();
-  });
-
-  // ---------- 탭
-  const TABS=['check','log','settings','help'];
-  function showTab(name){ TABS.forEach(t=>{ $('tab-'+t).hidden= t!==name; $('tabBtn-'+t).setAttribute('aria-selected',String(t===name)); }); window.scrollTo({top:0}); }
-  TABS.forEach(t=>$('tabBtn-'+t).addEventListener('click',()=>showTab(t)));
-
-  // ---------- 진행 단계 표시: 지금 무엇을 할 차례인지 한눈에
-  let lastCardCount=0;
-  function updateStepper(){
-    const emp=!!empData(), gold=!!((state.A&&state.A.kind==='gold')||(state.B&&state.B.kind==='gold'));
-    const R=state.result, pend=R?pendingCount():0;
-    const st={1:emp?'done':'now',2:'',3:'',4:'',5:''};
-    if(emp&&!gold){ const allIn=lastCardCount>0&&cardDone.size>=lastCardCount; st[2]=allIn?'done':'now'; st[3]=allIn?'now':''; }
-    if(gold){ st[2]='done'; st[3]='done'; }
-    if(R){ st[4]=pend>0?'now':'done'; st[5]=state.done?'done':(pend>0?'':'now'); }
-    document.querySelectorAll('#stepper .step').forEach(li=>{
-      const v=st[li.dataset.step]; li.classList.toggle('now',v==='now'); li.classList.toggle('done',v==='done');
-      li.querySelector('.no').textContent= v==='done'?'✓':li.dataset.step;
-      li.setAttribute('aria-current',v==='now'?'step':'false');
-    });
+  verify(state.A,'A',diff());verify(state.B,'B',diff());
+  const R=diff()?compareGold(state.A,state.B):compareEmp(state.A,state.B,state.plan);
+  R.out.forEach((x,i)=>{x.key=String(i);if(x.st==='unv')x.st='unknown'});
+  R.c.unknown=R.c.unknown||R.c.unv||0;
+  state.result=R;$('cardsPanel').open=false;render();storeLog();
+ }catch(e){invalidate();msg('검사 중단 · '+e.message);console.error(e)}
+}
+function fileView(side){
+ const d=state[side];$('drop'+side).classList.toggle('loaded',!!d);$('hint'+side).hidden=!!d;
+ val('file'+side,d?`${d.filename} · ${d.rows.length}행`:'');
+}
+async function load(side,file){
+ if(!file)return;
+ const action=++generation[side];
+ state.busy.add(side);invalidate();msg('');val('verdict','파일을 읽고 있습니다…');
+ $('cardsPanel').hidden=true;$('links').hidden=true;
+ try{
+  const buffer=await file.arrayBuffer();
+  if(action!==generation[side])return;
+  const d=detect(parseWorkbook(buffer));d.filename=file.name;
+  if(d.kind==='catalog'){
+   const raw=catFromTable(d);useCat(raw);catProblem='';
+   if(!writeLocal(catKey,raw))warning('목록을 이 탭에서만 사용 중입니다. 다음에 다시 등록하세요.');
+   $('riskQuery').value='';state.cards.clear();renderCat();
+  }else{
+   if(side==='C')throw Error('모델번호와 품명이 있는 골드펜 제품 목록을 선택하세요.');
+   verify(d,side,diff());
+   if(side==='A'){state.links.clear();state.cards.clear();if(state.A&&state.A.hash!==d.hash){state.B=null;fileView('B')}}
+   state[side]=d;fileView(side);
   }
+ }catch(e){
+  if(action!==generation[side])return;
+  if(side==='C'){CAT=null;catProblem='목록 등록 실패 · 다시 등록하세요.';renderCat()}
+  else{state[side]=null;fileView(side);if(side==='A'){state.links.clear();state.cards.clear()}}
+  msg(file.name+' · '+e.message);
+ }finally{
+  if(action===generation[side]){state.busy.delete(side);if(!state.busy.size)recalc()}
+ }
+}
+function reset(){
+ for(const s of ['A','B','C'])generation[s]++;
+ state.busy.clear();state.A=state.B=state.plan=null;state.links.clear();state.cards.clear();
+ const d=diff();val('heading',d?'골드펜 파일 비교':'주문 입력 검수');
+ val('intro',d?'접수번호를 기준으로 공통 열의 변경 사항을 봅니다.':'플레이오토 주문과 골드펜의 모델, 규격, 제작 옵션을 대조합니다.');
+ document.querySelector('#dropA .label').textContent=d?'골드펜 기준 파일':'플레이오토 발주서 (EMP)';
+ document.querySelector('#dropA .eyebrow').textContent=d?'비교 기준':'1단계 · 발주서';
+ document.querySelector('#dropB .eyebrow').textContent=d?'비교 대상':'3단계 · 주문리스트';
+ document.querySelector('thead th:nth-child(3)').textContent=d?'비교 기준':'플레이오토 주문';
+ val('hintA',d?'이전 주문리스트를 선택하세요.':'여기에 끌어다 놓거나 눌러서 선택하세요');
+ for(const s of ['A','B'])fileView(s);
+ msg('');recalc();
+}
+async function copyTo(text,btn){
+ try{await navigator.clipboard.writeText(text)}
+ catch{const ta=document.createElement('textarea');ta.value=text;document.body.append(ta);ta.select();let ok=false;try{ok=document.execCommand('copy')}catch{}ta.remove();if(!ok){window.prompt('내용을 복사하세요.',text);return}}
+ const original=btn.textContent;btn.textContent='복사됨';setTimeout(()=>btn.textContent=original,1300);
+}
+function boot(){
+ decorate();
+ $('refList').innerHTML=refTable();
+ try{const old=readLocal('gp-catalog-v1');useCat(readLocal(catKey)||(old?.m?{...old,legacy:!old.ver}:null))}catch{CAT=null;catProblem='기존 목록을 읽지 못했습니다.'}
+ renderCat();renderLog();val('logWhere','이 브라우저에 최근 200회 저장');val('vocabWhere','이 브라우저에 저장');
+ $('optReviewer').value=readLocal('gp-reviewer-5','');
+ for(const s of ['A','B','C']){
+  const input=$('in'+s),d=s==='C'?$('catalogBox'):$('drop'+s);
+  input.onchange=()=>{const f=input.files[0];input.value='';load(s,f)};
+  d.ondragover=e=>{e.preventDefault();d.classList.add('over')};d.ondragleave=()=>d.classList.remove('over');
+  d.ondrop=e=>{e.preventDefault();d.classList.remove('over');load(s,e.dataTransfer.files[0])};
+  if(s!=='C')d.onkeydown=e=>{if(e.target===d&&['Enter',' '].includes(e.key)){e.preventDefault();input.click()}};
+ }
+ $('uploadCat').onclick=()=>$('inC').click();$('retry').onclick=()=>$('inB').click();
+ $('openRisk').onclick=()=>{$('riskPanel').hidden=!$('riskPanel').hidden;val('openRisk',$('riskPanel').hidden?'혼동 상품 보기':'목록 접기');renderRisk()};
+ $('riskQuery').oninput=$('riskOnly').onchange=()=>{riskLimit=40;renderRisk()};$('riskMore').onclick=()=>{riskLimit+=40;renderRisk()};
+ $('btnReset').onclick=$('diffMode').onchange=reset;
+ $('links').onchange=e=>{const k=+e.target.dataset.connect;if(e.target.value)state.links.set(k,+e.target.value);else state.links.delete(k);state.cards.clear();recalc()};
+ $('cardList').onchange=e=>{const k=+e.target.dataset.card;if(e.target.checked)state.cards.add(k);else state.cards.delete(k);renderCards();steps()};
+ $('btnCopyCards').onclick=e=>copyTo(cardTexts.join('\n\n'),e.currentTarget);
+ document.addEventListener('click',e=>{const b=e.target.closest('[data-code]');if(b)copyTo(b.dataset.code,b)});
+ $('btnCopy').onclick=e=>copyTo(['골드펜 검수 · '+summaryLine(state.result.c),state.done?'완료 · '+state.done.by:'미완료',...issuesText()].join('\n'),e.currentTarget);
+ $('tiles').onclick=e=>{const k=e.target.closest('[data-st]')?.dataset.st;if(k){state.filter=state.filter===k?null:k;render()}};
+ $('search').oninput=render;$('btnClearFilter').onclick=()=>{state.filter=null;$('optShowOk').checked=true;$('search').value='';render()};
+ $('optShowOk').onchange=()=>{saveOpts();render()};
+ for(const id of ['optSkipX','optSiteFilter'])$(id).onchange=()=>{saveOpts();recalc()};
+ $('tbody').onsubmit=e=>{
+  e.preventDefault();const f=e.target,key=f.dataset.key,by=norm(f.elements.who.value),reason=norm(f.elements.why.value);
+  if(!by||!reason){msg('승인자와 확인 근거를 입력하세요.');return}
+  if(state.result?.out[+key]?.st!=='warn')return;
+  state.approvals.set(key,{by,reason,at:new Date().toISOString()});msg('');render();storeLog();
+ };
+ $('tbody').onclick=e=>{if(e.target.hasAttribute('data-undo')){state.approvals.delete(e.target.dataset.undo);state.done=null;render();storeLog()}};
+ $('btnFinish').onclick=()=>{
+  if(!canFinish())return;
+  const by=norm($('optReviewer').value);
+  if(!by&&!state.done){msg('검수자 이름을 입력하세요.');$('optReviewer').focus();return}
+  msg('');const prev=state.done;state.done=prev?null:{by,at:new Date().toISOString()};
+  if(!storeLog())state.done=prev;else writeLocal('gp-reviewer-5',by);
+  render();
+ };
+ $('btnVocabSave').onclick=()=>{vocabFromForm();normalizeVocab();vocabToForm();vocabSaveLocal();$('vocabSaved').hidden=false;setTimeout(()=>$('vocabSaved').hidden=true,1500);state.cards.clear();recalc()};
+ $('btnVocabReset').onclick=e=>{if(arm('vocab',e.currentTarget,'한 번 더 눌러 초기화')){VOCAB=structuredClone(VOCAB_DEFAULT);vocabToForm();$('btnVocabSave').click()}};
+ $('logList').onclick=e=>{
+  const item=e.target.closest('[data-log]');if(!item)return;
+  const logs=localLogRead(),entry=logs[+item.dataset.log];if(!entry)return;
+  if(e.target.hasAttribute('data-del')){if(!arm('del'+entry.id,e.target,'다시 눌러 삭제'))return;writeLocal(LOG_KEY,logs.filter(x=>x.id!==entry.id))}
+  else logOpen=logOpen===entry.id?'':entry.id;
+  renderLog();
+ };
+ $('btnClearLog').onclick=e=>{if(arm('all',e.target,'다시 눌러 전체 삭제')){writeLocal(LOG_KEY,[]);renderLog()}};
+ $('runTests').onclick=()=>{runTests();render()};
+ reset();runTests();
+}
 
-  // ---------- vocab panel wiring
-  $('btnVocabSave').addEventListener('click',async()=>{
-    vocabFromForm(); await vocabSave();
-    const s=$('vocabSaved'); s.hidden=false; setTimeout(()=>s.hidden=true,1600);
-    compare(); renderCards();
-  });
-  $('btnVocabReset').addEventListener('click',async()=>{
-    const b=$('btnVocabReset'); if(!arm('vocab',b,'다시 누르면 초기화')) return;
-    armed=null; b.textContent='기본값으로 되돌리기';
-    VOCAB=JSON.parse(JSON.stringify(VOCAB_DEFAULT)); vocabToForm(); await vocabSave(); compare(); renderCards();
-  });
 
-  // ---------- wiring
-  function setMsg(t){const m=$('msg');m.hidden=!t;m.textContent=t||'';}
-  async function load(side,file){
-    if(!file) return;
-    try{
-      const buf=await file.arrayBuffer(); const data=detect(parseWorkbook(buf));
-      if(data.kind==='catalog'){
-        CAT=catFromTable(data); catSave(); renderCat(); setMsg('');
-        $('in'+side).value=''; renderCards(); if(state.A&&state.B) compare();
-        return;
-      }
-      state[side]=data; state['file'+side]=file.name;
-      $('file'+side).innerHTML=`<b>${esc(file.name)}</b> · ${data.kind==='emp'?'발주서 형식':'골드펜 형식'} · ${data.rows.length}행`;
-      $('hint'+side).hidden=true;$('drop'+side).classList.add('loaded');setMsg('');
-      renderCards();
-      if(state.A&&state.B) compare({log:true,fresh:true});
-      else{ if(empData()) $('cardsPanel').open=true;
-        $('verdict').className='verdict idle';$('verdict').textContent= empData()?'입력 카드를 보며 골드펜에 입력한 뒤, 주문리스트를 내려받아 올려주세요.':(side==='A'?'골드펜 주문리스트 파일을 올려주세요.':'발주서 파일을 올려주세요.');}
-    }catch(e){
-      // 잘못된 파일을 올리면 그 칸과 이전 결과를 비운다(예전 결과가 남아 일치로 보이지 않게)
-      state[side]=null; state['file'+side]=''; state.result=null; $('in'+side).value='';
-      $('file'+side).textContent=''; $('hint'+side).hidden=false; $('drop'+side).classList.remove('loaded');
-      $('tiles').hidden=true; $('results').hidden=true; $('btnCopy').hidden=true; $('finishBar').hidden=true;
-      $('verdict').className='verdict err'; $('verdict').textContent='파일을 읽지 못해 검수를 멈췄습니다 — 올바른 파일을 다시 올려주세요.';
-      setMsg(`${file.name}: ${e.message||e}`); renderCards(); updateStepper();
-    }
-  }
-  ['A','B'].forEach(side=>{
-    const d=$('drop'+side),inp=$('in'+side);
-    inp.addEventListener('change',()=>load(side,inp.files[0]));
-    d.addEventListener('dragover',e=>{e.preventDefault();d.classList.add('over');});
-    d.addEventListener('dragleave',()=>d.classList.remove('over'));
-    d.addEventListener('drop',e=>{e.preventDefault();d.classList.remove('over');load(side,e.dataTransfer.files[0]);});
-    d.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();inp.click();}});
-  });
-  ['optSkipX','optSiteFilter'].forEach(id=>$(id).addEventListener('change',()=>{saveOpts();compare();}));
-  $('optShowOk').addEventListener('change',()=>{saveOpts();render();});
-  $('btnCopy').addEventListener('click',copyText);
-  document.querySelectorAll('.tile').forEach(t=>{
-    const toggle=()=>{ if(!state.result) return; state.filter= state.filter===t.dataset.st?null:t.dataset.st; render(); if(state.filter) $('results').scrollIntoView({behavior:'smooth',block:'nearest'}); };
-    t.addEventListener('click',toggle);
-    t.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle();}});
-  });
-  $('btnClearFilter').addEventListener('click',()=>{state.filter=null;render();});
-  function renderCat(){
-    const el=$('catLine');
-    const risk=CAT?catRisk():null;
-    el.innerHTML= CAT&&!CAT.ver? `<span class="warnline">제품 목록을 한 번 다시 올려주세요</span> — v5.0부터 기성사이즈(1부·3mm 등)까지 읽어 <b>규격</b>을 검사합니다. 골드펜 제품 목록 엑셀을 아무 칸에 놓으세요.`
-      : CAT? `제품 목록 <b>${CAT.n.toLocaleString()}개</b> 등록됨 (${esc(CAT.at)}) · 모델·<b>부수·폭·타입</b>·안막 변형·단종까지 검사합니다. 같은 이름에 부수·타입이 여러 개인 <b>혼동 주의 상품 ${risk.n}개</b>는 입력 카드에 표시됩니다. 목록이 바뀌면 다시 놓으세요.`
-      : `<span class="warnline">제품 목록이 없습니다</span> — 골드펜 제품 목록 엑셀을 아무 칸에나 한 번 놓으면 <b>모델·안막 변형·단종</b> 검사가 켜집니다(이 컴퓨터에 저장).`;
-  }
-  renderCat();
-  $('btnReset').addEventListener('click',()=>{
-    state.A=state.B=state.result=null; state.filter=null; state.fileA=state.fileB=''; state.loggedSig=''; state.logId=null; state.logTs=null; state.done=null; state.ack=new Set(); state.reason=new Map();
-    $('cardsPanel').hidden=true; $('finishBar').hidden=true;
-    document.querySelectorAll('.tile').forEach(t=>t.classList.remove('active')); $('filterbar').hidden=true;
-    ['A','B'].forEach(s=>{$('in'+s).value='';$('file'+s).textContent='';$('hint'+s).hidden=false;$('drop'+s).classList.remove('loaded');});
-    $('tiles').hidden=true;$('results').hidden=true;$('btnCopy').hidden=true;setMsg('');
-    $('verdict').className='verdict idle';$('verdict').textContent='발주서를 먼저 올려주세요. 입력 카드가 만들어집니다.';
-    updateStepper();
-  });
-})();
-</script>
 
-</body>
-</html>
+function runTests(){
+ const save=CAT,words=VOCAB,results=[];
+ const models=[];
+ for(const sex of ['남','여'])for(const [id,v] of verified)models.push({모델번호:id+`[${sex}]`,품명:`알비레오[${sex}][${v}]`});
+ for(const sex of ['남','여'])for(const bu of [1,3])models.push({모델번호:`S${bu}[${sex}]`,품명:`사나래[${sex}][${bu}부]`});
+ models.push({모델번호:'Z[남]',품명:'별빛[남]'});
+ for(const x of fixedModels.values())models.push({모델번호:x.id,품명:x.display,기성사이즈:line([x.bu.replace('1부 / 2부','1/2부'),x.mm])});
+ const raw=catFromTable({rows:models});
+ const test=(name,change,expect)=>{
+  try{
+   const a=[{__row:2,수령자명:'시험',수령자휴대폰번호:'000-1111-2222',상품명:'925 silver 알비레오 [대]',주문수량:'1',주문선택사항:'상품 선택 : SILVER 커플링, 남자 사이즈 : 15.5호, 남자 색상 : 엔틱화이트도금, 여자 사이즈 : 7.5호, 여자 색상 : 엔틱화이트도금'}];
+   const b=['남','여'].map((g,i)=>({__row:i+2,접수번호:'T'+i,실고객명:'시험',전화번호:'000-1111-2222',사이즈:i?'7.5':'15.5',색상:'무도금W',기타설명:'도금/안바닥 판메움',수량:'1',모델번호:`3019[${g}]`,재질:'SV925'}));
+   useCat(raw);change(a,b);
+   const A={kind:'emp',rows:a},B={kind:'gold',rows:b},R=compareEmp(A,B,buildExpected(A),{skip:true,site:true});
+   results.push([name,!!expect(R.c,R,counts(R,new Map()).ready)]);
+  }catch(e){results.push([name,false]);console.error(name,e)}
+ };
+ try{
+ VOCAB=structuredClone(VOCAB_DEFAULT);
+ const ok=(c,r,ready)=>c.ok===2&&ready,blocked=(c,r,ready)=>!ready,err=(c,r,ready)=>c.err>0&&!ready;
+ const setS=(a,b,n)=>{a[0].상품명='925 silver 사나래 [3부]';b.forEach(r=>r.모델번호='S'+n+r.모델번호.slice(-3))};
+ test('알비레오 대 정상',()=>{},ok);
+ test('알비레오 대 → 소 남녀 모두',(a,b)=>b.forEach(r=>r.모델번호=r.모델번호.replace('3019','3019-1')),(c,r)=>c.err===2&&r.out.every(x=>x.issues.some(i=>i.k==='대·중·소')));
+ test('알비레오 소 → 대',a=>a[0].상품명='925 silver 알비레오 [소]',(c)=>c.err===2);
+ test('알비레오 소 정상',(a,b)=>{a[0].상품명='925 silver 알비레오 [소]';b.forEach(r=>r.모델번호=r.모델번호.replace('3019','3019-1'))},ok);
+ test('한쪽만 잘못 입력',(a,b)=>b[1].모델번호='3019-1[여]',c=>c.err===1&&c.ok===1);
+ test('제품 목록 없이 반대 규격',(a,b)=>{CAT=null;b[0].모델번호='3019-1[남]'},err);
+ test('사나래 3부 → 1부',(a,b)=>setS(a,b,1),c=>c.err===2);
+ test('사나래 3부 정상',(a,b)=>setS(a,b,3),ok);
+ test('제품 목록 없음',()=>CAT=null,c=>c.unknown===2);
+ test('빈 모델번호',(a,b)=>b[0].모델번호='',err);
+ test('미등록 모델',(a,b)=>b[0].모델번호='X',blocked);
+ test('유사 상품명',a=>a[0].상품명='925 silver 알비레오플러스 [대]',blocked);
+ test('다른 상품',(a,b)=>b[0].모델번호='Z[남]',err);
+ test('도금 반대 입력',(a,b)=>b[0].기타설명='무도금',err);
+ test('남녀 호수 교차',(a,b)=>{b[0].사이즈='7.5';b[1].사이즈='15.5'},c=>c.err===2);
+ test('호수 변경 확인',(a,b)=>b[0].사이즈='16',c=>c.warn===1);
+ test('잘못된 재질',(a,b)=>b[0].재질='18K',err);
+ test('골드펜 수량 초과',(a,b)=>b[0].수량='2',err);
+ test('한쪽 사이즈 해석 실패',(a,b)=>{a[0].주문선택사항=a[0].주문선택사항.replace('7.5호','확인중');b.pop()},c=>c.miss===1);
+ test('빈 수령자',a=>a.push({...a[0],__row:3,수령자명:''}),blocked);
+ test('다른 상품 옵션 연결 보호',a=>a.push({...a[0],__row:3,상품명:'다른상품'},{...a[0],__row:4,상품명:'추가 옵션',주문선택사항:'스톤 : 3부 랩다이아'}),(c,r)=>r.out.some(x=>x.note?.includes('추가 옵션')));
+ test('검사 대상 없음',(a,b)=>{a.length=b.length=0},blocked);
+ test('다른 고객명',(a,b)=>b[0].실고객명='다름',c=>c.warn===1);
+ test('대·중·소와 남녀 분리',()=>{},()=>sex('알비레오[대]','3019[여]')==='여'&&dimension('시험 [중]')==='중');
+ test('하이픈 번호 보존',()=>{},()=>familyCode('3019-1[남]')==='3019-1');
+ test('폭과 타입',()=>{},()=>partSpec('모델 [3mm] A타입').mm==='3mm'&&partSpec('모델 [3mm] A타입').type==='A타입');
+ function example(name,m,f,extra=''){return (a,b)=>{a[0].상품명='925 silver '+name;b[0].모델번호=m;b[1].모델번호=f;for(const r of b)r.기타설명='도금 '+extra}}
+ const both=c=>c.err===2;
+ test('르네 일반형',example('르네','KB1427남','KB1427여'),ok);
+ test('르네 소형',example('르네(소)','JN3147RL','JN3147RS'),ok);
+ test('르네 일반형 → 소형',example('르네','JN3147RL','JN3147RS'),both);
+ test('르네 소형 → 일반형',example('르네(소)','KB1427남','KB1427여'),both);
+ test('디오브제 기본형 → 2부',example('디오브제 [2.5mm]','4590R남','4590R여'),both);
+ test('디오브제 2부 → 기본형',example('디오브제 [2부]','4391R남','4391R여'),both);
+ test('디오브제 기본형',example('디오브제 [2.5mm]','4391R남','4391R여'),ok);
+ test('디오브제 부수 근거 미확인',example('디오브제 [1부]','4391R남','4391R여'),blocked);
+ test('파르도아 1부 → 3부',example('파르도아 [1부]','4518R(남)','4518R(여)'),both);
+ test('파르도아 3부 → 1부',example('파르도아 [3부]','3095(남)','3095(여)'),both);
+ test('파르도아 괄호 구분',example('파르도아 [3부]','4518R[남]','4518R[여]'),both);
+ test('미라그로 공용 → 3부',example('미라그로 [1부]','AC839-1RL','AC839-1RS'),both);
+ test('미라그로 3부 → 공용',example('미라그로 [3부]','AC839L','AC839S'),both);
+ test('미라그로 공용 2부 확인',example('미라그로 [2부]','AC839L','AC839S','2부'),ok);
+ test('미라그로 공용 부수 미표기',example('미라그로 [1부]','AC839L','AC839S'),c=>c.warn===2);
+ test('미라그로 공용 1부 ↔ 2부',example('미라그로 [1부]','AC839L','AC839S','2부'),both);
+ test('아르웬 1부 → 2부',example('아르웬 [1부]','4589R남','4589R여'),both);
+ test('아르웬 2부 → 3부',example('아르웬 [2부]','4412R남','4412R여'),both);
+ test('아르웬 3부 → 1부',example('아르웬 [3부]','4413R남','4413R여'),both);
+ test('아르웬 안막 → 일반',example('아르웬 [2부] 안쪽막음','4589R남','4589R여'),both);
+ for(const [name,v,m,f,inside] of fixedPairs){
+  const spec=v==='기본형'?(name==='르네'?'':' [2.5mm]'):' ['+v+']';
+  test(name+' '+v+(inside?' 안막':'')+' · 남녀 추천 확인',example(name+spec+(inside?' 안쪽막음':''),m,f,inside?'안쪽막음':''),(c,r,ready)=>ready&&c.ok===2&&r.out.every(x=>suggested(x.p)?.id===x.r.모델번호));
+ }
+ for(const [side,kind] of [['A','gold'],['B','emp']]){let rejected=false;try{verify({kind},side,false)}catch{rejected=true}results.push([side==='A'?'골드펜 두 파일 차단':'발주서 두 파일 차단',rejected])}
+ }finally{CAT=save;VOCAB=words}
+ state.tests=results.every(x=>x[1]);
+ val('testResult',`기본 규칙 ${results.filter(x=>x[1]).length} / ${results.length}개 통과`);
+ $('testList').innerHTML=results.map(([k,v])=>`<p>${badge(v?'ok':'err',v?'통과':'실패')} ${esc(k)}</p>`).join('');
+ if(!state.tests)warning('자동 점검에 실패했습니다. 도움말을 확인하세요. 검수 완료를 차단했습니다.');
+}
+
+
+boot();})();
+</script></body></html>
