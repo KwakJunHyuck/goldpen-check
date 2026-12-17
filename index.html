@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>골드펜 주문 검수 · TWINKRING v5.0.1</title>
+<title>골드펜 주문 검수 · TWINKRING v5.0.2</title>
 <style>
   /* 디자인 토큰 — Astryx Stone 테마(표면·글자·모서리·그림자·글꼴) + Neutral 테마(상태 색) */
   :root{
@@ -358,7 +358,7 @@ body:not(.compared) #tab-check>.drops{order:0}
     <div class="brand">
       <svg width="34" height="24" viewBox="0 0 34 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="var(--gold)" stroke-width="2.4"/><circle cx="22" cy="12" r="8.5" fill="none" stroke="var(--ink)" stroke-width="2.4"/><path d="M15.6 4.6a8.5 8.5 0 0 1 0 14.8" fill="none" stroke="var(--gold)" stroke-width="2.4"/></svg>
       <div class="wm"><b>TWINKRING</b><span>트윈클링 · 주문 입력 검수</span></div>
-      <span class="chip-int">내부용 · v5.0.1</span>
+      <span class="chip-int">내부용 · v5.0.2</span>
     </div>
     <nav class="tabs" role="tablist" aria-label="화면">
       <button type="button" role="tab" id="tabBtn-check" aria-controls="tab-check" aria-selected="true">검수</button>
@@ -524,6 +524,8 @@ body:not(.compared) #tab-check>.drops{order:0}
 <li>확인 필요 항목은 CS 내역 등 근거와 승인자를 적습니다. 승인한 행은 별도 집계됩니다. 검수자 이름을 입력하고 완료하세요. 검수 완료는 브라우저 기록에만 반영되며 골드펜의 상태를 바꾸지 않습니다.</li>
 </ol></div>
 <h2 class="sec">모델번호와 규격</h2><div class="panel help">
+<p><b>파사드는 남녀 공용</b>입니다. 소는 JN3210R특소, 대 A타입은 JN3210RS, 대 B타입은 JN3210RL입니다. 소에는 타입이 없습니다. 대는 타입까지 대조합니다. 호수, 색상과 수량은 반지별로 확인합니다.</p>
+<p>겉면 각인 그대로는 각 반지의 기타설명에서 공백을 제외하고 대조합니다. 퓨어링은 큐빅 있음과 큐민자(큐빅 없음)를 구별하며, 모델번호의 마침표도 유지합니다. 별도 서체와 문구가 배송메세지에 있으면 직접 확인이 필요합니다.</p>
 <p><b>알비레오 [대]는 3019, [소]는 3019-1</b>입니다. [남]과 [여]를 따로 읽고 하이픈 뒤 숫자를 유지합니다. 사나래 JN3055RL은 확인된 1부 모델로, 다른 부수 입력을 차단합니다. 다른 제품의 번호 체계를 추측하지 않습니다.</p>
 <p>품명과 제품 목록에서 대·중·소, 부수, 폭, 타입, 안막, 쌍지·단지와 나머지 괄호 표기를 대조합니다. 동일한 이름에 여러 규격이 있으면 혼동 상품 목록에 나타납니다. 번호만 다른 모델은 제품 목록 품명에 구분값을 넣어 다시 등록하세요. 표기가 불분명하면 추천이 제한됩니다.</p>
 <p>제작 옵션은 상품 단위로 묶습니다. 커플링은 남녀 각각 1개를 기대합니다. 한 행 수량도 반영합니다. 실버, 무도금W, 1+1 스톤, 가드링 등 기존 표기 규칙을 적용합니다. 식별할 수 없는 옵션과 배송메세지의 제작 요청은 직접 확인하세요.</p>
@@ -533,7 +535,7 @@ body:not(.compared) #tab-check>.drops{order:0}
 <h2 class="sec">제품별 확인 기준</h2><div class="panel help"><p>르네는 크기 표기가 없으면 기본형, (소)는 소형입니다. 미라그로 [1/2부]는 공용 모델이므로 1부·2부 단독 주문은 실제 제작 부수를 추가 확인합니다. 디오브제 4391R은 기본형으로 2.5mm만 확인되어 부수를 추정하지 않습니다. 발주 부수가 명시됐는데 제품 정보가 불충분하면 완료를 보류합니다.</p>
 <p>번호의 대괄호와 소괄호도 보존합니다. 확인된 제품에는 아래 규칙을 적용하며 다른 제품은 제품 목록을 따릅니다. 목록의 품명에 구분이 없다면 모델별 <b>검수규격</b> 열에 확인된 부수, 대·중·소, 폭, 타입을 넣어 다시 올릴 수 있습니다.</p><details><summary>남녀 모델번호 32개 확인하기</summary><div id="refList"></div></details></div>
 <h2 class="sec">자동 점검</h2><div class="panel help"><div class="rowbar"><span id="testResult"></span><button id="runTests" class="btn">다시 시험하기</button></div><details><summary>시험 항목 보기</summary><div id="testList"></div></details></div>
-<h2 class="sec">변경 내역</h2><div class="help panel changelog"><ul><li class="now"><span class="v">v5.0.1</span><span>2026-12-17 · 대·중·소 검증, 모델번호 전체 대조, 혼동 상품 검색, 상품별 옵션 연결과 필수 검수 잠금, 자동 점검을 추가했습니다. 아래는 이전 버전 기록입니다.</span></li>
+<h2 class="sec">변경 내역</h2><div class="help panel changelog"><ul><li class="now"><span class="v">v5.0.2</span><span>2026-12-17 · 남녀 공용 파사드, 단품, 겉면 각인, 큐빅, 메인 스톤 부수 및 상품 선택에 포함된 색상 대조를 개선했습니다.</span></li>
 
       <li ><span class="v">v5.0<span class="d">2026-12-15</span></span><span><b>규격 검사와 "미검증"</b> — 사나래 [3부] 주문을 1부 모델로 넣은 것을 놓친 문제(상품명의 [3부]를 지우고 비교했음)를 고쳤습니다. ① 상품명·제품 목록의 품명·기성사이즈에서 <b>부수·폭(mm)·타입</b>을 따로 뽑아 비교하고, 틀리면 맞는 모델을 알려줍니다. 부수 표기가 없는 주문인데 부수가 여러 개인 상품이면 확인으로 올립니다. ② 검사하지 못한 것(제품 목록 없음·목록에 없는 모델번호·이름을 못 찾은 상품)은 <b>미검증</b>으로 따로 세고, 초록색 일치로 보이지 않습니다. 모델번호 빈칸은 불일치. ③ <b>불일치·누락·추가</b>는 골드펜을 고쳐 다시 올리는 게 원칙이고, 고칠 수 없는 사정이면 <b>사유를 적어야</b> 넘어가며 사유는 기록에 남습니다. ④ 이름이 정확히 같은 모델을 먼저 찾습니다(사나래 ≠ 사나래플러스). ⑤ 실버 도금 주문에 "무도금·도금x"를 적으면 불일치(전에는 "무도금" 속 "도금"을 도금으로 읽었음). ⑥ 골드펜 <b>수량</b>이 발주보다 많으면 불일치. ⑦ 잘못된 파일을 올리면 이전 결과를 지웁니다. ⑧ 입력 카드: 주문 규격에 맞는 모델만 후보로, 모델번호 <b>복사 버튼</b>, 부수·타입이 여러 개인 상품에 <b>주의 표시</b>. 결과 표의 모델번호 옆에 품명·기성사이즈 표시. ※ 제품 목록을 한 번 다시 올려야 폭(mm) 검사가 켜집니다.</span></li>
       <li><span class="v">v4.1<span class="d">2026-11-18</span></span><span><b>1+1 스톤</b> — 한쪽에 고른 "1+1" 스톤이 반대쪽 반지에 들어갈 때, 사이즈가 작아 1부 대신 <b>SV랩</b>으로 넣은 경우도 정상으로 봅니다(예: 아리나 — 남 1부, 여 SV랩).</span></li>
@@ -867,7 +869,10 @@ function detect(wb){
  const d=found[0];if(!d.rows.length)throw Error('데이터가 0행입니다. 파일을 확인하세요.');
  d.hash=checksum(JSON.stringify(d.rows));return d;
 }
-const catKey='gp-catalog-v501',fields={variant:'대·중·소',bu:'부수',mm:'폭',type:'타입',style:'세부 규격',pair:'구성'};
+const catKey='gp-catalog-v501',fields={variant:'대·중·소',bu:'부수',mm:'폭',type:'타입',style:'세부 규격',pair:'구성',cubic:'큐빅'};
+const facade=new Map([['JN3210R특소',['소','']],['JN3210RS',['대','A타입']],['JN3210RL',['대','B타입']]]);
+const twainAd=s=>/^14K\s+18K\s+트와인\s*\[안쪽막음\]\s*심플한\s*1부\s*랩그로운\s*커플링\s*꼬임스타일$/i.test(simple(s));
+const orderBlocked=s=>/주문\s*(?:[xX×]|금지|불가)(?![가-힣])/.test(s);
 // 제조번호의 하이픈과 뒤 숫자는 모델 고유 정보. 남녀 표기만 마지막에서 제거한다.
 const familyCode=id=>idOf(id).replace(/\s*(?:\[\s*(?:남|여|남자|여자)\s*\]|\(\s*(?:남|여|남자|여자)\s*\))$/,'').trim();
 const verified=new Map([['3019','대'],['3019-1','소']]);
@@ -890,10 +895,12 @@ function partSpec(str,standard=''){
  });
  const pair=/쌍지|메인링\s*\+\s*가드링|가드링포함/.test(s)?'쌍지':/단지|메인링만|가드링제외/.test(s)?'단지':'';
  const variant=unique([dimension(s),dimension(standard)]).join(' / ');
- return {variant,bu:both(numbers),mm:both(widths),type:both(types),style:style.filter(v=>!dimension(v)).sort().join(' / '),pair};
+ const cubic=/_큐민자(?:_|$)/.test(s)?'큐빅 없음':/_큐빅(?:_|$)/.test(s)?'큐빅 있음':'';
+ return {variant,bu:both(numbers),mm:both(widths),type:both(types),style:style.filter(v=>!dimension(v)).sort().join(' / '),pair,cubic};
 }
 function clean(s){
- return keyOf(simple(s).replace(/^\s*┗/,'').replace(/\[[^\]]*\]|\([^)]*\)/g,' ').replace(/\s+(특대|대|중|소)형?(?=\s|$)/g,' ')
+ if(twainAd(s))return '트와인';
+ return keyOf(simple(s).replace(/^\s*┗/,'').replace(/_큐(?:빅|민자)(?:_판메움)?$/,'').replace(/\[[^\]]*\]|\([^)]*\)/g,' ').replace(/\s+(특대|대|중|소)형?(?=\s|$)/g,' ')
  .replace(/925\s*silver|silver\s*925|sv925|950\s*pt|(?:10|14|18|24)\s*k\b|\d+(?:\.\d+)?\s*(?:부|캐럿|캐러트|ct|mm)|\d+\s*종|[A-Z0-9]+\s*(?:타입|TYPE)|(?:타입|TYPE)\s*[A-Z0-9]+|안쪽\s*막음|기본안막|안막|쌍지|단지|가드링포함|메인링만|커플링/gi,' ').replace(/^[\s_-]+|[\s_-]+$/g,''));
 }
 function sex(name,id){
@@ -907,6 +914,7 @@ function catFromTable(t){
   const id=idOf(r.모델번호),nm=norm(r.품명);if(!id||!nm){invalid++;continue}
   const std=unique([r.기성사이즈,r.표준사이즈,r['표준 사이즈'],r.기본사이즈,r.규격,r.검수규격,r.대중소,r.타입&&/^[a-z0-9]+$/i.test(r.타입)?r.타입+'타입':r.타입,r.폭&&/^\d+(\.\d+)?$/.test(r.폭)?r.폭+'mm':r.폭,r.부수&&/^\d+(\.\d+)?$/.test(r.부수)?r.부수+'부':r.부수]).join(' ');
   const a=[nm,/^(Y|1|단종|예|YES)$/i.test(norm(r.단종여부||r.단종))?1:0,(!negativeInlay(nm)&&INL.test(nm)||INL.test(r.주문시유의사항||'')&&!negativeInlay(r.주문시유의사항)||/기본안막/.test(r.제조번호||''))?1:0,std];
+  if(orderBlocked(r.주문시유의사항||''))a[5]=1;
   if(m[id]&&JSON.stringify(m[id])!==JSON.stringify(a)){m[id][4]=1;continue}
   m[id]=a;
  }
@@ -919,9 +927,9 @@ function indexCat(raw){
  for(const [code,data] of Object.entries(raw.m)){
   const id=idOf(code),[name,dead,inlay,std='',dup]=data;
   const keys=unique(name.replace(/\[[^\]]*\]|\([^)]*\)/g,s=>s.replaceAll('/','∕')).split('/').map(clean));
-  const ref=fixedModels.get(id), spec=partSpec(name,std),gender=sex(name,id)||ref?.gender||'';
+  const ref=fixedModels.get(id), spec=partSpec(name,std),common=facade.has(id)&&keys.includes('파사드'),gender=common?'':sex(name,id)||ref?.gender||'';
   if(!spec.variant)spec.variant=dimension(id);
-  let inconsistent=false;
+  let inconsistent=facade.has(id)&&(!common||spec.variant!==facade.get(id)[0]||spec.type!==facade.get(id)[1]||/[\[(][남여]/.test(name));
   if(ref){
    inconsistent=!keys.includes(ref.name)||ref.gender!==gender||!!(ref.variant&&spec.variant&&ref.variant!==spec.variant)||
     !!(ref.bu&&spec.bu&&!sharedMatches(spec.bu,ref.bu))||!!(ref.mm&&spec.mm&&ref.mm!==spec.mm)||
@@ -933,7 +941,7 @@ function indexCat(raw){
   const fixed=keys.includes('알비레오')?verified.get(familyCode(id)):null;
   if(fixed&&!spec.variant)spec.variant=fixed;
   const conflict=!!(inconsistent||dup||items.has(id)||!name||!keys.length||gender==='충돌'||fixed&&fixed!==spec.variant||dimension(id)&&dimension(id)!==spec.variant||[spec.mm,spec.type,spec.variant].some(x=>x.includes(' / ')));
-  const m={id,name,dead:!!dead,inlay:ref?.inside??!!inlay,std,gender,spec,keys,conflict,ref};
+  const m={id,name,dead:!!dead,blocked:!!data[5]||orderBlocked(std),inlay:ref?.inside??!!inlay,std,gender,common,spec,keys,conflict,ref};
   items.set(id,m);
   for(const k of keys){if(!groups.has(k))groups.set(k,[]);groups.get(k).push(m)}
   if(conflict)risks.push({key:id,list:[m],why:'품명·규격 충돌 또는 중복 번호'});
@@ -965,26 +973,40 @@ function useCat(raw){
 function modelChecks(p,m){
  const issues=[],checks=[],add=(level,k,from,to,note='')=>issues.push({level,k,from,to,note});
  if(!m)return {issues:[{level:'unknown',k:'모델',from:p.prod,to:'조회 불가',note:'골드펜 제품 목록을 확인하세요.'}],checks};
- const list=family(p),same=list.filter(x=>!x.gender||p.gender==='공용'||x.gender===p.gender);
+ const list=family(p),same=list.filter(x=>!x.dead&&!x.blocked&&(!x.gender||p.gender==='공용'||x.gender===p.gender));
  if(m.conflict)add('unknown','제품 정보',p.prod,describe(m),'중복 번호 또는 품명·표준사이즈 충돌을 정리하세요.');
  if(!list.length)add('unknown','상품명',p.prod,m.name,'제품 목록과 정확히 연결되지 않은 상품입니다.');
  else if(!m.keys.includes(clean(p.prod)))add('err','모델',p.prod,m.name,'주문한 상품의 모델을 선택하세요.');
  else checks.push({k:'상품명',ok:true});
  if(m.dead)add('unknown','단종',p.prod,m.id,'단종 여부를 제품 목록에서 확인하세요.');
- if(p.gender!=='공용'){
+ if(m.blocked)add('err','주문 금지',p.prod,m.id,'제품 목록에 주문 금지 지시가 있습니다. '+m.std);
+ if(m.common&&clean(p.prod)==='파사드'){
+  checks.push({k:'남녀 공용',ok:true});
+  if(!p.spec.variant)add('unknown','대·중·소','주문 규격 없음',m.spec.variant,'파사드의 크기를 확인하세요.');
+  if(p.spec.variant==='소'&&p.spec.type)add('err','타입',p.spec.type,'소 · 타입 없음','파사드 소에는 별도 타입이 없습니다.');
+ }else if(p.gender!=='공용'){
   if(!m.gender||m.gender==='충돌')add('unknown','성별',p.gender,m.gender||'표기 없음','성별을 확정할 수 없습니다.');
   else if(p.gender!==m.gender)add('err','성별',p.gender,m.gender,'남녀 모델과 호수를 확인하세요.');
   else checks.push({k:'성별',ok:true});
  }
  for(const k in fields){
-  const a=p.spec[k],b=m.spec[k],field=fields[k],distinct=new Set(same.map(x=>x.spec[k]));
+  const a=p.spec[k],b=m.spec[k],field=fields[k];
+  const variants=same.filter(x=>(k==='variant'||!p.spec.variant||x.spec.variant===p.spec.variant)&&
+    (k!=='mm'||(!p.spec.bu||sharedMatches(p.spec.bu,x.spec.bu))&&(!p.spec.type||x.spec.type===p.spec.type)));
+  const distinct=new Set(variants.map(x=>x.spec[k]));
+  if(m.common&&k==='type'&&p.spec.variant==='소')continue;
+  if(m.common&&k==='variant'&&!a)continue;
+  if(k==='bu'&&!a&&b&&verified.has(familyCode(m.id))&&clean(p.prod)==='알비레오'&&(p.spec.variant!==m.spec.variant||distinct.size===1))continue;
+  if(k==='bu'&&a==='1부'&&!b&&twainAd(p.prod)&&m.keys.includes('트와인')&&same.length===1&&p.adStoneVerified){
+   checks.push({k:'1부 랩 주문·기타설명',ok:true});continue;
+  }
   if(k==='mm'&&!a&&m.ref)continue;
   if(k==='bu'&&!b&&m.ref?.name==='디오브제'&&m.ref.kind==='기본형'&&a==='2부')continue;
   if(a&&a.includes(' / ')&&k!=='style'&&!(k==='bu'&&a===b&&m.ref?.kind==='1/2부'))add('unknown',field,a,b||'미표기','발주 규격이 여러 개입니다.');
   else if(a&&b&&a!==b&&!(k==='bu'&&sharedMatches(a,b)))add('err',field,a,b,'골드펜 모델을 수정하고 다시 검사하세요.');
   else if(a&&b)checks.push({k:field,ok:true});
   else if(k==='bu'&&m.ref?.name==='디오브제'&&m.ref.kind==='기본형'&&!a&&p.spec.mm==='2.5mm')continue;
-  else if(a&&!b||!a&&(k==='variant'&&b||k==='bu'&&b||distinct.size>1||k==='type'&&b||k==='style'&&b))add('unknown',field,a||'발주 미표기',b||'품명 미표기','양쪽 규격을 확인할 수 없습니다.');
+  else if(a&&!b||!a&&(k==='variant'&&b||k==='bu'&&b||distinct.size>1||k==='type'&&b||k==='style'&&b||k==='cubic'&&b))add('unknown',field,a||'발주 미표기',b||'품명 미표기','양쪽 규격을 확인할 수 없습니다.');
  }
  if(m.ref?.inside==null&&p.material!=='SV925'&&same.some(x=>x.inlay!==m.inlay&&x.spec.bu===m.spec.bu&&x.spec.variant===m.spec.variant&&x.spec.type===m.spec.type)&&m.inlay!==p.inlay)add('err','안막 모델',p.inlay?'안막':'일반',m.inlay?'안막':'일반');
  specChecks(p,m,issues,checks);
@@ -1097,7 +1119,10 @@ function buildExpected(emp,link=new Map()){
   pick.extras.push(a);
  }
  for(const u of units){
-  const {r,prod,name}=u,sz={},colors={},mats={},lens={},specs=[],all=[];
+  const {r,prod,name}=u,sz={},colors={},mats={},lens={},specs=[],all=[],cubic={},engraving={};
+  const selection=parseOptions(simple(r.주문선택사항)).filter(o=>/상품\s*선택|구성/.test(o.k)).map(o=>o.v).join(' ');
+  const single=selection.match(/(남|여)(?:자|성)?\s*(?:단품|만)/)?.[1];
+  const unselected=v=>/^(선택없음|선택안함|미선택|없음)$/.test(keyOf(v));
   const flag=(k,v,note,level='unknown')=>u.flags.push(problem(level,k,v,'확인 필요',note));
   const qty=qnum(r.주문수량);
   if(!qty||qty>1000){fail(r,'주문수량을 확인하세요.');continue}
@@ -1106,22 +1131,41 @@ function buildExpected(emp,link=new Map()){
    const raw=norm(a.주문선택사항),opts=parseOptions(simple(raw));
    if(a.배송메세지&&!blank(a.배송메세지))u.msg.add(norm(a.배송메세지));
    if((!blank(raw)||a!==r)&&!opts.length)flag('옵션 해석',raw,'원본 옵션의 형식을 확인하세요.');
-   if(a!==r&&qnum(a.주문수량)!==qty)flag('추가 옵션 수량',a.주문수량,'주문수량과 다릅니다.','warn');
+   if(a!==r&&qnum(a.주문수량)!==qty&&!(opts.length&&opts.every(o=>/스톤/.test(o.k)&&unselected(o.v))))flag('추가 옵션 수량',a.주문수량,'주문수량과 다릅니다.','warn');
    for(const o of opts){
     const {k,v}=o,g=genderOfKey(k);
-    if(/스톤/.test(k)){
+    if(single&&g!=='공용'&&single!==g&&/사이즈|호수|색상|컬러|스톤|큐빅/.test(k)){
+     if(unselected(v))continue;
+     flag('단품 구성',k+' '+v,'반대쪽 옵션이 선택되어 있습니다.');
+    }
+    if(/각인|서체/.test(k)&&unselected(v))continue;
+    if(/타입/.test(k)&&unselected(v)&&clean(prod)==='파사드')continue;
+    if(/겉면\s*각인/.test(k)&&/^(겉면)?각인그대로$|^그대로$/.test(keyOf(v))){
+     engraving[g]='겉면 각인 그대로';
+    }else if(/큐빅/.test(k)&&/^(큐빅)?(있음|없음)$/.test(keyOf(v))){
+     const x=/있음/.test(v)?'큐빅 있음':'큐빅 없음';
+     if(cubic[g]&&cubic[g]!==x)flag('큐빅',v,'선택이 서로 다릅니다.');
+     cubic[g]=x;
+    }else if(/스톤/.test(k)){
      const toks=stoneTokens(v),type=stoneType(v);
-     if(toks.length||type)u.stones[g].push({toks,type,raw:v,both:/1\s*\+\s*1/.test(v),prod});
+     if(toks.length||type)u.stones[g].push({toks,type,raw:v,both:/1\s*\+\s*1/.test(v),main:/메인/.test(k)&&!/보조/.test(k),prod});
      else if(!/선택\s*안함|기본|큐빅|없음|미선택/.test(v))flag('스톤 옵션',v,'종류를 확인하세요.','warn');
     }else if(/광\s*선택|광택/.test(k)&&/유광|무광/.test(v))u.finish[g]=v.match(/유광|무광/)[0];
     else if(/가드\s*링/.test(k)){guard=guardFromOption(v);guardRaw=k+' '+v}
-    else if(/사이즈|호수/.test(k)&&!/측정/.test(k)&&!dimension(v)){
+    else if(/사이즈|호수/.test(k)&&!/측정/.test(k)&&!dimension(v)&&!partSpec(v).type){
      if(g in sz&&sz[g]!==rawSize(v))flag('중복 호수',v,'호수 값이 서로 다릅니다.');
      sz[g]=rawSize(v);if(sz[g]===null)flag('호수 해석',v,'발주서의 호수를 확인하세요.');
     }else if(/길이/.test(k))lens[g]=v;
-    else if(/색상|컬러/.test(k))colors[g]=v;
+    else if(/색상|컬러/.test(k)){
+     if(colors[g]&&!setEq(colorFromKorean(colors[g]).set,colorFromKorean(v).set))flag('중복 색상',v,'색상 선택이 서로 다릅니다.');
+     colors[g]=v;
+    }
     else if(/상품\s*선택|타입|재질|함량|부수|폭|두께|사이즈|규격|크기|모델|안막|안쪽막음/.test(k)){
      const m=material(v);if(m)mats[g]=m;
+     if(/상품\s*선택/.test(k)&&/로즈|화이트|옐로|엘로|핑크|리얼\s*실버|사진\s*그대로/.test(v)){
+      if(colors[g]&&!setEq(colorFromKorean(colors[g]).set,colorFromKorean(v).set))flag('중복 색상',v,'색상 선택이 서로 다릅니다.');
+      colors[g]=v;
+     }
      let val=v;
      if(/타입/.test(k)&&/^[a-z0-9]+$/i.test(v))val+='타입';
      if(/부수/.test(k)&&/^\d+$/.test(v))val+='부';
@@ -1136,14 +1180,23 @@ function buildExpected(emp,link=new Map()){
   const duo=all.some(v=>/커플링|한\s*쌍/.test(v)&&!/단품|남자만|여자만/.test(v));
   let genders=unique([...Object.keys(sz),...Object.keys(lens)]);
   if(duo)genders=['남','여'];
+  else if(single&&!genders.some(g=>g!=='공용'&&g!==single)){
+   genders=[single];
+   if(sz[single]==null&&sz.공용!=null)sz[single]=sz.공용;
+  }
   if(!genders.length)genders=['공용'];
   for(let n=1;n<=qty;n++)for(const g of genders){
    const raw=colors[g]||colors.공용||'';
    const spec=orderDimension(clean(prod),partSpec([prod,...specs.filter(s=>s.g===g||s.g==='공용').map(s=>s.val)].join(' ')));
+   const mainBu=unique([...u.stones[g],...(g==='공용'?[]:u.stones[g==='여'?'남':'여'].filter(s=>s.both))].filter(s=>s.main).map(s=>partSpec(s.raw).bu));
+   spec.cubic=cubic[g]||cubic.공용||'';
    const p={prod,spec,gender:g,cust:name,qty,seq:n,size:sz[g]??null,length:lens[g]||'',guard,guardRaw,noSize:sz[g]==null,inlay:hit(VOCAB.inlayEmp,combined)&&!negativeInlay(combined),
     material:mats[g]||mats['공용']||material(prod)||material(all.join(' ')),colorRaw:raw,color:colorFromKorean(raw),flags:[],row:r};
+   p.engraving=engraving[g]||engraving.공용||'';
+   if(mainBu.length>1||spec.bu&&mainBu.some(v=>!sharedMatches(v,spec.bu)))p.flags.push(problem('unknown','메인 부수',spec.bu,mainBu.join(' / '),'상품명과 옵션을 확인하세요.'));
+   if(!spec.bu&&mainBu.length===1){spec.bu=mainBu[0];p.buFromStone=true}
    if(!p.material)p.flags.push(problem('unknown','재질',prod,'발주 재질 없음'));
-   if((duo||/반지|커플링/.test(prod))&&!p.length&&p.size===null)p.flags.push(problem('unknown','호수',g,'발주 호수 없음'));
+   if((single||duo||/반지|커플링/.test(prod))&&!p.length&&p.size===null)p.flags.push(problem('unknown','호수',g,'발주 호수 없음'));
    if((duo||Object.keys(colors).length)&&!raw)p.flags.push(problem('unknown','색상',g,'발주 색상 없음'));
    u.pieces.push(p);
   }
@@ -1309,6 +1362,12 @@ function checkIdentity(p,r,issues,checks){
  const result=modelChecks(p,m);
  if(!m){
   result.issues[0].to=id+' · '+(CAT?'목록에 없음':'제품 목록 미등록');
+  result.issues[0].note=CAT?'이 모델번호의 품명이 있는 최신 제품 목록을 올리면 다시 검사합니다.':'골드펜 제품 목록을 올리면 모델과 규격을 추가로 검사합니다.';
+  const gender=facade.has(id)?'':genderOfModel(id);
+  if(gender&&p.gender!=='공용'){
+   if(gender!==p.gender)issue('err','성별',p.gender,gender,'모델번호의 남녀 표시를 확인하세요.');
+   else checks.push({k:'모델번호 성별',ok:true});
+  }
   const ref=referenceInfo(id);
   if(ref)result.issues.push(...modelChecks(p,ref).issues.filter(i=>i.level==='err'));
  }
@@ -1337,7 +1396,7 @@ function affinity(p,r,u){
  const m=catGet(r.모델번호);
  let s=(sameOrder?1600:0)+(sameItem?3200:0)+(contact?600:0)+(nm?150:0)+(u.site===siteName(r.고객명)?50:0);
  if(m?.keys.includes(clean(p.prod)))s+=250;
- if((m?.gender||genderOfModel(r.모델번호))===p.gender)s+=100;
+ if(!facade.has(idOf(r.모델번호))&&(m?.gender||genderOfModel(r.모델번호))===p.gender)s+=100;
  if(m)for(const k in fields)if(p.spec[k]&&m.spec[k]===p.spec[k])s+=24;
  if(p.size!==null&&p.size===rawSize(r.사이즈))s+=12;
  if(p.material&&p.material===material(r.재질))s+=4;
@@ -1392,7 +1451,21 @@ function compareEmp(emp,gold,plan=buildExpected(emp),opts={skip:$('optSkipX').ch
    const r=e.r,{issues,checks}=checkPair(p,r,u,sib);
    const add=(...a)=>issues.push(problem(...a));
    issues.push(...p.flags,...u.flags);
-   checkIdentity(p,r,issues,checks);
+   const memo=keyOf(r.기타설명);
+   if(p.engraving){
+    const exact=simple(r.기타설명).split(/[,/;\n]+/).some(s=>keyOf(s)==='겉면각인그대로');
+    if(/겉면각인(?:x|없|제외|취소|변경|안함|삭제|제거)|겉면각인그대로(?:x|아님|취소|제외)/.test(memo))add('err','겉면 각인',p.engraving,r.기타설명,'각인 지시가 서로 다릅니다.');
+    else if(!exact||/변경|취소|삭제|제거|제외|안함/.test(memo))add('warn','겉면 각인',p.engraving,r.기타설명||'기재 없음','해당 반지의 기타설명에서 지시를 확인하세요.');
+    else checks.push({k:'겉면 각인 그대로',ok:true});
+   }
+   if(p.spec.cubic){
+    if(p.spec.cubic==='큐빅 있음'?/큐메움|큐민자|큐빅(?:없|제외|x)/.test(memo):/큐빅(?:버전|있음|추가)/.test(memo))add('err','큐빅 지시',p.spec.cubic,r.기타설명);
+    const model=catGet(r.모델번호);
+    if(model?.spec.cubic&&/판메움/.test(memo)!==model.name.includes('_판메움'))add('err','판메움',model.name,r.기타설명,'제품의 판메움 구분과 기타설명이 다릅니다.');
+   }
+   const adStoneVerified=twainAd(p.prod)&&group.some(t=>t.p.seq===p.seq&&t.u.stones[t.p.gender].some(s=>s.main&&s.type==='랩'&&partSpec(s.raw).bu==='1부')&&
+    partSpec(t.e.r.기타설명).bu==='1부'&&/1부랩/.test(keyOf(t.e.r.기타설명))&&!/취소|변경|제외|천연|보조/.test(t.e.r.기타설명)&&catGet(t.e.r.모델번호)?.keys.includes('트와인'));
+   checkIdentity(adStoneVerified?{...p,adStoneVerified}:p,r,issues,checks);
    if(!r.접수번호||rids.get(idOf(r.접수번호))>1)add('err','접수번호','고유 번호',r.접수번호,'비어 있거나 중복된 접수번호입니다.');
    if(!e.q||e.q!==e.assigned.length)add('err','수량',e.assigned.length+'개',r.수량||'빈칸','골드펜 수량과 대응하는 주문 수량이 다릅니다.');
    else checks.push({k:'수량',ok:true});
@@ -1473,7 +1546,7 @@ const badge=(k,t=label[k])=>`<span class="pill ${k}">${esc(t)}</span>`;
 const codeButton=id=>`<button type="button" class="copyCode" data-code="${esc(id)}">${esc(id)}  복사</button>`;
 let cardTexts=[],riskLimit=40;
 function renderCat(){
- $('catLine').innerHTML=CAT?`<strong>제품 목록 ${CAT.n.toLocaleString()}개</strong>　${esc(CAT.at)} 등록　<span class="warning">혼동 주의 ${CAT.risks.length}개</span>`+(CAT.invalid?` · 읽지 못한 행 ${CAT.invalid}개`:'')+(CAT.legacy?details('이전 목록에서 불러왔습니다. 기성사이즈 확인을 위해 최신 목록을 다시 등록하세요.'):''):`<b class="warnline">${esc(catProblem||'제품 목록이 없습니다.')}</b>　모델과 규격을 검증하려면 골드펜 제품 목록을 등록하세요.`;
+ $('catLine').innerHTML=CAT?`<strong>제품 목록 ${CAT.n.toLocaleString()}개</strong>　${esc(CAT.at)} 등록　<span class="warning">혼동 주의 ${CAT.risks.length}개</span>`+(CAT.invalid?` · 품명 또는 번호가 빈 행 ${CAT.invalid}개`:'')+(CAT.legacy?details('이전 목록에서 불러왔습니다. 기성사이즈 확인을 위해 최신 목록을 다시 등록하세요.'):''):`<b class="warnline">${esc(catProblem||'제품 목록이 없습니다.')}</b>　모델과 규격을 검증하려면 골드펜 제품 목록을 등록하세요.`;
  $('openRisk').hidden=!CAT;val('uploadCat',CAT?'제품 목록 갱신':'제품 목록 올리기');
  if(!CAT)$('riskPanel').hidden=true;
  if(!$('riskPanel').hidden)renderRisk();
@@ -1496,7 +1569,7 @@ function renderCards(){
   const defaults=defaultsFor(u.prod,null);
   let html=`<div class="top"><strong class="nm">${esc(u.name)}</strong><label class="ackbox"><input type="checkbox" data-card="${u.key}" ${state.cards.has(u.key)?'checked':''}>입력함</label></div><div class="memo">${esc(head)}</div><strong>${esc(u.prod)}</strong>`;
   if(risk){
-   const choices=unique(family({prod:u.prod}).map(m=>specText(m.spec))).join(' / ');
+   const choices=unique(family({prod:u.prod}).filter(m=>!m.blocked&&!m.dead).map(m=>specText(m.spec))).join(' / ');
    const note=clean(u.prod)==='알비레오'?'대 3019 · 소 3019-1':fixedRisk(clean(u.prod))||line([risk,choices]);
    html+=`<div class="alert">혼동 주의　${esc(note)}</div>`;text.push('혼동 주의 '+note);
   }
@@ -1506,7 +1579,7 @@ function renderCards(){
    const candidate=suggested(p);
    const spec=line([specText(p.spec),p.size!==null?p.size+'호':'',p.length,p.material,p.colorRaw,gpColorCode(p)]);
    const stones=[...u.stones[p.gender],...(p.gender==='공용'?[]:u.stones[p.gender==='여'?'남':'여'].filter(x=>x.both))];
-   const todo=unique([p.inlay&&p.material!=='SV925'?'안쪽막음':'',p.guard==='yes'?'쌍지':p.guard==='no'?'메인링만 · 가드링x':'',...stones.map(stoneLabel),p.material==='SV925'?(p.color.real?'도금x':p.color.plated?'도금':''):'',u.finish[p.gender]||u.finish.공용]);
+   const todo=unique([p.engraving,p.inlay&&p.material!=='SV925'?'안쪽막음':'',p.guard==='yes'?'쌍지':p.guard==='no'?'메인링만 · 가드링x':'',...stones.map(stoneLabel),p.material==='SV925'?(p.color.real?'도금x':p.color.plated?'도금':''):'',u.finish[p.gender]||u.finish.공용]);
    const choice=candidate?describe(candidate):'모델 미확정 · 제품 목록과 주문 규격 확인';
    text.push(line([p.gender,spec,choice,todo.join(', ')]));
    html+=`<div class="ln"><span class="g">${esc(p.gender)}</span><div>${esc(spec)}<div>${candidate?codeButton(candidate.id)+' '+esc(candidate.name):details(choice)}</div><div class="todo">${todo.map(s=>`<span class="hot">${esc(s)}</span>`).join('')}</div></div></div>`;
@@ -1538,7 +1611,9 @@ function issueView(x){
   const m=suggested(x.p);if(m&&m.id!==idOf(x.r?.모델번호))html+=`<div>주문 후보 ${codeButton(m.id)} ${esc(m.name)}</div>`;
  }
  if(x.st==='warn'&&!diff())html+=receipt?`<div>${badge('warn','예외 승인')} ${esc(receipt.by+' · '+receipt.reason)} <button class="btn ghost" data-undo="${x.key}">승인 취소</button></div>`:`<form class="approval" data-key="${x.key}"><input aria-label="승인자" name="who" maxlength="40" placeholder="승인자" required><input aria-label="승인 사유" name="why" maxlength="300" placeholder="CS 변경 내역 · 확인 근거" required><button class="btn">근거 기록 후 승인</button></form>`;
- if(x.checks?.length)html+=`<details ${x.st==='ok'?'open':''}><summary>대조 항목 보기</summary><div class="cov">${unique(x.checks.filter(t=>t.ok&&!issues.some(i=>i.k===t.k)).map(t=>t.k)).map(k=>`<span>${esc(k)} ✓</span>`).join('')}</div></details>`;
+ if(x.st==='unknown'&&issues.some(i=>i.k==='모델'))html+='<button type="button" class="btn" data-reload-catalog>'+(CAT?'제품 목록 갱신':'제품 목록 올리기')+'</button>';
+ const passed=unique((x.checks||[]).filter(t=>t.ok&&!issues.some(i=>i.k===t.k)).map(t=>t.k));
+ if(passed.length)html+=`<details ${['ok','unknown'].includes(x.st)?'open':''}><summary>일치 항목 ${passed.length}개</summary><div class="cov">${passed.map(k=>`<span>${esc(k)} ✓</span>`).join('')}</div></details>`;
  return html;
 }
 function goldText(r){
@@ -1596,7 +1671,7 @@ function storeLog(){
  const R=state.result;if(!R)return true;
  const now=new Date().toISOString(),logs=localLogRead();
  if(!state.logId){state.logId=now+Math.random();state.logTs=now}
- const info=line(['v5.0.1',R.info,'발주 '+state.A.hash,'결과 '+state.B.hash,'제품 '+(CAT?.hash||'없음'),'규칙 '+checksum(JSON.stringify([VOCAB,$('optSkipX').checked,$('optSiteFilter').checked]))]);
+ const info=line(['v5.0.2',R.info,'발주 '+state.A.hash,'결과 '+state.B.hash,'제품 '+(CAT?.hash||'없음'),'규칙 '+checksum(JSON.stringify([VOCAB,$('optSkipX').checked,$('optSiteFilter').checked]))]);
  const entry={id:state.logId,ts:state.logTs,mode:R.mode,fileA:state.A.filename,fileB:state.B.filename,c:R.c,info,base:state.A.hash,done:!!state.done,doneBy:state.done?.by,doneAt:state.done?.at,lines:[...Array.from(state.links,([a,b])=>`추가 옵션 ${a}행 → ${b}행`),...issuesText()]};
  const rest=logs.filter(e=>e.id!==entry.id);
  rest.filter(e=>!e.done&&e.base===entry.base&&e.mode===entry.mode).forEach(e=>e.replaced=true);
@@ -1694,6 +1769,7 @@ function boot(){
   if(s!=='C')d.onkeydown=e=>{if(e.target===d&&['Enter',' '].includes(e.key)){e.preventDefault();input.click()}};
  }
  $('uploadCat').onclick=()=>$('inC').click();$('retry').onclick=()=>$('inB').click();
+ $('tbody').addEventListener('click',e=>{if(e.target.closest('[data-reload-catalog]'))$('inC').click()});
  $('openRisk').onclick=()=>{$('riskPanel').hidden=!$('riskPanel').hidden;val('openRisk',$('riskPanel').hidden?'혼동 상품 보기':'목록 접기');renderRisk()};
  $('riskQuery').oninput=$('riskOnly').onchange=()=>{riskLimit=40;renderRisk()};$('riskMore').onclick=()=>{riskLimit+=40;renderRisk()};
  $('btnReset').onclick=$('diffMode').onchange=reset;
@@ -1741,8 +1817,13 @@ function runTests(){
  const save=CAT,words=VOCAB,results=[];
  const models=[];
  for(const sex of ['남','여'])for(const [id,v] of verified)models.push({모델번호:id+`[${sex}]`,품명:`알비레오[${sex}][${v}]`});
- for(const sex of ['남','여'])for(const bu of [1,3])models.push({모델번호:`S${bu}[${sex}]`,품명:`사나래[${sex}][${bu}부]`});
+ for(const sex of ['남','여'])for(const bu of [1,3])models.push({모델번호:`S${bu}[${sex}]`,품명:`사나래[${sex}][${bu}부]`,기성사이즈:bu===1?'1부 3mm':'4.25mm'});
  models.push({모델번호:'Z[남]',품명:'별빛[남]'});
+ for(const [id,v] of [['JN3210R특소','[소]'],['JN3210RS','[대]A타입'],['JN3210RL','[대]B타입']])models.push({모델번호:id,품명:'파사드'+v,제조번호:'기본안막'});
+ for(const g of ['남','여']){
+  models.push({모델번호:'5041('+g+')',품명:'러브액추얼리['+g+']'});
+  for(const type of ['큐민자','큐빅'])models.push({모델번호:'Q['+g+']'+(type==='큐빅'?'.':''),품명:'퓨어링('+g+')_'+type+'_판메움'});
+ }
  for(const x of fixedModels.values())models.push({모델번호:x.id,품명:x.display,기성사이즈:line([x.bu.replace('1부 / 2부','1/2부'),x.mm])});
  const raw=catFromTable({rows:models});
  const test=(name,change,expect)=>{
@@ -1786,6 +1867,26 @@ function runTests(){
  test('폭과 타입',()=>{},()=>partSpec('모델 [3mm] A타입').mm==='3mm'&&partSpec('모델 [3mm] A타입').type==='A타입');
  function example(name,m,f,extra=''){return (a,b)=>{a[0].상품명='925 silver '+name;b[0].모델번호=m;b[1].모델번호=f;for(const r of b)r.기타설명='도금 '+extra}}
  const both=c=>c.err===2;
+ const fac=(v,m,f=m)=>example('파사드 '+v+' [안쪽막음]',m,f,'판메움');
+ test('파사드 소 · 공용 모델 두 호수',fac('[소]','JN3210R특소'),(c,r)=>c.ok===2&&r.out.every(x=>suggested(x.p)?.id==='JN3210R특소'));
+ test('파사드 대 A · 남녀 공용',fac('[대] A타입','JN3210RS'),ok);
+ test('파사드 대 B · 남녀 공용',fac('[대] B타입','JN3210RL'),ok);
+ test('파사드 대 A → B',fac('[대] A타입','JN3210RL'),both);
+ test('파사드 소 → 대',fac('[소]','JN3210RS'),both);
+ test('파사드 대 타입 미지정',fac('[대]','JN3210RS'),c=>c.unknown===2);
+ test('파사드 남 A · 여 B',(a,b)=>{fac('[대]','JN3210RS','JN3210RL')(a,b);a[0].주문선택사항+=', 남자 타입 : A, 여자 타입 : B'},ok);
+ test('파사드 소 호수 오입력',(a,b)=>{fac('[소]','JN3210R특소')(a,b);b[1].사이즈='14'},c=>c.warn===1&&c.ok===1);
+ const engrave=(a,b)=>{example('러브액추얼리','5041(남)','5041(여)','/겉면각인 그대로')(a,b);a[0].주문선택사항+=', 겉면 각인 선택 : 겉면 각인 그대로'};
+ test('겉면 각인 띄어쓰기',engrave,ok);
+ test('겉면 각인 한쪽 누락',(a,b)=>{engrave(a,b);b[0].기타설명='도금'},c=>c.warn===1&&c.ok===1);
+ test('겉면 각인 취소',(a,b)=>{engrave(a,b);b[1].기타설명+=' 취소'},err);
+ const cubicPair=(a,b)=>{example('퓨어링','Q[남]','Q[여].','/판메움')(a,b);a[0].주문선택사항+=', 남자 큐빅 선택 : 큐빅 없음, 여자 큐빅 선택 : 큐빅 있음'};
+ test('퓨어링 성별 큐빅 구분',cubicPair,ok);
+ test('퓨어링 큐빅 오입력',(a,b)=>{cubicPair(a,b);b[0].모델번호+='.'},err);
+ test('퓨어링 지시 충돌',(a,b)=>{cubicPair(a,b);b[1].기타설명+='/큐메움스지'},err);
+ test('여자 단품 남자 선택 없음',(a,b)=>{a[0].주문선택사항='상품선택 : SILVER 여자 단품, 남자사이즈 : 선택 없음, 남자 색상 : 선택 없음, 여자사이즈 : 7.5호, 여자 색상 : 엔틱화이트도금';b.shift()},(c,r)=>c.ok===1&&r.expected===1);
+ test('커플링 남자 선택 없음은 누락',(a,b)=>{a[0].주문선택사항=a[0].주문선택사항.replace('15.5호','선택 없음');b.shift()},c=>c.miss===1);
+ test('상품 선택에 포함된 로즈골드',(a,b)=>{a[0].주문선택사항='상품선택 : 14K 로즈골드, 반지사이즈 : 7.5호';b.shift();b[0].재질='14K'},(c,r)=>r.out.some(x=>x.issues.some(i=>i.k==='색상'&&i.level==='err')));
  test('르네 일반형',example('르네','KB1427남','KB1427여'),ok);
  test('르네 소형',example('르네(소)','JN3147RL','JN3147RS'),ok);
  test('르네 일반형 → 소형',example('르네','JN3147RL','JN3147RS'),both);
